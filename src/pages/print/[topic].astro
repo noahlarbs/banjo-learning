@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import TabPlayer from '../../components/TabPlayer.astro';
+import Base from '../../layouts/Base.astro';
+import { TOPICS } from '../../lib/topics';
+
+// One plain page of tabs for each topic. `npm run pdf` saves these as PDF files.
+export async function getStaticPaths() {
+  const tabs = await getCollection('tabs');
+  return [...new Set(tabs.map((t) => t.data.topic))].map((topic) => ({
+    params: { topic },
+    props: { tabs: tabs.filter((t) => t.data.topic === topic).map((t) => t.data) },
+  }));
+}
+
+const { topic } = Astro.params;
+const { tabs } = Astro.props;
+const title = TOPICS[topic];
+if (!title) throw new Error(`Add "${topic}" to src/lib/topics.ts`);
+---
+
+<Base title={`${title} tabs · Banjo catalog`}>
+  <div class="print">
+    <h1>{title}</h1>
+    {tabs.map((tab) => (
+      <TabPlayer tab={tab} />
+    ))}
+  </div>
+</Base>
+
+<style is:global>
+  .print .controls {
+    display: none;
+  }
+  .print .tab {
+    break-inside: avoid;
+  }
+  @media print {
+    body {
+      max-width: none;
+      padding: 0;
+    }
+    nav {
+      display: none;
+    }
+  }
+</style>
