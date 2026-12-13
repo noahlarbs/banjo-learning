@@ -19,6 +19,7 @@ const { tab, followKey = false } = Astro.props;
   <h2>{tab.title}</h2>
   {!tab.playtested && <p class="untested">Not played yet</p>}
   <p>{tab.about}</p>
+  {tab.chords && <p>Chord shapes, one for each bar: {tab.chords.join(', ')}</p>}
   <p class="moved" data-moved aria-live="polite"></p>
   <div class="controls">
     <button type="button" disabled>

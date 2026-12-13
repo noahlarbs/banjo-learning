@@ -1,4 +1,4 @@
-import { Note, Scale } from 'tonal';
+import { Chord, Note, Scale } from 'tonal';
 import { pitchAt } from '../music/tuning';
 import { banjoString, bars, notes, readScore } from './score';
 import type { Tab } from './schema';
@@ -50,5 +50,28 @@ export function checkTab(tab: Tab): string[] {
       problems.push(`${where} is open, so this tab cannot use moves: shift.`);
     }
   }
+  if (tab.chords) problems.push(...checkChords(tab.chords, bars(score)));
   return problems;
+}
+
+function checkChords(names: string[], all: ReturnType<typeof bars>): string[] {
+  if (names.length !== all.length) {
+    return [`There are ${names.length} chords for ${all.length} bars.`];
+  }
+  return all.flatMap((bar, i) => {
+    const chord = Chord.get(names[i]!);
+    if (chord.empty) return [`Unknown chord: ${names[i]}`];
+    const tones = chord.notes.map((n) => Note.chroma(n));
+    const wrong = bar.voices[0]!.beats.flatMap((beat) => beat.notes).filter((note) => {
+      try {
+        return !tones.includes(pitchAt(banjoString(note), note.fret) % 12);
+      } catch {
+        return false; // A fret that does not exist is reported above.
+      }
+    });
+    return wrong.map(
+      (note) =>
+        `Bar ${i + 1}: string ${banjoString(note)}, fret ${note.fret} is not in the ${names[i]} chord.`,
+    );
+  });
 }

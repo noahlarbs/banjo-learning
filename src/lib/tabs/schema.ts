@@ -17,6 +17,8 @@ export const tabSchema = z.strictObject({
   moves: z.enum(['capo', 'shift', 'fixed']),
   /** If set, every note must belong to this Tonal scale, such as "G major pentatonic". */
   scale: z.string().optional(),
+  /** One chord for each bar, such as G or D7. If set, every note must belong to its bar's chord. */
+  chords: z.array(z.string()).optional(),
   tempo: z.number().int().min(40).max(200),
   /** Only true after a person has played it on a banjo. */
   playtested: z.boolean(),
