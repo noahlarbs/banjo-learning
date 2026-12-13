@@ -16,3 +16,7 @@ docs/
 # Other people's books and tabs. Keep them out of this repo.
 private/
 *.tef
+
+# Copied from alphaTab at build time.
+public/font/
+public/soundfont/

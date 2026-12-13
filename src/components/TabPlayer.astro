@@ -1,0 +1,60 @@
+---
+interface Props {
+  title: string;
+  tex: string;
+  /** Only true after a person has played it on a banjo. */
+  playtested?: boolean;
+}
+
+const { title, tex, playtested = false } = Astro.props;
+---
+
+<section class="tab" data-tab data-tex={tex} aria-label={title}>
+  <h2>{title}</h2>
+  {!playtested && <p class="untested">Not played yet</p>}
+  <slot />
+  <button type="button" disabled>
+    Play
+  </button>
+  <div class="sheet" data-sheet></div>
+</section>
+
+<script>
+  import { setUpPlayer } from '../lib/alphatab/player';
+
+  document.querySelectorAll<HTMLElement>('[data-tab]').forEach(setUpPlayer);
+</script>
+
+<style is:global>
+  .tab {
+    margin-block: 2rem;
+  }
+  .tab button {
+    min-width: 8rem;
+    min-height: 2.75rem;
+    font: inherit;
+  }
+  .untested {
+    font-size: 0.875rem;
+    font-style: italic;
+  }
+  /* alphaTab draws black ink, so the sheet stays light. */
+  .sheet {
+    position: relative;
+    background: #fff;
+  }
+  .tab:not([data-state='playing']) .at-cursors {
+    visibility: hidden;
+  }
+  .at-cursor-bar {
+    background: rgb(255 200 0 / 15%);
+  }
+  .at-cursor-beat {
+    width: 3px;
+    background: rgb(0 90 200 / 70%);
+  }
+  .at-highlight * {
+    fill: #0060d0;
+    stroke: #0060d0;
+  }
+</style>
