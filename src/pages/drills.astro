@@ -1,5 +1,6 @@
 ---
 import FindDegree from '../components/FindDegree';
+import FindNote from '../components/FindNote';
 import HearChord from '../components/HearChord';
 import KeyPicker from '../components/KeyPicker';
 import Base from '../layouts/Base.astro';
@@ -7,8 +8,10 @@ import Base from '../layouts/Base.astro';
 
 <Base title="Drills · Banjo catalog">
   <h1>Drills</h1>
+  <FindNote client:load />
   <p>
-    A <strong>degree</strong> is a note's number in the key: the key note is 1.
+    A <strong>degree</strong> is a note's number in the key: the key note is 1. The drills below
+    follow the key.
   </p>
   <KeyPicker client:load />
   <FindDegree client:load />

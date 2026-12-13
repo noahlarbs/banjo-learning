@@ -2,10 +2,11 @@
 import { getEntry } from 'astro:content';
 import TabPlayer from './TabPlayer.astro';
 
-/** A tab on a topic page, found by its file name. It follows the page's key picker. */
+/** A tab on a topic page, found by its file name. It follows the page's key picker, if it has one. */
 const { id } = Astro.props as { id: string };
 const entry = await getEntry('tabs', id);
 if (!entry) throw new Error(`No tab file named ${id}.yaml`);
+const topic = await getEntry('topics', entry.data.topic);
 ---
 
-<TabPlayer tab={entry.data} followKey />
+<TabPlayer tab={entry.data} followKey={topic?.data.usesKey ?? true} />

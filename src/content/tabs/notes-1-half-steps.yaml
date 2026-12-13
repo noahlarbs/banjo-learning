@@ -1,0 +1,14 @@
+title: Half steps up the 4th string
+topic: notes-and-half-steps
+order: 1
+kind: exercise
+key: G
+moves: fixed
+tempo: 80
+playtested: false
+about: Start on the open 4th string, then go up one fret at a time. Each note is one half step higher. The last note, at fret 12, is D again, one octave up.
+tex: |
+  :4 0.4 1.4 2.4 3.4 |
+  4.4 5.4 6.4 7.4 |
+  8.4 9.4 10.4 11.4 |
+  :1 12.4

@@ -1,0 +1,13 @@
+title: The letter notes
+topic: note-names
+order: 1
+kind: scale
+key: G
+moves: fixed
+scale: C major
+tempo: 70
+playtested: false
+about: Only the letter notes, from low D up to high D. Listen for the two half steps. E to F is fret 2 to fret 3 on the 4th string. B to C is the open 2nd string to fret 1.
+tex: |
+  :4 0.4 2.4 3.4 0.3 |
+  2.3 0.2 1.2 0.1

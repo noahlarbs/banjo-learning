@@ -1,0 +1,14 @@
+title: Tune by matching notes
+topic: open-g-tuning
+order: 2
+kind: exercise
+key: G
+moves: fixed
+tempo: 60
+playtested: false
+about: In each bar, the two notes are the same pitch. If the second one sounds off, tune that string until they match. The 3rd string uses fret 4, not fret 5, because G to B is only 4 half steps.
+tex: |
+  :2 5.4 0.3 |
+  4.3 0.2 |
+  3.2 0.1 |
+  5.1 0.5

@@ -8,7 +8,7 @@ export const tabSchema = z.strictObject({
   topic: z.string(),
   /** Where it comes among its page's tabs. */
   order: z.number().int(),
-  kind: z.enum(['scale', 'lick', 'backup', 'fill', 'solo', 'roll']),
+  kind: z.enum(['scale', 'lick', 'backup', 'fill', 'solo', 'roll', 'exercise']),
   key: z.enum(KEYS),
   /**
    * What happens when the reader picks another key.

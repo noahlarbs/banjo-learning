@@ -1,17 +1,17 @@
-import type { Page } from '@playwright/test';
+import type { Locator } from '@playwright/test';
 import { expect, test } from './test';
 
-const spot = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+const spot = (drill: Locator, name: string) => drill.getByRole('button', { name, exact: true });
 
 test('find the degree works by tap and by keyboard', async ({ page }) => {
   await page.goto('./drills/?key=G');
   const drill = page.getByRole('region', { name: 'Find the degree' });
   await expect(drill.getByTestId('ask')).toHaveText('1');
 
-  await spot(page, 'String 1, open').click();
+  await spot(drill, 'String 1, open').click();
   await expect(drill.getByTestId('answer')).toContainText('No. String 1, open is D, the 5.');
 
-  await spot(page, 'String 3, open').focus();
+  await spot(drill, 'String 3, open').focus();
   await page.keyboard.press('Enter');
   await expect(drill.getByTestId('answer')).toContainText('Yes. String 3, open is G, the 1.');
   await expect(drill).toContainText('1 right in 2 tries');
@@ -37,7 +37,7 @@ test('find the degree on the drills page asks for 4 and 7', async ({ page }) => 
     if ((await drill.getByTestId('ask').textContent()) === '7') break;
     await drill.getByRole('button', { name: 'Skip' }).click();
   }
-  await spot(page, 'String 1, fret 4').click();
+  await spot(drill, 'String 1, fret 4').click();
   await expect(drill.getByTestId('answer')).toContainText('Yes. String 1, fret 4 is F#, the 7.');
 });
 

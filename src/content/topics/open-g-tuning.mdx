@@ -1,0 +1,66 @@
+---
+title: Open G tuning
+summary: The note on each open string, and how the short 5th string works.
+module: 1
+order: 3
+usesKey: false
+---
+
+import FindNote from '../../components/FindNote';
+import NoteNeck from '../../components/NoteNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+## You need
+
+[Note names](../note-names/): the 12 notes, with sharps and flats. [Octaves](../notes-and-half-steps/):
+the same note, 12 frets higher.
+
+## The idea
+
+A **tuning** is the note each open string plays. The strings are numbered from the floor up. The
+1st string is the thin one nearest the floor. The 5th string is the short one nearest your face.
+
+In **open G**, from the 5th string to the 1st:
+
+| String | 5      | 4     | 3   | 2   | 1      |
+| ------ | ------ | ----- | --- | --- | ------ |
+| Note   | high G | low D | G   | B   | high D |
+
+There are two Gs and two Ds. The 3rd and 5th strings are both G, an octave apart. So are the 4th and
+1st strings, both D.
+
+All the open strings are G, B, or D. Those three notes make a **G chord**. A **chord** is three or
+more notes played together. That is why the tuning is called open G: strum without pressing, and you
+hear G.
+
+### The short 5th string
+
+The 5th string starts at fret 5, at its own tuning peg. Its open note is a high G, the same note as
+the 1st string at fret 5.
+
+Tab counts 5th string frets from the main nut, like the other strings. So the 5th string at fret 7
+is A, the same note as the 1st string at fret 7. Frets 1 to 5 do not exist on it.
+
+The open 5th string is always written **0** in tab. With a capo, you raise the 5th string too, often
+with a small spike or a 5th string capo. It is still 0. All tab numbers count from the capo.
+
+## On the neck
+
+Every note on every string. The 5th string starts at fret 5. Its open G sits there.
+
+<NoteNeck client:load />
+
+## Tabs
+
+<TopicTab id="tuning-1-open-strings" />
+<TopicTab id="tuning-2-match" />
+
+## Drill
+
+Find each note anywhere on the neck. Many notes are in more than one place. Try the 5th string too.
+
+<FindNote client:load start="A" />
+
+## Next
+
+[Reading tab](../reading-tab/) shows how tab writes the strings and frets you now know.

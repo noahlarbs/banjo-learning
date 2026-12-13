@@ -1,0 +1,14 @@
+title: A first tab to read
+topic: reading-tab
+order: 1
+kind: exercise
+key: G
+moves: fixed
+tempo: 70
+playtested: false
+about: Bar 1 is open strings, one at a time. Bar 2 is the same, but press fret 2 on the 3rd string first. Bar 3 is twice as fast. Bar 4 is a pinch, two strings at once.
+tex: |
+  :4 0.3 0.2 0.1 0.5 |
+  2.3 0.2 0.1 0.5 |
+  :8 0.3 0.2 0.1 0.5 0.3 0.2 0.1 0.5 |
+  :1 (0.5 0.1)
