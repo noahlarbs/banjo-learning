@@ -21,7 +21,11 @@ export function degreeLabel(interval: string): string {
 const tones = (notes: string[], intervals: string[]): Tone[] =>
   notes.map((note, i) => ({ note, degree: degreeLabel(intervals[i]!) }));
 
-export type ScaleName = 'major pentatonic' | 'major';
+export type ScaleName = 'major pentatonic' | 'major' | 'minor' | 'minor pentatonic';
+
+/** The full seven-note scale a smaller scale comes from. */
+export const parentScale = (name: ScaleName): 'major' | 'minor' =>
+  name.startsWith('minor') ? 'minor' : 'major';
 
 export function scaleTones(key: Key, name: ScaleName): Tone[] {
   const scale = Scale.get(`${key} ${name}`);

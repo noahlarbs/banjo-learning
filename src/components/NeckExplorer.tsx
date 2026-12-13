@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { currentKey, startKey } from '../lib/key';
+import type { Key } from '../lib/music/keys';
 import { markNeck } from '../lib/music/neck';
 import { chordInKey, scaleTones, type ScaleName } from '../lib/music/theory';
 import Neck, { type Labels } from './Neck';
@@ -7,6 +8,8 @@ import Neck, { type Labels } from './Neck';
 const VIEWS = {
   'major pentatonic': 'Major pentatonic',
   major: 'Major scale',
+  minor: 'Minor scale',
+  'minor pentatonic': 'Minor pentatonic',
   '1': '1 chord',
   '4': '4 chord',
   '5': '5 chord',
@@ -14,19 +17,25 @@ const VIEWS = {
 
 export type View = keyof typeof VIEWS;
 
-export default function NeckExplorer({ start = 'major pentatonic' }: { start?: View }) {
+interface Props {
+  start?: View;
+  /** A fixed root note. Without it, the neck follows the page's key. */
+  root?: Key;
+}
+
+export default function NeckExplorer({ start = 'major pentatonic', root }: Props) {
   const [view, setView] = useState<View>(start);
   const [labels, setLabels] = useState<Labels>('notes');
   useEffect(startKey, []);
 
-  const key = currentKey.value;
+  const key = root ?? currentKey.value;
   const chord = view === '1' || view === '4' || view === '5';
   const shown = chord
     ? chordInKey(key, Number(view) as 1 | 4 | 5)
     : { name: key, tones: scaleTones(key, view as ScaleName) };
   const title = chord
     ? `${shown.name} chord, the ${view} chord in ${key}`
-    : `${key} ${view === 'major' ? 'major scale' : view}`;
+    : `${key} ${view === 'major' ? 'major scale' : view === 'minor' ? 'minor scale' : view}`;
 
   return (
     <div>

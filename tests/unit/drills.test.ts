@@ -27,6 +27,11 @@ describe('degreesToAsk', () => {
   it('asks only 5 degrees for the major pentatonic', () => {
     expect(degreesToAsk('major pentatonic')).toEqual(['1', '2', '3', '5', '6']);
   });
+
+  it('asks flat degrees for minor scales', () => {
+    expect(degreesToAsk('minor')).toEqual(['1', '2', 'b3', '4', '5', 'b6', 'b7']);
+    expect(degreesToAsk('minor pentatonic')).toEqual(['1', 'b3', '4', '5', 'b7']);
+  });
 });
 
 describe.each(KEYS)('chords to hear in %s', (key) => {

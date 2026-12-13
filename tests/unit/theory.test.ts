@@ -20,6 +20,14 @@ describe.each(KEYS)('the key of %s', (key) => {
     expect(steps(key, scaleTones(key, 'major'))).toEqual([0, 2, 4, 5, 7, 9, 11]);
   });
 
+  it('has the right minor scales', () => {
+    const minor = scaleTones(key, 'minor');
+    expect(steps(key, minor)).toEqual([0, 2, 3, 5, 7, 8, 10]);
+    expect(minor.map((t) => t.degree)).toEqual(['1', '2', 'b3', '4', '5', 'b6', 'b7']);
+    const pentatonic = scaleTones(key, 'minor pentatonic');
+    expect(pentatonic.map((t) => t.degree)).toEqual(['1', 'b3', '4', '5', 'b7']);
+  });
+
   it('has the right 1, 4, and 5 chords', () => {
     expect(steps(key, chordInKey(key, 1).tones)).toEqual([0, 4, 7]);
     expect(steps(key, chordInKey(key, 4).tones)).toEqual([5, 9, 0]);
@@ -50,6 +58,16 @@ describe('spelling', () => {
 
   it('names flat and sharp degrees', () => {
     expect(['1P', '3m', '4A', '5d', '7M'].map(degreeLabel)).toEqual(['1', 'b3', '#4', 'b5', '7']);
+  });
+});
+
+describe('relative minor', () => {
+  it('shares its notes with the major key a minor 3rd above', () => {
+    const sorted = (tones: Tone[]) => tones.map((t) => t.note).sort();
+    expect(sorted(scaleTones('E', 'minor'))).toEqual(sorted(scaleTones('G', 'major')));
+    expect(sorted(scaleTones('E', 'minor pentatonic'))).toEqual(
+      sorted(scaleTones('G', 'major pentatonic')),
+    );
   });
 });
 

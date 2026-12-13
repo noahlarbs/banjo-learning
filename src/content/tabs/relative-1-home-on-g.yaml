@@ -1,0 +1,13 @@
+title: Home on G
+topic: relative-minor
+order: 1
+kind: lick
+key: G
+moves: fixed
+scale: G major
+tempo: 70
+playtested: false
+about: A short phrase that comes to rest on G. It sounds finished and bright. Compare it with the next tab.
+tex: |
+  :4 0.1 0.2 2.3 0.2 |
+  :2 2.3 0.3

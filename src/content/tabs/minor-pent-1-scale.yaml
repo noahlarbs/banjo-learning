@@ -1,0 +1,14 @@
+title: E minor pentatonic
+topic: minor-pentatonic
+order: 1
+kind: scale
+key: G
+moves: fixed
+scale: E minor pentatonic
+tempo: 70
+playtested: false
+about: E G A B D E, up and back down. The same five notes as G major pentatonic, with E as home.
+tex: |
+  :4 2.4 0.3 2.3 0.2 |
+  0.1 2.1 0.1 0.2 |
+  2.3 0.3 :2 2.4

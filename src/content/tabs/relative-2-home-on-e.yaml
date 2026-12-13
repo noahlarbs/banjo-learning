@@ -1,0 +1,13 @@
+title: Home on E
+topic: relative-minor
+order: 2
+kind: lick
+key: G
+moves: fixed
+scale: E minor
+tempo: 70
+playtested: false
+about: The same notes as the last tab, but this phrase comes to rest on E. Now it sounds minor and darker. The notes did not change. Only home did.
+tex: |
+  :4 0.1 0.2 2.3 0.3 |
+  :2 4.4 2.4
