@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { expect, test } from './test';
+import { expect, show, test } from './test';
 
 const spot = (drill: Locator, name: string) => drill.getByRole('button', { name, exact: true });
 
@@ -43,6 +43,7 @@ test('find the degree on the drills page asks for 4 and 7', async ({ page }) => 
 
 test('find the degree on the major pentatonic page skips 4 and 7', async ({ page }) => {
   await page.goto('./major-pentatonic/?key=G');
+  await show(page, 'Drill');
   const drill = page.getByRole('region', { name: 'Find the degree' });
   for (let i = 0; i < 40; i++) {
     await drill.getByRole('button', { name: 'Skip' }).click();

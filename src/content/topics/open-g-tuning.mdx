@@ -6,9 +6,14 @@ order: 3
 usesKey: false
 ---
 
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
 import FindNote from '../../components/FindNote';
 import NoteNeck from '../../components/NoteNeck';
 import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
 
 ## You need
 
@@ -44,16 +49,34 @@ is A, the same note as the 1st string at fret 7. Frets 1 to 5 do not exist on it
 The open 5th string is always written **0** in tab. With a capo, you raise the 5th string too, often
 with a small spike or a 5th string capo. It is still 0. All tab numbers count from the capo.
 
+## Next
+
+[Reading tab](../reading-tab/) shows how tab writes the strings and frets you now know.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
 ## On the neck
 
 Every note on every string. The 5th string starts at fret 5. Its open G sits there.
 
 <NoteNeck client:load />
 
+</Part>
+
+<Part name="Tabs">
+
 ## Tabs
 
 <TopicTab id="tuning-1-open-strings" />
 <TopicTab id="tuning-2-match" />
+
+</Part>
+
+<Part name="Drill">
 
 ## Drill
 
@@ -61,6 +84,6 @@ Find each note anywhere on the neck. Many notes are in more than one place. Try 
 
 <FindNote client:load start="A" />
 
-## Next
+</Part>
 
-[Reading tab](../reading-tab/) shows how tab writes the strings and frets you now know.
+</Practice>

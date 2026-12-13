@@ -7,6 +7,8 @@ import type { Tab } from '../tabs/schema';
 import { withBase } from '../url';
 import { fixFifthString } from './fifthString';
 
+const INK = '#0a1540';
+
 /** Stops the one tab that can make sound, and frees its audio. Phones only allow a few. */
 let releaseActive: (() => void) | undefined;
 
@@ -28,7 +30,17 @@ export function setUpPlayer(root: HTMLElement): void {
       // Tabs are short, so draw them all at once. Printing needs that too.
       enableLazyLoading: false,
     },
-    display: { staveProfile: 'tab' },
+    display: {
+      staveProfile: 'tab',
+      // The same dark navy as the page's text.
+      resources: {
+        mainGlyphColor: INK,
+        secondaryGlyphColor: INK,
+        staffLineColor: '#8b93ad',
+        barSeparatorColor: INK,
+        barNumberColor: INK,
+      },
+    },
     notation: {
       // Stems and beams show how long each note lasts.
       rhythmMode: 'ShowWithBars',

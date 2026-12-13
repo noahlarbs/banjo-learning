@@ -1,11 +1,16 @@
 ---
-import { withBase } from '../lib/url';
+import Directory from '../components/Directory.astro';
+import '../styles/site.css';
 
 interface Props {
   title: string;
+  /** Show the module list at the side. */
+  directory?: boolean;
+  /** The id of the topic page being shown. */
+  current?: string;
 }
 
-const { title } = Astro.props;
+const { title, directory = true, current } = Astro.props;
 ---
 
 <!doctype html>
@@ -16,122 +21,11 @@ const { title } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <nav>
-      <a href={withBase()}>Banjo catalog</a>
-    </nav>
-    <main>
-      <slot />
-    </main>
+    <div class:list={['shell', { 'with-directory': directory }]}>
+      {directory && <Directory current={current} />}
+      <main>
+        <slot />
+      </main>
+    </div>
   </body>
 </html>
-
-<style is:global>
-  body {
-    max-width: 48rem;
-    margin: 0 auto;
-    padding: 1rem;
-    font-family: system-ui, sans-serif;
-    line-height: 1.5;
-  }
-  table {
-    border-collapse: collapse;
-  }
-  th,
-  td {
-    border: 1px solid #888;
-    padding: 0.25rem 0.75rem;
-    text-align: left;
-  }
-  .choices {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    margin-block: 1rem;
-    padding: 0;
-    border: 0;
-  }
-  .choices label {
-    position: relative;
-  }
-  .choices input {
-    position: absolute;
-    opacity: 0;
-  }
-  .choices span {
-    display: inline-block;
-    min-width: 2.75rem;
-    padding: 0.5rem;
-    border: 1px solid #888;
-    border-radius: 0.25rem;
-    text-align: center;
-    cursor: pointer;
-  }
-  .choices input:checked + span {
-    background: #1a3d6d;
-    border-color: #1a3d6d;
-    color: #fff;
-  }
-  .choices input:focus-visible + span {
-    outline: 3px solid #0060d0;
-    outline-offset: 2px;
-  }
-  .neck {
-    overflow-x: auto;
-  }
-  /* Too small to read if squeezed, so phones scroll sideways. */
-  .neck svg {
-    width: 100%;
-    min-width: 36rem;
-  }
-  .neck .fret,
-  .neck .string {
-    stroke: #888;
-  }
-  .neck .nut {
-    stroke: #333;
-    stroke-width: 5;
-  }
-  .neck text {
-    text-anchor: middle;
-    dominant-baseline: central;
-    font-size: 13px;
-  }
-  .neck .fret-number {
-    fill: #666;
-  }
-  .neck .mark circle {
-    fill: #fff;
-    stroke: #1a3d6d;
-    stroke-width: 2;
-  }
-  .neck .mark text {
-    fill: #111;
-  }
-  .neck .root circle {
-    fill: #1a3d6d;
-  }
-  .neck .root text {
-    fill: #fff;
-  }
-  .neck .target {
-    fill: transparent;
-    cursor: pointer;
-  }
-  .neck .target:hover {
-    fill: rgb(0 96 208 / 15%);
-  }
-  .neck .target:focus-visible {
-    outline: none;
-    stroke: #0060d0;
-    stroke-width: 3;
-  }
-  .drill {
-    margin-block: 2rem;
-  }
-  .drill button {
-    min-width: 4rem;
-    min-height: 2.75rem;
-    margin-right: 0.5rem;
-    font: inherit;
-  }
-</style>

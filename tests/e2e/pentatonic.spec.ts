@@ -1,4 +1,4 @@
-import { expect, test } from './test';
+import { choose, expect, show, test } from './test';
 
 test('the major pentatonic page has every part, in any key', async ({ page, request }) => {
   const errors: string[] = [];
@@ -8,6 +8,7 @@ test('the major pentatonic page has every part, in any key', async ({ page, requ
 
   await expect(page.locator('section.tab')).toHaveCount(5);
   await expect(page.locator('section.tab[data-rendered]')).toHaveCount(5);
+  await show(page, 'Drill');
   await expect(page.getByRole('region', { name: 'Find the degree' })).toBeVisible();
 
   const href = await page
@@ -16,7 +17,9 @@ test('the major pentatonic page has every part, in any key', async ({ page, requ
   expect((await request.get(href!)).status()).toBe(200);
 
   await page.locator('label', { hasText: /^A$/ }).click();
+  await show(page, 'Tabs');
   await expect(page.getByRole('region', { name: 'Plain scale' })).toContainText('capo on fret 2');
+  await choose(page, 'Up the neck');
   const up = page.getByRole('region', { name: 'Up the neck' });
   await expect(up).toContainText('Moved up 2 frets.');
 

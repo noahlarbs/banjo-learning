@@ -5,9 +5,14 @@ module: 16
 order: 1
 ---
 
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
 import HearChord from '../../components/HearChord';
 import NeckExplorer from '../../components/NeckExplorer';
 import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
 
 ## You need
 
@@ -26,17 +31,6 @@ Most of the time you need only three chords: the 1, 4, and 5. In G, those are G,
 
 Play quieter than the singer. In other keys, use a capo, and keep the same three shapes.
 
-## The chords on the neck
-
-<NeckExplorer client:load start="1" />
-
-## Tabs
-
-<TopicTab id="backup-1-g" />
-<TopicTab id="backup-2-c" />
-<TopicTab id="backup-3-d" />
-<TopicTab id="backup-4-1-4-5" />
-
 ## Exercises
 
 Go in order. They get harder.
@@ -47,10 +41,39 @@ Go in order. They get harder.
 4. Play the 1 4 5 loop with the metronome, then a little faster.
 5. Sing or hum a song you know, and change chords where it needs them.
 
-<HearChord client:load />
-
 ## More to study
 
 - [Eli Gilbert's playlists](https://www.youtube.com/@EliGilbertBanjo/playlists), for his rolling backup series
 - [Backup Banjo](https://www.melbay.com/Products/93771BCDEB/backup-banjo.aspx), a book
 - [Banjo Hangout tabs](https://www.banjohangout.org/tab/), shared by players
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## The chords on the neck
+
+<NeckExplorer client:load start="1" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="backup-1-g" />
+<TopicTab id="backup-2-c" />
+<TopicTab id="backup-3-d" />
+<TopicTab id="backup-4-1-4-5" />
+
+</Part>
+
+<Part name="Drill">
+
+<HearChord client:load />
+
+</Part>
+
+</Practice>
