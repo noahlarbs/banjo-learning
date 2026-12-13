@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 
 test('home page opens under the GitHub Pages path', async ({ page }) => {
   const errors: string[] = [];

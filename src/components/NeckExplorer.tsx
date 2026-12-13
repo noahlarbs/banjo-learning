@@ -1,0 +1,65 @@
+import { useEffect, useState } from 'preact/hooks';
+import { currentKey, startKey } from '../lib/key';
+import { markNeck } from '../lib/music/neck';
+import { chordInKey, scaleTones, type ScaleName } from '../lib/music/theory';
+import Neck, { type Labels } from './Neck';
+
+const VIEWS = {
+  'major pentatonic': 'Major pentatonic',
+  major: 'Major scale',
+  '1': '1 chord',
+  '4': '4 chord',
+  '5': '5 chord',
+} as const;
+
+export type View = keyof typeof VIEWS;
+
+export default function NeckExplorer({ start = 'major pentatonic' }: { start?: View }) {
+  const [view, setView] = useState<View>(start);
+  const [labels, setLabels] = useState<Labels>('notes');
+  useEffect(startKey, []);
+
+  const key = currentKey.value;
+  const chord = view === '1' || view === '4' || view === '5';
+  const shown = chord
+    ? chordInKey(key, Number(view) as 1 | 4 | 5)
+    : { name: key, tones: scaleTones(key, view as ScaleName) };
+  const title = chord
+    ? `${shown.name} chord, the ${view} chord in ${key}`
+    : `${key} ${view === 'major' ? 'major scale' : view}`;
+
+  return (
+    <div>
+      <label>
+        Show{' '}
+        <select value={view} onChange={(e) => setView(e.currentTarget.value as View)}>
+          {Object.entries(VIEWS).map(([value, name]) => (
+            <option key={value} value={value}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <fieldset class="choices">
+        <legend>Labels</legend>
+        {(['notes', 'degrees'] as const).map((value) => (
+          <label key={value}>
+            <input
+              type="radio"
+              name="labels"
+              checked={labels === value}
+              onChange={() => setLabels(value)}
+            />
+            <span>{value === 'notes' ? 'Notes' : 'Degrees'}</span>
+          </label>
+        ))}
+      </fieldset>
+      <h2>{title}</h2>
+      <p data-testid="tones">
+        Notes: {shown.tones.map((t) => t.note).join(' ')}. Degrees:{' '}
+        {shown.tones.map((t) => t.degree).join(' ')}.
+      </p>
+      <Neck marks={markNeck(shown.tones, 12)} labels={labels} />
+    </div>
+  );
+}

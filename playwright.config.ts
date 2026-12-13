@@ -10,8 +10,6 @@ export default defineConfig({
   use: {
     baseURL: url,
     trace: 'retain-on-failure',
-    // Some sandboxes stop Chromium from starting helper processes. CI runs it the normal way.
-    launchOptions: { args: process.env.BROWSER_SINGLE_PROCESS ? ['--single-process'] : [] },
   },
   projects: [
     { name: 'laptop', use: { ...devices['Desktop Chrome'] } },
