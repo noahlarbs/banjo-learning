@@ -1,0 +1,13 @@
+title: D with a forward roll
+topic: backup-licks-d
+order: 1
+kind: backup
+key: G
+moves: capo
+chords: [D, D]
+tempo: 80
+playtested: false
+about: Hold the D chord near the nut (frets 0 2 3 4 on strings 4 to 1). The thumb stays on the 3rd and 4th strings, so the open G on the 5th string does not clash.
+tex: |
+  :8 2.3 3.2 4.1 2.3 3.2 4.1 2.3 4.1 |
+  0.4 3.2 4.1 2.3 3.2 4.1 0.4 4.1

@@ -417,6 +417,36 @@ td {
 .beats li:first-child {
   border-color: var(--ink);
 }
+/* Follow the changes: one box for each bar of the chart. */
+.chart {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  max-width: 24rem;
+  padding: 0;
+  list-style: none;
+}
+.chart li {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  border: 2px solid var(--line);
+  border-radius: 0.25rem;
+  font-weight: 700;
+}
+.chart li.now {
+  border-color: var(--ink);
+}
+.chart li.right {
+  background: var(--soft);
+  border-color: var(--ink);
+}
+.chart li.wrong {
+  border-style: dashed;
+}
+.chart small {
+  font-weight: 400;
+}
 /* The beats you chop on, when vamping. */
 .beats li.chop {
   border-style: dashed;

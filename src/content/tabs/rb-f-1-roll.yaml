@@ -1,0 +1,13 @@
+title: F with a forward roll
+topic: backup-f-and-e-minor
+order: 1
+kind: backup
+key: G
+moves: capo
+chords: [F, F]
+tempo: 80
+playtested: false
+about: The F chord near the nut is the F shape (frets 3 2 1 3). The thumb moves between the 3rd and 4th strings. Leave out the open 5th string, because its G clashes with F.
+tex: |
+  :8 2.3 1.2 3.1 3.4 1.2 3.1 2.3 3.1 |
+  2.3 1.2 3.1 3.4 1.2 3.1 2.3 3.1

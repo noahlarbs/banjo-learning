@@ -1,0 +1,75 @@
+---
+title: Backup licks for C
+summary: The 4 chord in G. Two fingers move from G, and the roll keeps going.
+module: 16
+order: 3
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FollowChanges from '../../components/FollowChanges';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Backup licks for G](../backup-licks-g/): slides, hammer-ons, and chord notes. [Chords in a
+key](../chords-in-a-key/): C is the 4 chord in G.
+
+## The idea
+
+**C** is the chord you will meet most often after G. The C chord near the nut is frets **2 0 1 2**
+on strings 4 to 1. Its notes are C, E, and G.
+
+From G, only two fingers go down: fret 1 on the 2nd string (B becomes C) and fret 2 on the 1st
+string (D becomes E). The open 3rd and 5th strings are both G, which is in the C chord too, so your
+thumb can keep playing them.
+
+Licks for C work the same way as for G:
+
+- **Hammer-on to the root.** Pick the open 2nd string (B) and hammer to fret 1 (C). The lick starts
+  just below the root and lands on it.
+- **Move the thumb to the 4th string.** Fret 2 is E, the 3rd of the chord. It gives the roll a lower
+  note to push from.
+
+When the song changes chord, **change on beat 1.** Put the new shape down as the thumb plays the
+first note of the bar.
+
+## Next
+
+[Backup licks for D](../backup-licks-d/), the 5 chord, and D7.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The 4 chord. In G, that is C.
+
+<NeckExplorer client:load start="4" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="rb-c-1-roll" />
+<TopicTab id="rb-c-2-hammer" />
+<TopicTab id="rb-c-3-g-to-c" />
+
+</Part>
+
+<Part name="Drill">
+
+<FollowChanges client:load chords={['G', 'C']} />
+
+</Part>
+
+</Practice>

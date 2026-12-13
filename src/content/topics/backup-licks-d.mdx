@@ -1,0 +1,71 @@
+---
+title: Backup licks for D
+summary: The 5 chord in G, and D7, the chord that leads home.
+module: 16
+order: 4
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FollowChanges from '../../components/FollowChanges';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Backup licks for C](../backup-licks-c/). [7th chords](../seventh-chords/): D7 adds a C, which pulls
+toward G.
+
+## The idea
+
+**D** is the 5 chord in G. Near the nut, it is frets **0 2 3 4** on strings 4 to 1. Its notes are
+D, F#, and A.
+
+One thing changes from G and C: **the open 5th string is G, which is not in the D chord.** It
+clashes a little. So keep the thumb on the 3rd and 4th strings for D. Some players use the 5th string
+anyway, for a hanging sound, but start without it.
+
+**D7** adds one note: move a finger to the 2nd string, fret 1. That C is the b7 of D. It wants to
+step down to B, which is in the G chord. So:
+
+- Play **D** when the song sits on the 5 chord.
+- Switch to **D7** in the last bar before G, to lead the ear home.
+
+## Next
+
+[F and E minor](../backup-f-and-e-minor/), two more chords that show up in songs in G.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The 5 chord. In G, that is D.
+
+<NeckExplorer client:load start="5" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="rb-d-1-roll" />
+<TopicTab id="rb-d-2-d7" />
+<TopicTab id="rb-d-3-home" />
+
+</Part>
+
+<Part name="Drill">
+
+<FollowChanges client:load chords={['G', 'D']} />
+
+</Part>
+
+</Practice>

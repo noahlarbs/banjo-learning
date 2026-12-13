@@ -1,0 +1,66 @@
+---
+title: Quick changes
+summary: When a chord lasts only two beats, shorten the roll or pinch.
+module: 16
+order: 6
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FollowChanges from '../../components/FollowChanges';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+Backup over [G](../backup-licks-g/), [C](../backup-licks-c/), and [D](../backup-licks-d/). [The beat
+and counting](../beat-and-counting/): a bar of 4/4 has 8 eighth notes.
+
+## The idea
+
+A full roll takes a whole bar: 8 notes. Many songs change chord in the **middle of a bar**, after
+only two beats. There is no room for a full roll. Two ways to handle it:
+
+- **Half a roll.** Play 4 notes on one chord, then 4 on the next. Thumb, index, middle, index works
+  well, because it ends close to where the next half starts.
+- **Pinch.** One pinch on each beat, two beats per chord. It is simple, and it keeps you on time
+  when the changes come fast.
+
+Get the new shape down **before** the beat it lands on. Look ahead in the song, not at your hands.
+Change only the fingers you must. G to C, for example, needs only two fingers to move.
+
+## Next
+
+[Rolling backup in 3/4](../rolling-backup-waltz/), for waltzes.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<NeckExplorer client:load start="1" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="rb-quick-1-two-beats" />
+<TopicTab id="rb-quick-2-pinches" />
+
+</Part>
+
+<Part name="Drill">
+
+<FollowChanges client:load chords={['G', 'C', 'D']} />
+
+</Part>
+
+</Practice>

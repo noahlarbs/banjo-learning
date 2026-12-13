@@ -1,0 +1,13 @@
+title: C with a forward roll
+topic: backup-licks-c
+order: 1
+kind: backup
+key: G
+moves: capo
+chords: [C, C]
+tempo: 80
+playtested: false
+about: Hold the C chord (frets 2 0 1 2 on strings 4 to 1). Bar 1 rolls on the top three strings with the 5th string. Bar 2 moves the thumb to the 4th string, fret 2, an E.
+tex: |
+  :8 0.3 1.2 2.1 0.5 1.2 2.1 0.5 2.1 |
+  2.4 1.2 2.1 0.3 1.2 2.1 2.4 2.1

@@ -1,0 +1,13 @@
+title: E minor with a forward roll
+topic: backup-f-and-e-minor
+order: 3
+kind: backup
+key: G
+moves: capo
+chords: [Em, Em]
+tempo: 80
+playtested: false
+about: E minor is the G chord with the 1st string at fret 2, plus fret 2 on the 4th string for a low E. The open 5th string (G) is in the chord, so you can use it.
+tex: |
+  :8 0.3 0.2 2.1 0.5 0.2 2.1 0.5 2.1 |
+  2.4 0.2 2.1 0.3 0.2 2.1 2.4 2.1

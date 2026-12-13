@@ -1,0 +1,13 @@
+title: D, then D7
+topic: backup-licks-d
+order: 2
+kind: backup
+key: G
+moves: capo
+chords: [D, D7]
+tempo: 80
+playtested: false
+about: Bar 2 moves one finger to the 2nd string, fret 1. That C is the b7, and it pulls toward G. Use D7 in the bar before you go home.
+tex: |
+  :8 2.3 3.2 4.1 2.3 3.2 4.1 2.3 4.1 |
+  2.3 1.2 4.1 2.3 1.2 4.1 2.3 4.1
