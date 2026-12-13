@@ -1,0 +1,15 @@
+title: A major and a minor 3rd
+topic: major-and-minor-thirds
+order: 1
+kind: exercise
+key: G
+moves: capo
+chords: [G, G, G, G]
+tempo: 60
+playtested: false
+about: Bar 1 is G to B, a major 3rd. Bar 2 is B to D, a minor 3rd. Bar 3 plays each pair at once. Bar 4 stacks both thirds, G B D, and you hear a G chord.
+tex: |
+  :2 0.3 0.2 |
+  0.2 0.1 |
+  (0.3 0.2) (0.2 0.1) |
+  :1 (0.3 0.2 0.1)

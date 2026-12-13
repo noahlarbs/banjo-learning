@@ -1,0 +1,76 @@
+---
+title: Major and minor thirds
+summary: Three half steps or four. The small difference that makes music sound happy or sad.
+module: 3
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindInterval from '../../components/FindInterval';
+import IntervalNeck from '../../components/IntervalNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Counting frets](../counting-frets/): an interval is a distance in half steps. On one string, count
+frets. Across strings, add the gap between the open strings.
+
+## The idea
+
+Two intervals matter more than the rest, because chords are built from them:
+
+- **Major 3rd:** 4 half steps. It sounds bright and happy.
+- **Minor 3rd:** 3 half steps. It sounds darker, a little sad.
+
+Your open strings already have both:
+
+- **3rd string to 2nd string** is G to B, 4 half steps: a major 3rd.
+- **2nd string to 1st string** is B to D, 3 half steps: a minor 3rd.
+
+Stack the two, G then B then D, and you get a **G chord**. That is why the open strings sound so
+good together. Module 6 builds every chord this way.
+
+A quick way to find thirds on the 3rd and 2nd strings: they start 4 half steps apart. So the same
+fret on both is a major 3rd. One fret lower on the 2nd string is a minor 3rd.
+
+The names "major" and "minor" come from the major scale. Module 4 explains them.
+
+## Next
+
+Module 4, the major scale, is next. It shows where names such as "third" come from.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Only G, the major 3rd (B), and the minor 3rd (Bb) above it.
+
+<IntervalNeck client:load only={[3, 4]} start="names" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="thirds-1-open" />
+<TopicTab id="thirds-2-up-the-neck" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindInterval client:load steps={[3, 4]} />
+
+</Part>
+
+</Practice>
