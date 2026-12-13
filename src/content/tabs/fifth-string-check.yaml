@@ -1,0 +1,11 @@
+title: 5th string check
+topic: sound-test
+kind: scale
+key: G
+moves: fixed
+tempo: 80
+playtested: false
+about: Fret 7 on the 1st string and on the 5th string are the same note. In each pair, both should sound the same.
+tex: |
+  :4 7.1 7.5 9.1 9.5 |
+  7.1 7.5 0.5 0.5
