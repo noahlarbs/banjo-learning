@@ -1,0 +1,14 @@
+title: Major, then minor
+topic: degrees-and-interval-names
+order: 2
+kind: exercise
+key: G
+moves: capo
+tempo: 60
+playtested: false
+about: Bar 1 is G to B, the 3 of G major, a major 3rd. Bar 2 lowers it one fret to Bb, a minor 3rd. Bars 3 and 4 do the same with the 7, F# then F.
+tex: |
+  :2 0.3 4.3 |
+  0.3 3.3 |
+  0.3 11.3 |
+  0.3 10.3

@@ -1,0 +1,15 @@
+title: G major on one string
+topic: the-major-scale
+order: 1
+kind: scale
+key: G
+moves: capo
+scale: G major
+tempo: 70
+playtested: false
+about: All on the 3rd string, so you can see the steps. Frets 0 2 4 5 7 9 11 12. Each gap is 2 frets (whole step), except 4 to 5 and 11 to 12, which are 1 fret (half step).
+tex: |
+  :4 0.3 2.3 4.3 5.3 |
+  7.3 9.3 11.3 12.3 |
+  11.3 9.3 7.3 5.3 |
+  4.3 2.3 :2 0.3

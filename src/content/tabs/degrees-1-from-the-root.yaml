@@ -1,0 +1,15 @@
+title: Each degree against the root
+topic: degrees-and-interval-names
+order: 1
+kind: exercise
+key: G
+moves: capo
+scale: G major
+tempo: 70
+playtested: false
+about: Open G, then each degree of the G major scale above it, on the 3rd string. The pairs are a major 2nd, major 3rd, perfect 4th, perfect 5th, major 6th, major 7th, and the octave. The last pinch plays both Gs at once, on the open 3rd and 5th strings.
+tex: |
+  :4 0.3 2.3 0.3 4.3 |
+  0.3 5.3 0.3 7.3 |
+  0.3 9.3 0.3 11.3 |
+  0.3 12.3 :2 (0.3 0.5)

@@ -1,0 +1,87 @@
+---
+title: The major scale
+summary: Seven notes built from one pattern of whole and half steps. Number them 1 to 7, and you have degrees.
+module: 4
+order: 1
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindDegree from '../../components/FindDegree';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Notes and half steps](../notes-and-half-steps/): one fret is a half step, and two frets are a
+**whole step**. [Note names](../note-names/): the 12 notes, and no sharp between B and C or E and F.
+
+## The idea
+
+A **scale** is a set of notes that belong together. Most songs you play use the **major scale**.
+
+Pick a starting note. This is the **root note**, the note that sounds like home. Then climb in this
+pattern of whole (W) and half (H) steps:
+
+**W W H W W W H**
+
+Seven steps take you to the root again, one octave up. Start on G, the open 3rd string:
+
+| Note | Fret on the 3rd string | Step up to the next | Degree |
+| ---- | ---------------------- | ------------------- | ------ |
+| G    | 0                      | W                   | 1      |
+| A    | 2                      | W                   | 2      |
+| B    | 4                      | H                   | 3      |
+| C    | 5                      | W                   | 4      |
+| D    | 7                      | W                   | 5      |
+| E    | 9                      | W                   | 6      |
+| F#   | 11                     | H                   | 7      |
+| G    | 12                     |                     | 1      |
+
+That gives **G A B C D E F#**, then G again. The pattern needs F#, not F, so that the last step is
+a half step.
+
+The last column numbers the notes from the root: G is 1, A is 2, up to F#, which is 7. Each number
+is a **degree**. The root is always 1. Degrees let you talk about any key at once: "the 5" is D in G,
+and A in D.
+
+The same pattern works from any root note. Pick another key above, and the neck and tabs follow.
+
+## Next
+
+[Degrees and interval names](../degrees-and-interval-names/) shows where names such as "major
+3rd" come from.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Pick "Degrees" to see the numbers. The dark notes are the root.
+
+<NeckExplorer client:load start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="major-1-one-string" />
+<TopicTab id="major-2-first-position" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindDegree client:load />
+
+</Part>
+
+</Practice>
