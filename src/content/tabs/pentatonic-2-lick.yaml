@@ -1,0 +1,13 @@
+title: A lick
+topic: major-pentatonic
+order: 2
+kind: lick
+key: G
+moves: capo
+scale: G major pentatonic
+tempo: 80
+playtested: false
+about: A lick is a short phrase you can drop into a song. This one uses a hammer-on and lands on the 1.
+tex: |
+  :8 2.4 0.3{h} 2.3 0.2 0.1 2.1 0.1 0.2 |
+  2.3 0.2 2.4 0.4 :2 0.3

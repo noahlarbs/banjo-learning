@@ -6,6 +6,8 @@ export const tabSchema = z.strictObject({
   title: z.string(),
   /** The page this tab belongs to. */
   topic: z.string(),
+  /** Where it comes among its page's tabs. */
+  order: z.number().int(),
   kind: z.enum(['scale', 'lick', 'backup', 'fill', 'solo', 'roll']),
   key: z.enum(KEYS),
   /**
