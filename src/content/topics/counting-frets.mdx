@@ -1,0 +1,92 @@
+---
+title: Counting frets
+summary: An interval is the distance between two notes. Count it in half steps, on one string or across two.
+module: 3
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindInterval from '../../components/FindInterval';
+import IntervalNeck from '../../components/IntervalNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Notes and half steps](../notes-and-half-steps/): one fret is one half step. [Open G
+tuning](../open-g-tuning/): the note on each open string.
+
+## The idea
+
+An **interval** is the distance between two notes. Measure it in half steps.
+
+**On one string, count frets.** From the open 3rd string (G) to fret 4 (B) is 4 frets, so it is 4
+half steps.
+
+**Across strings, add the gap between the open strings.** In open G, those gaps are:
+
+| From       | To         | Half steps |
+| ---------- | ---------- | ---------- |
+| 4th string | 3rd string | 5          |
+| 3rd string | 2nd string | 4          |
+| 2nd string | 1st string | 3          |
+
+So open G (3rd string) to open B (2nd string) is 4 half steps, the same as G to fret 4 on one string.
+
+Each size of interval has a name. You do not need to learn them yet:
+
+| Half steps | Name        | From G  |
+| ---------- | ----------- | ------- |
+| 1          | minor 2nd   | G to Ab |
+| 2          | major 2nd   | G to A  |
+| 3          | minor 3rd   | G to Bb |
+| 4          | major 3rd   | G to B  |
+| 5          | perfect 4th | G to C  |
+| 6          | tritone     | G to C# |
+| 7          | perfect 5th | G to D  |
+| 8          | minor 6th   | G to Eb |
+| 9          | major 6th   | G to E  |
+| 10         | minor 7th   | G to F  |
+| 11         | major 7th   | G to F# |
+| 12         | octave      | G to G  |
+
+Why is 4 half steps called a "third"? The names count notes of the major scale, not frets. They make
+full sense in module 4. For now, count frets.
+
+## Next
+
+[Major and minor thirds](../major-and-minor-thirds/) looks closely at 3 and 4 half steps, the two
+intervals that make chords sound happy or sad.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<IntervalNeck client:load />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="intervals-1-from-g" />
+<TopicTab id="intervals-2-open-strings" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindInterval client:load named={false} />
+
+</Part>
+
+</Practice>

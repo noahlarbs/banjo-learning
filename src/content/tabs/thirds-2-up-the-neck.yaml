@@ -1,0 +1,13 @@
+title: Thirds up the neck
+topic: major-and-minor-thirds
+order: 2
+kind: exercise
+key: G
+moves: capo
+scale: G major
+tempo: 60
+playtested: false
+about: Pinches on the 3rd and 2nd strings, climbing the G major scale. The open 2nd string is 4 half steps above the open 3rd. So when both frets are the same, the pair is a major 3rd. When the 2nd string fret is one lower, it is a minor 3rd.
+tex: |
+  :4 (0.3 0.2) (2.3 1.2) (4.3 3.2) (5.3 5.2) |
+  (7.3 7.2) (9.3 8.2) (11.3 10.2) (12.3 12.2)
