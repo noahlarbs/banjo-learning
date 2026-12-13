@@ -56,18 +56,33 @@ const pagesOf = (number: number) => pages.filter((p) => p.data.module === number
         <li>
           {group.name}
           <ul>
-            {pages
-              .filter((p) => p.data.module >= group.from && p.data.module <= group.to)
-              .map((p) => (
-                <li>
-                  <a
-                    href={withBase(`${p.id}/`)}
-                    aria-current={p.id === current ? 'page' : undefined}
-                  >
-                    {p.data.title}
-                  </a>
-                </li>
-              ))}
+            {Array.from({ length: group.to - group.from + 1 }, (_, i) => group.from + i)
+              .filter((number) => pagesOf(number).length > 0)
+              .map((number) => {
+                const own = pagesOf(number);
+                const name = `${number}. ${MODULES[number as ModuleNumber]}`;
+                return (
+                  <li>
+                    <a class:list={{ here: here === number }} href={withBase(`${own[0]!.id}/`)}>
+                      {name}
+                    </a>
+                    {here === number && (
+                      <ul>
+                        {own.map((p) => (
+                          <li>
+                            <a
+                              href={withBase(`${p.id}/`)}
+                              aria-current={p.id === current ? 'page' : undefined}
+                            >
+                              {p.data.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
           </ul>
         </li>
       ))}

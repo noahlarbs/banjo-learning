@@ -58,6 +58,19 @@ test('the rolling backup page says A and B work with a capo', async ({ page }) =
   await expect(page.getByText('G, C, D, F, and E minor')).toBeVisible();
 });
 
+test('only the first backup page has a key picker, and the rest stay in G', async ({ page }) => {
+  await page.goto('./rolling-backup-g/');
+  await expect(page.getByRole('group', { name: 'Key' })).toHaveCount(1);
+  // Pick A here, then check the next page ignores it.
+  await page.locator('label', { hasText: /^A$/ }).click();
+  await page.goto('./backup-licks-c/');
+  await expect(page.getByRole('group', { name: 'Key' })).toHaveCount(0);
+  await show(page, 'Neck');
+  await expect(page.getByRole('heading', { name: 'C chord, the 4 chord in G' })).toBeVisible();
+  await show(page, 'Tabs');
+  await expect(page.locator('section.tab').first()).not.toContainText('capo');
+});
+
 test('follow the changes plays a chart and scores each bar', async ({ page }) => {
   test.setTimeout(60_000);
   await page.goto('./backup-licks-c/');
