@@ -1,0 +1,15 @@
+---
+import KeyPicker from '../components/KeyPicker';
+import NeckExplorer from '../components/NeckExplorer';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Neck · Banjo catalog">
+  <h1>Neck</h1>
+  <p>
+    Pick a key to see where its notes are. A <strong>degree</strong> is a note's number in the key:
+    the key note is 1. The darker dots are the 1.
+  </p>
+  <KeyPicker client:load />
+  <NeckExplorer client:load />
+</Base>
