@@ -1,0 +1,15 @@
+title: G major near the nut
+topic: the-major-scale
+order: 2
+kind: scale
+key: G
+moves: capo
+scale: G major
+tempo: 70
+playtested: false
+about: The same eight notes, across the strings near the nut. Start on the open 3rd string, G, and end on the 1st string at fret 5, G one octave up. Then come back down.
+tex: |
+  :4 0.3 2.3 0.2 1.2 |
+  0.1 2.1 4.1 5.1 |
+  4.1 2.1 0.1 1.2 |
+  0.2 2.3 :2 0.3

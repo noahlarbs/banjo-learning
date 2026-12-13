@@ -1,0 +1,87 @@
+---
+title: Degrees and interval names
+summary: Why 4 half steps is called a major 3rd. Interval names count degrees of the major scale.
+module: 4
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindInterval from '../../components/FindInterval';
+import IntervalNeck from '../../components/IntervalNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The major scale](../the-major-scale/): W W H W W W H, numbered 1 to 7 as degrees. [Counting
+frets](../counting-frets/): an interval is a distance in half steps, and each size has a name.
+
+## The idea
+
+Module 3 gave names such as "major 3rd" without saying why. Here is why.
+
+**The number counts degrees.** From the root to degree 3 is a **3rd**. Count both ends: 1, 2, 3.
+From the root to degree 5 is a **5th**. So in G, G to B is a 3rd, and G to D is a 5th.
+
+**The word says which size.** Measure each degree of the major scale from the root:
+
+| Degree | In G | Half steps | Name        |
+| ------ | ---- | ---------- | ----------- |
+| 2      | A    | 2          | major 2nd   |
+| 3      | B    | 4          | major 3rd   |
+| 4      | C    | 5          | perfect 4th |
+| 5      | D    | 7          | perfect 5th |
+| 6      | E    | 9          | major 6th   |
+| 7      | F#   | 11         | major 7th   |
+| 1      | G    | 12         | octave      |
+
+- **Major:** the size you get in the major scale, for 2nds, 3rds, 6ths, and 7ths.
+- **Minor:** one half step smaller than major. G to Bb is 3 half steps, a minor 3rd.
+- **Perfect:** 4ths, 5ths, and octaves. They sound so stable that they are not called major or minor.
+
+That is also where a degree like **b3** comes from. It means "the 3, lowered one half step". In G,
+the b3 is Bb. You will meet it in module 5, the minor scale.
+
+## Next
+
+[Major pentatonic](../major-pentatonic/) keeps five of the seven degrees, for a scale that fits almost
+anywhere.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Only the notes of G major, named by their interval above G.
+
+<IntervalNeck client:load only={[2, 4, 5, 7, 9, 11]} start="names" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="degrees-1-from-the-root" />
+<TopicTab id="degrees-2-major-minor" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindInterval
+  client:load
+  steps={[2, 3, 4, 5, 7, 9, 11, 12]}
+  start={{ root: { string: 3, fret: 0 }, steps: 7 }}
+/>
+
+</Part>
+
+</Practice>
