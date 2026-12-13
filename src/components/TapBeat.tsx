@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { audioNow, pluckAt } from '../lib/audio/pluck';
 import { pitchAt, type StringNumber } from '../lib/music/tuning';
-import { beatLength, judge, nearestBeat, summary, type Tap } from '../lib/rhythm';
+import {
+  beatLength,
+  chopCounts,
+  judge,
+  nearestBeat,
+  nearestCount,
+  summary,
+  type Tap,
+} from '../lib/rhythm';
 
 /** Bars you tap, after one bar of count-in. */
 const BARS = 4;
@@ -14,16 +22,23 @@ const ROLLS: Record<3 | 4, StringNumber[]> = {
   3: [3, 2, 1, 5, 2, 1],
 };
 
+/** A low G, like a bass player, under the chops. */
+const BASS = 43;
+
 type State = 'idle' | 'count-in' | 'tapping' | 'done';
 
 interface Props {
-  /** click: one note on each beat. roll: a forward roll, with the beat inside it. */
-  sound?: 'click' | 'roll';
+  /**
+   * click: one note on each beat. roll: a forward roll, with the beat inside it.
+   * chop: a bass note on the strong beats. You tap the off-beats in between, like a vamp.
+   */
+  sound?: 'click' | 'roll' | 'chop';
   start?: 3 | 4;
 }
 
 /** Plays a steady beat. You tap along, and it tells you how close you were. */
 export default function TapBeat({ sound = 'click', start = 4 }: Props) {
+  const chop = sound === 'chop';
   const [perBar, setPerBar] = useState<3 | 4>(start);
   const [tempo, setTempo] = useState(80);
   const [state, setState] = useState<State>('idle');
@@ -46,6 +61,9 @@ export default function TapBeat({ sound = 'click', start = 4 }: Props) {
       const countIn = i < perBar;
       if (sound === 'click' || countIn) {
         pluckAt(i % perBar === 0 ? HIGH : LOW, at, i % perBar === 0 ? 0.3 : 0.18);
+      }
+      if (chop && !countIn && !chopCounts(perBar).includes((i % perBar) + 1)) {
+        pluckAt(BASS, at, 0.35);
       }
       if (sound === 'roll' && !countIn && i % perBar === 0) {
         const roll = ROLLS[perBar];
@@ -75,7 +93,9 @@ export default function TapBeat({ sound = 'click', start = 4 }: Props) {
 
   const tap = () => {
     if (state !== 'tapping') return;
-    const found = nearestBeat(audioNow(), run.current.start, length);
+    const found = chop
+      ? nearestCount(audioNow(), run.current.start, length, perBar, chopCounts(perBar))
+      : nearestBeat(audioNow(), run.current.start, length);
     if (found.beat < perBar || found.beat >= total) return;
     setTaps((t) => [...t, found]);
     setLast(judge(found.offset));
@@ -84,13 +104,25 @@ export default function TapBeat({ sound = 'click', start = 4 }: Props) {
   const count = beat >= 0 ? (beat % perBar) + 1 : 0;
 
   return (
-    <section class="drill" aria-label="Tap the beat" data-state={state}>
-      <h2>Tap the beat</h2>
-      <p>
-        Press Start. The first bar counts you in. Then tap the big button, or press Space on it, on
-        every beat for {BARS} bars.
-        {sound === 'roll' && ' The roll plays two notes for each beat, so tap every other note.'}
-      </p>
+    <section
+      class="drill"
+      aria-label={chop ? 'Chop on the off-beat' : 'Tap the beat'}
+      data-state={state}
+    >
+      <h2>{chop ? 'Chop on the off-beat' : 'Tap the beat'}</h2>
+      {chop ? (
+        <p>
+          Press Start. The first bar counts you in. Then a bass note plays on{' '}
+          {perBar === 4 ? '1 and 3' : '1'}. Tap the big button, or press Space on it, in the gaps:
+          on {perBar === 4 ? '2 and 4' : '2 and 3'}, for {BARS} bars. That is where your vamp goes.
+        </p>
+      ) : (
+        <p>
+          Press Start. The first bar counts you in. Then tap the big button, or press Space on it,
+          on every beat for {BARS} bars.
+          {sound === 'roll' && ' The roll plays two notes for each beat, so tap every other note.'}
+        </p>
+      )}
       <fieldset class="choices">
         <legend>Beats in a bar</legend>
         {([4, 3] as const).map((value) => (
@@ -124,7 +156,13 @@ export default function TapBeat({ sound = 'click', start = 4 }: Props) {
       </p>
       <ol class="beats" aria-hidden="true">
         {Array.from({ length: perBar }, (_, i) => (
-          <li key={i} class={count === i + 1 ? 'lit' : ''}>
+          <li
+            key={i}
+            class={[
+              count === i + 1 ? 'lit' : '',
+              chop && chopCounts(perBar).includes(i + 1) ? 'chop' : '',
+            ].join(' ')}
+          >
             {i + 1}
           </li>
         ))}

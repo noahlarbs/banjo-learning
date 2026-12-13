@@ -1,0 +1,19 @@
+title: Waltz vamp in G
+topic: waltz-vamp
+order: 1
+kind: backup
+key: G
+moves: shift
+chords: [G, G, C, C, D, D, G, G]
+tempo: 100
+playtested: false
+about: Boom, chick, chick. A bass note on 1, then a short chop on 2 and on 3. Same shapes as 1 4 5 near fret 5. Lean on the bass note, and keep the chops light.
+tex: |
+  \ts 3 4 :4 5.4 :8 (4.3 3.2 5.1) r (4.3 3.2 5.1) r |
+  :4 5.4 :8 (4.3 3.2 5.1) r (4.3 3.2 5.1) r |
+  :4 5.4 :8 (5.3 5.2 5.1) r (5.3 5.2 5.1) r |
+  :4 5.4 :8 (5.3 5.2 5.1) r (5.3 5.2 5.1) r |
+  :4 4.4 :8 (2.3 3.2 4.1) r (2.3 3.2 4.1) r |
+  :4 4.4 :8 (2.3 3.2 4.1) r (2.3 3.2 4.1) r |
+  :4 5.4 :8 (4.3 3.2 5.1) r (4.3 3.2 5.1) r |
+  :4 5.4 :2 (4.3 3.2 5.1)

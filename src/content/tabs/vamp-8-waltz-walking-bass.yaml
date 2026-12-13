@@ -1,0 +1,15 @@
+title: Waltz vamp with a moving bass
+topic: waltz-vamp
+order: 2
+kind: backup
+key: G
+moves: shift
+chords: [G, G, G, G]
+tempo: 100
+playtested: false
+about: Same idea, but the bass note changes each bar. Bars 1 and 3 use the F shape, with G in the bass. Bars 2 and 4 use the D shape, with B in the bass.
+tex: |
+  \ts 3 4 :4 5.4 :8 (4.3 3.2 5.1) r (4.3 3.2 5.1) r |
+  :4 9.4 :8 (7.3 8.2 9.1) r (7.3 8.2 9.1) r |
+  :4 5.4 :8 (4.3 3.2 5.1) r (4.3 3.2 5.1) r |
+  :4 9.4 :8 (7.3 8.2 9.1) r (7.3 8.2 9.1) r

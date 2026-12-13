@@ -16,6 +16,27 @@ export function nearestBeat(time: number, start: number, secondsPerBeat: number)
   return { beat, offset: time - (start + beat * secondsPerBeat) };
 }
 
+/** The counts you chop on when you vamp: 2 and 4 in 4/4, or 2 and 3 in 3/4. */
+export const chopCounts = (perBar: 3 | 4): number[] => (perBar === 4 ? [2, 4] : [2, 3]);
+
+/** Finds the nearest beat whose count, from 1, is in `counts`. */
+export function nearestCount(
+  time: number,
+  start: number,
+  secondsPerBeat: number,
+  perBar: number,
+  counts: number[],
+): Tap {
+  const middle = nearestBeat(time, start, secondsPerBeat).beat;
+  let best: Tap | undefined;
+  for (let beat = Math.max(0, middle - perBar); beat <= middle + perBar; beat++) {
+    if (!counts.includes((beat % perBar) + 1)) continue;
+    const offset = time - (start + beat * secondsPerBeat);
+    if (!best || Math.abs(offset) < Math.abs(best.offset)) best = { beat, offset };
+  }
+  return best!;
+}
+
 /** Plain words for one tap. */
 export function judge(offset: number): string {
   const ms = Math.round(Math.abs(offset) * 1000);

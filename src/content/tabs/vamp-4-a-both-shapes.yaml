@@ -1,0 +1,15 @@
+title: A with both shapes
+topic: f-and-d-shapes
+order: 2
+kind: backup
+key: A
+moves: shift
+chords: [A, A, A, A]
+tempo: 80
+playtested: false
+about: The same pattern two frets higher, so it is an A chord. The F shape is at fret 7, and the D shape is 4 frets up, at fret 11. No capo needed.
+tex: |
+  :4 7.4 :8 (6.3 5.2 7.1) r :4 11.4 :8 (9.3 10.2 11.1) r |
+  :4 7.4 :8 (6.3 5.2 7.1) r :4 11.4 :8 (9.3 10.2 11.1) r |
+  :4 7.4 :8 (6.3 5.2 7.1) r :4 11.4 :8 (9.3 10.2 11.1) r |
+  :4 7.4 :8 (6.3 5.2 7.1) r :4 11.4 :8 (9.3 10.2 11.1) r

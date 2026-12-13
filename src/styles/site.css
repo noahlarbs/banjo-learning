@@ -417,6 +417,11 @@ td {
 .beats li:first-child {
   border-color: var(--ink);
 }
+/* The beats you chop on, when vamping. */
+.beats li.chop {
+  border-style: dashed;
+  border-width: 3px;
+}
 
 @media print {
   body {
