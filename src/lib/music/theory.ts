@@ -41,6 +41,23 @@ export function chordInKey(key: Key, number: ChordNumber): { name: string; tones
   return { name: root, tones: tones(chord.notes, chord.intervals) };
 }
 
+/** The four kinds of triad, each two thirds stacked. */
+export const QUALITIES = {
+  major: { tonal: 'M', short: '', thirds: 'major 3rd, then minor 3rd' },
+  minor: { tonal: 'm', short: 'm', thirds: 'minor 3rd, then major 3rd' },
+  diminished: { tonal: 'dim', short: 'dim', thirds: 'minor 3rd, then minor 3rd' },
+  augmented: { tonal: 'aug', short: 'aug', thirds: 'major 3rd, then major 3rd' },
+} as const;
+
+export type Quality = keyof typeof QUALITIES;
+
+/** The three notes of a triad, spelled for its root, such as C Eb G for C minor. */
+export function triad(root: string, quality: Quality): Tone[] {
+  const chord = Chord.get(`${root}${QUALITIES[quality].tonal}`);
+  if (chord.empty) throw new RangeError(`Unknown chord: ${root} ${quality}`);
+  return tones(chord.notes, chord.intervals);
+}
+
 /** Which tone, if any, sounds at this pitch. Works in any octave and for any spelling. */
 export function toneAt(tonesToFind: Tone[], midi: number): Tone | undefined {
   return tonesToFind.find((t) => Note.chroma(t.note) === midi % 12);

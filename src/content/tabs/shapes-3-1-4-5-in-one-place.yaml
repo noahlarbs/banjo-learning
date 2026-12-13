@@ -1,0 +1,15 @@
+title: G, C, and D without leaving fret 5
+topic: three-movable-shapes
+order: 3
+kind: backup
+key: G
+moves: capo
+chords: [G, C, D, G]
+tempo: 80
+playtested: false
+about: All three shapes near fret 5. G is the F shape, C is the barre, and D is the D shape. Your hand barely moves between chords. This is the start of up-the-neck backup.
+tex: |
+  :8 5.4 4.3 3.2 5.1 5.4 4.3 3.2 5.1 |
+  5.4 5.3 5.2 5.1 5.4 5.3 5.2 5.1 |
+  4.4 2.3 3.2 4.1 4.4 2.3 3.2 4.1 |
+  5.4 4.3 3.2 5.1 :2 (5.4 4.3 3.2 5.1)
