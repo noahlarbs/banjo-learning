@@ -1,23 +1,35 @@
 ---
 title: Major pentatonic
 summary: Five notes that sound good over almost any major song.
-order: 1
+module: 4
+order: 2
 ---
 
 import FindDegree from '../../components/FindDegree';
 import NeckExplorer from '../../components/NeckExplorer';
 import TopicTab from '../../components/TopicTab.astro';
 
-The **major pentatonic** scale has five notes. "Penta" means five.
+## You need
 
-It is the major scale without the 4 and the 7. Those are the two notes most likely to clash, so the
-five that are left are safe to use almost anywhere.
+- **The major scale:** the seven notes that sound like "home" in a key. In G, they are G A B C D E
+  F#. You can see them on the [neck page](../neck/).
+- **Degrees:** each note of the scale gets a number, 1 to 7, counting up from the key note. That
+  number is its **degree**. The key note is always 1. In G, G is 1, A is 2, and F# is 7.
 
-The numbers are called **degrees**. In G:
+## The idea
 
-| Degree | 1   | 2   | 3   | 5   | 6   |
-| ------ | --- | --- | --- | --- | --- |
-| Note   | G   | A   | B   | D   | E   |
+A **scale** is a set of notes you choose from. The **major pentatonic** scale has five notes.
+"Penta" means five.
+
+It is the major scale without the 4 and the 7. Those two notes are the most likely to clash with the
+chords under them. The five that are left sound good almost anywhere in a major song.
+
+In G:
+
+| Degree      | 1   | 2   | 3   | 4   | 5   | 6   | 7   |
+| ----------- | --- | --- | --- | --- | --- | --- | --- |
+| Major scale | G   | A   | B   | C   | D   | E   | F#  |
+| Pentatonic  | G   | A   | B   |     | D   | E   |     |
 
 ## On the neck
 
@@ -44,7 +56,9 @@ Go in order. They get harder.
 4. Loop the [1 4 5 backup](../rolling-backup-g/), and play the scale over it.
 5. Make a four-bar solo from only these notes. Start and end on the 1.
 
-<FindDegree client:load />
+This drill asks only the five pentatonic degrees. The [Drills page](../drills/) asks all seven.
+
+<FindDegree client:load scale="major pentatonic" />
 
 ## More to study
 

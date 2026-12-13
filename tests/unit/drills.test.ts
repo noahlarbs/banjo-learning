@@ -1,6 +1,6 @@
 import { Note } from 'tonal';
 import { describe, expect, it } from 'vitest';
-import { pickNext } from '../../src/lib/drills';
+import { degreesToAsk, pickNext } from '../../src/lib/drills';
 import { KEYS } from '../../src/lib/music/keys';
 import { chordInKey } from '../../src/lib/music/theory';
 import { voicing } from '../../src/lib/music/voicing';
@@ -10,6 +10,22 @@ describe('pickNext', () => {
     for (const random of [0, 0.5, 0.999]) {
       expect(pickNext([1, 4, 5], 4, () => random)).not.toBe(4);
     }
+  });
+});
+
+describe('degreesToAsk', () => {
+  it('asks all 7 degrees of the major scale, so 4 and 7 come up', () => {
+    const degrees = degreesToAsk('major');
+    expect(degrees).toEqual(['1', '2', '3', '4', '5', '6', '7']);
+    const asked = new Set(
+      Array.from({ length: 7 }, (_, i) => pickNext(degrees, undefined, () => i / 7)),
+    );
+    expect(asked).toContain('4');
+    expect(asked).toContain('7');
+  });
+
+  it('asks only 5 degrees for the major pentatonic', () => {
+    expect(degreesToAsk('major pentatonic')).toEqual(['1', '2', '3', '5', '6']);
   });
 });
 
