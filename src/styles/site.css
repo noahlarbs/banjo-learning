@@ -128,6 +128,22 @@ h3 {
 .tools > li {
   background: var(--soft);
 }
+/* After the theory: one line per module, not per page. */
+.cards .module-list {
+  padding-left: 0;
+  list-style: none;
+}
+.cards .module-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+}
+.cards .count,
+.cards .coming {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
 
 /* A topic page */
 .need,

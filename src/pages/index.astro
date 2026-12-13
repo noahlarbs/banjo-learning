@@ -11,6 +11,16 @@ const modules = (Object.keys(THEORY).map(Number) as ModuleNumber[]).map((number)
   about: THEORY[number],
   pages: pages.filter((p) => p.data.module === number),
 }));
+
+/** The modules in a group, each with its pages. Unbuilt modules have none. */
+const modulesIn = (group: (typeof GROUPS)[number]) =>
+  Array.from({ length: group.to - group.from + 1 }, (_, i) => (group.from + i) as ModuleNumber).map(
+    (number) => ({
+      number,
+      name: MODULES[number],
+      pages: pages.filter((p) => p.data.module === number),
+    }),
+  );
 ---
 
 <Base title="Banjo catalog" directory={false}>
@@ -73,14 +83,21 @@ const modules = (Object.keys(THEORY).map(Number) as ModuleNumber[]).map((number)
       <li>
         <h3>{group.name}</h3>
         <p>{group.about}</p>
-        <ul>
-          {pages
-            .filter((p) => p.data.module >= group.from && p.data.module <= group.to)
-            .map((p) => (
-              <li>
-                <a href={withBase(`${p.id}/`)}>{p.data.title}</a>
-              </li>
-            ))}
+        <ul class="module-list">
+          {modulesIn(group).map((m) => (
+            <li>
+              {m.pages.length ? (
+                <>
+                  <a href={withBase(`${m.pages[0]!.id}/`)}>{`${m.number}. ${m.name}`}</a>
+                  <span class="count">
+                    {m.pages.length} {m.pages.length === 1 ? 'page' : 'pages'}
+                  </span>
+                </>
+              ) : (
+                <span class="coming">{`${m.number}. ${m.name}`}</span>
+              )}
+            </li>
+          ))}
         </ul>
       </li>
     ))}

@@ -7,14 +7,31 @@ const PAGES = [
   { path: 'waltz-vamp', title: 'Vamping in 3/4', tabs: 2 },
 ];
 
-test('the home page lists module 15 under playing with others', async ({ page }) => {
+test('the home page lists playing with others by module, not by page', async ({ page }) => {
   await page.goto('./');
-  const group = page.locator('li', {
+  const group = page.locator('.cards > li', {
     has: page.getByRole('heading', { name: 'Playing with others' }),
   });
-  for (const { title } of PAGES) {
-    await expect(group.getByRole('link', { name: title, exact: true })).toBeVisible();
-  }
+  const vamping = group.getByRole('link', { name: '15. Vamping', exact: true });
+  await expect(vamping).toHaveAttribute('href', /the-vamp\/$/);
+  const vampingRow = group.locator('.module-list li', {
+    has: page.getByRole('link', { name: '15. Vamping', exact: true }),
+  });
+  await expect(vampingRow).toContainText('4 pages');
+  await expect(group.getByRole('link', { name: 'The vamp', exact: true })).toHaveCount(0);
+  // Modules with no pages yet are listed, but not linked.
+  await expect(group.locator('.coming', { hasText: '20. Jam skills' })).toBeVisible();
+});
+
+test('the module list opens only the module you are in', async ({ page }) => {
+  await page.goto('./the-vamp/');
+  const menu = page.locator('.directory label');
+  if (await menu.isVisible()) await menu.click();
+  const list = page.getByRole('navigation', { name: 'Modules' });
+  await expect(list.getByRole('link', { name: 'Waltz vamp' })).toHaveCount(0);
+  await expect(list.getByRole('link', { name: 'Vamping in 3/4' })).toBeVisible();
+  await expect(list.getByRole('link', { name: 'Backup licks for G' })).toHaveCount(0);
+  await expect(list.getByRole('link', { name: '16. Rolling backup' })).toBeVisible();
 });
 
 for (const { path, title, tabs } of PAGES) {
