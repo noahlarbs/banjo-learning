@@ -17,6 +17,7 @@ describe.each(readdirSync(folder))('%s', (file) => {
 const scale: Tab = {
   title: 'Test',
   topic: 'test',
+  order: 1,
   kind: 'scale',
   key: 'G',
   moves: 'capo',
@@ -51,6 +52,12 @@ describe('checkTab', () => {
 
   it('rejects open strings in a tab that shifts', () => {
     expect(checkTab({ ...scale, moves: 'shift' })).toHaveLength(2);
+  });
+
+  it('finds a note outside the chord of its bar', () => {
+    const backup = { ...scale, scale: undefined, chords: ['G'], tex: ':4 0.3 0.2 1.2 0.1' };
+    expect(checkTab(backup)).toEqual(['Bar 1: string 2, fret 1 is not in the G chord.']);
+    expect(checkTab({ ...backup, chords: ['G', 'C'] })).toEqual(['There are 2 chords for 1 bars.']);
   });
 
   it('rejects tex it cannot read', () => {

@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import KeyPicker from '../components/KeyPicker';
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/url';
+
+export async function getStaticPaths() {
+  const topics = await getCollection('topics');
+  return topics.map((entry) => ({ params: { topic: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base title={`${entry.data.title} · Banjo catalog`}>
+  <h1>{entry.data.title}</h1>
+  <p>{entry.data.summary}</p>
+  <KeyPicker client:load />
+  <p>
+    <a href={withBase(`pdf/${entry.id}.pdf`)}>Print these tabs (PDF)</a>
+  </p>
+  <Content />
+</Base>
