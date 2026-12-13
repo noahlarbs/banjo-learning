@@ -1,0 +1,13 @@
+title: An F-shape lick on G
+topic: f-shape-and-barre-licks
+order: 1
+kind: backup
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: Hold the F shape at fret 5. Pick the 3rd string at fret 2 and hammer on to fret 4, the note the shape already holds. Then roll, with the open 5th string for the thumb.
+tex: |
+  :8 2.3{h} 4.3 3.2 5.1 0.5 4.3 3.2 5.1 |
+  4.3 3.2 5.1 0.5 :2 (4.3 5.1)

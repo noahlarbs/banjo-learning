@@ -1,0 +1,76 @@
+---
+title: D-shape licks
+summary: One lick that works anywhere you can play a D shape. Learn it once, use it on any chord.
+module: 17
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindShape from '../../components/FindShape';
+import ShapeNeck from '../../components/ShapeNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Up-the-neck positions](../up-the-neck-positions/): the D shape for G is at fret 9. [Backup licks for
+G](../backup-licks-g/): hammer-ons.
+
+## The idea
+
+Up the neck, the most useful shape for licks is the **D shape**. Its root is on the 2nd string, and
+the 3rd and 1st strings hold the other chord notes.
+
+The lick on this page works like this:
+
+1. Hold the D shape.
+2. Pick the 2nd string **one fret below** the shape, then hammer on to the shape's fret. That lower
+   note is the 7 of the chord. It leads right into the root.
+3. Roll across the shape.
+
+Because the lick only uses the shape, it **moves with it**. Put the D shape at fret 9, and it is a G
+lick. At fret 4, a D lick. At fret 11, an A lick. Nothing else changes.
+
+This is how most up-the-neck backup licks work. Learn a lick on one shape, then find that shape for
+each chord in the song.
+
+## Next
+
+[F-shape and barre licks](../f-shape-and-barre-licks/): one lick for each of the other two shapes,
+and how to join them.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The D shape. Pick a chord to see where it goes. The root (1) is on the 2nd string.
+
+<ShapeNeck client:load only={['d']} />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="dl-1-g" />
+<TopicTab id="dl-2-d" />
+<TopicTab id="dl-3-a" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindShape client:load shapes={['d']} start={{ root: 'G', shape: 'd' }} />
+
+</Part>
+
+</Practice>

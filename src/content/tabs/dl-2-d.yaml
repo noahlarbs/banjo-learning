@@ -1,0 +1,13 @@
+title: The same lick on D
+topic: d-shape-licks
+order: 2
+kind: backup
+key: D
+moves: fixed
+scale: D major
+tempo: 80
+playtested: false
+about: The D shape at fret 4 is the D chord. The same lick, 5 frets lower. The thumb uses the 4th string, fret 4, instead of the open 5th string, because G clashes with D.
+tex: |
+  :8 2.2{h} 3.2 4.1 4.4 2.3 3.2 4.1 4.4 |
+  2.3 3.2 4.1 4.4 2.2{h} 3.2 :4 (4.4 4.1)

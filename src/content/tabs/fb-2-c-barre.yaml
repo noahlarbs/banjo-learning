@@ -1,0 +1,13 @@
+title: A barre lick on C
+topic: f-shape-and-barre-licks
+order: 2
+kind: backup
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: Barre fret 5 for C. Pick the 2nd string at fret 3 and hammer on to the barre at fret 5. Then roll across the barre.
+tex: |
+  :8 5.3 3.2{h} 5.2 5.1 0.5 5.3 5.2 5.1 |
+  5.3 5.2 5.1 0.5 :2 (5.3 5.1)

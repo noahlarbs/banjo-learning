@@ -1,0 +1,15 @@
+title: G, C, and D, joined near fret 5
+topic: f-shape-and-barre-licks
+order: 3
+kind: backup
+key: G
+moves: shift
+chords: [G, C, D, G]
+tempo: 80
+playtested: false
+about: The F shape for G, the barre for C, and the D shape for D, all near fret 5. Rolls with the thumb on the 3rd and 4th strings. Change shape on beat 1 of each bar.
+tex: |
+  :8 4.3 3.2 5.1 5.4 3.2 5.1 4.3 5.1 |
+  5.3 5.2 5.1 5.4 5.2 5.1 5.3 5.1 |
+  2.3 3.2 4.1 4.4 3.2 4.1 2.3 4.1 |
+  4.3 3.2 5.1 5.4 :2 (4.3 5.1)

@@ -1,0 +1,15 @@
+title: G, C, and D near fret 9
+topic: up-the-neck-positions
+order: 1
+kind: backup
+key: G
+moves: shift
+chords: [G, C, D, G]
+tempo: 80
+playtested: false
+about: G is the D shape at fret 9. C is the F shape at fret 10. D is the barre at fret 7. The thumb moves between the 3rd and 4th strings. No open strings, so it slides to any key.
+tex: |
+  :8 7.3 8.2 9.1 9.4 8.2 9.1 7.3 9.1 |
+  9.3 8.2 10.1 10.4 8.2 10.1 9.3 10.1 |
+  7.3 7.2 7.1 7.4 7.2 7.1 7.3 7.1 |
+  7.3 8.2 9.1 9.4 :2 (7.3 9.1)

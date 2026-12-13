@@ -1,0 +1,13 @@
+title: The same lick on A
+topic: d-shape-licks
+order: 3
+kind: backup
+key: A
+moves: fixed
+scale: A major
+tempo: 80
+playtested: false
+about: The D shape at fret 11 is an A chord. Same lick, same fingers. Once you know where the shape goes, the lick works on any chord.
+tex: |
+  :8 9.2{h} 10.2 11.1 11.4 9.3 10.2 11.1 11.4 |
+  9.3 10.2 11.1 11.4 9.2{h} 10.2 :4 (11.4 11.1)

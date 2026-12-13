@@ -1,0 +1,13 @@
+title: The D-shape lick on G
+topic: d-shape-licks
+order: 1
+kind: backup
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: Hold the D shape at fret 9. Pick the 2nd string at fret 7 and hammer on to fret 8, then roll. The fingers holding the 3rd and 1st strings never move.
+tex: |
+  :8 7.2{h} 8.2 9.1 0.5 7.3 8.2 9.1 0.5 |
+  7.3 8.2 9.1 0.5 7.2{h} 8.2 :4 (0.5 9.1)
