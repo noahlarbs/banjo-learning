@@ -1,0 +1,13 @@
+title: Forward-reverse roll
+topic: rolls-in-time
+order: 3
+kind: roll
+key: G
+moves: capo
+chords: [G, G]
+tempo: 80
+playtested: false
+about: Up the strings and back down. Thumb, index, middle, thumb, then middle, index, thumb, middle. Still 8 notes in a bar.
+tex: |
+  :8 0.3 0.2 0.1 0.5 0.1 0.2 0.3 0.1 |
+  0.3 0.2 0.1 0.5 0.1 0.2 0.3 0.1

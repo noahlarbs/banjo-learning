@@ -16,6 +16,24 @@ function stringBuffer(audio: AudioContext, midi: number): AudioBuffer {
   return buffer;
 }
 
+/** The audio clock, in seconds. Starts the sound, so call it from a tap. */
+export function audioNow(): number {
+  context ??= new AudioContext();
+  void context.resume();
+  return context.currentTime;
+}
+
+/** Plucks one note at a time on the audio clock. */
+export function pluckAt(midi: number, when: number, volume = 0.2): void {
+  context ??= new AudioContext();
+  const source = context.createBufferSource();
+  source.buffer = stringBuffer(context, midi);
+  const gain = context.createGain();
+  gain.gain.value = volume;
+  source.connect(gain).connect(context.destination);
+  source.start(when);
+}
+
 /** Strums each chord in turn. Call it from a tap, or phones stay silent. */
 export function strum(chords: number[][]): void {
   context ??= new AudioContext();

@@ -390,6 +390,33 @@ td {
   margin-right: 0.5rem;
   font: inherit;
 }
+.drill .tap {
+  min-width: 8rem;
+  min-height: 4rem;
+}
+.beats {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.beats li {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  font-weight: 700;
+}
+.beats li.lit {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.beats li:first-child {
+  border-color: var(--ink);
+}
 
 @media print {
   body {

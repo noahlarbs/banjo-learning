@@ -1,0 +1,13 @@
+title: Three beats in a bar
+topic: beat-and-counting
+order: 3
+kind: exercise
+key: G
+moves: fixed
+chords: [G, G]
+tempo: 90
+playtested: false
+about: A waltz feel in 3/4. Each bar has three beats. Count "1 2 3", and lean on the 1.
+tex: |
+  \ts 3 4 :4 0.3 0.2 0.1 |
+  0.5 0.2 0.1
