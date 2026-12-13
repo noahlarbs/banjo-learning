@@ -100,6 +100,10 @@ export function setUpPlayer(root: HTMLElement): void {
     const keys = file.events.flatMap((e) => (e instanceof midi.NoteOnEvent ? [e.noteKey] : []));
     root.dataset.notes = keys.filter((k, i) => k !== keys[i - 1]).join(' ');
   });
+  // The PDF script waits for this.
+  api.renderFinished.on(() => {
+    root.dataset.rendered = 'yes';
+  });
   api.playerReady.on(() => {
     applyControls();
     show('playing');

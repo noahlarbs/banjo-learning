@@ -3,6 +3,7 @@ import { getEntry } from 'astro:content';
 import KeyPicker from '../components/KeyPicker';
 import TabPlayer from '../components/TabPlayer.astro';
 import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/url';
 
 const roll = (await getEntry('tabs', 'forward-reverse-roll'))!.data;
 const fifth = (await getEntry('tabs', 'fifth-string-check'))!.data;
@@ -11,6 +12,9 @@ const fifth = (await getEntry('tabs', 'fifth-string-check'))!.data;
 <Base title="Sound test · Banjo catalog">
   <h1>Sound test</h1>
   <p>Pick a key to hear the roll with a capo.</p>
+  <p>
+    <a href={withBase('pdf/sound-test.pdf')}>Print these tabs (PDF)</a>
+  </p>
   <KeyPicker client:load />
 
   <TabPlayer tab={roll} followKey />
