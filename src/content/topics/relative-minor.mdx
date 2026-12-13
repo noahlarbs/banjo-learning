@@ -1,0 +1,79 @@
+---
+title: Relative minor
+summary: Every major key has a minor key with the same notes. Only home changes.
+module: 5
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindDegree from '../../components/FindDegree';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The natural minor scale](../natural-minor/): E minor is E F# G A B C D. [The major
+scale](../the-major-scale/): G major is G A B C D E F#.
+
+## The idea
+
+Look at those two scales again. They have the **same seven notes**. Only the starting note is
+different.
+
+E minor is the **relative minor** of G major. G major is the **relative major** of E minor. They are
+a pair.
+
+To find the relative minor of any major key, start on **degree 6** of the major scale. Or count down
+3 half steps (a minor 3rd) from the root.
+
+| Major key | Relative minor |
+| --------- | -------------- |
+| G         | E minor        |
+| C         | A minor        |
+| D         | B minor        |
+| A         | F# minor       |
+| F         | D minor        |
+
+So how do you tell if a song is in G major or E minor? Listen for **home**: the note or chord the
+song rests on, often at the end. If it lands on G, it is G major. If it lands on E, it is E minor.
+
+## Next
+
+[Minor pentatonic](../minor-pentatonic/) keeps five notes of the minor scale, like the major
+pentatonic did for major.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+G major. Find every E on it: E minor is this same set of places, with E as home instead of G.
+
+<NeckExplorer client:load root="G" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="relative-1-home-on-g" />
+<TopicTab id="relative-2-home-on-e" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindDegree client:load root="E" scale="minor" />
+
+</Part>
+
+</Practice>

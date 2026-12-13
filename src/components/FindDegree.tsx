@@ -3,14 +3,14 @@ import { degreesToAsk, pickNext } from '../lib/drills';
 import { currentKey, startKey } from '../lib/key';
 import type { Key } from '../lib/music/keys';
 import { positions, type Position } from '../lib/music/neck';
-import { scaleTones, toneAt, type ScaleName } from '../lib/music/theory';
+import { parentScale, scaleTones, toneAt, type ScaleName } from '../lib/music/theory';
 import { pitchAt } from '../lib/music/tuning';
 import Neck from './Neck';
 
 const LAST_FRET = 12;
 
 function Drill({ musicKey, scale }: { musicKey: Key; scale: ScaleName }) {
-  const all = scaleTones(musicKey, 'major');
+  const all = scaleTones(musicKey, parentScale(scale));
   // Always start on the 1, so the server and the browser draw the same page.
   const [degree, setDegree] = useState('1');
   const [picked, setPicked] = useState<Position>();
@@ -40,7 +40,8 @@ function Drill({ musicKey, scale }: { musicKey: Key; scale: ScaleName }) {
   return (
     <>
       <p>
-        Tap a place where you find the <strong data-testid="ask">{degree}</strong> in {musicKey}.
+        Tap a place where you find the <strong data-testid="ask">{degree}</strong> in {musicKey}
+        {parentScale(scale) === 'minor' ? ' minor' : ''}.
       </p>
       <p aria-live="polite" data-testid="answer">
         {!picked
@@ -66,10 +67,16 @@ function Drill({ musicKey, scale }: { musicKey: Key; scale: ScaleName }) {
   );
 }
 
-/** Asks all 7 degrees of the major scale, unless a page asks for a smaller scale. */
-export default function FindDegree({ scale = 'major' }: { scale?: ScaleName }) {
+interface Props {
+  scale?: ScaleName;
+  /** A fixed root note. Without it, the drill follows the page's key. */
+  root?: Key;
+}
+
+/** Asks all 7 degrees of the major scale, unless a page asks for another scale. */
+export default function FindDegree({ scale = 'major', root }: Props) {
   useEffect(startKey, []);
-  const key = currentKey.value;
+  const key = root ?? currentKey.value;
   return (
     <section class="drill" aria-label="Find the degree">
       <h2>Find the degree</h2>

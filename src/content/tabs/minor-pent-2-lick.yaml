@@ -1,0 +1,13 @@
+title: A bluesy E minor lick
+topic: minor-pentatonic
+order: 2
+kind: lick
+key: G
+moves: fixed
+scale: E minor pentatonic
+tempo: 80
+playtested: false
+about: Starts high on E and steps down the scale, with a turn in the middle. It ends on a pinch of two Es, an octave apart.
+tex: |
+  :8 2.1 0.1 0.2 2.3 0.3 2.3 0.2 0.1 |
+  0.2 2.3 0.3 2.4 :2 (2.4 2.1)

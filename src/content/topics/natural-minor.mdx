@@ -1,0 +1,81 @@
+---
+title: The natural minor scale
+summary: Change the step pattern of the major scale, and three notes drop. The sound turns darker.
+module: 5
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindDegree from '../../components/FindDegree';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The major scale](../the-major-scale/): the pattern W W H W W W H, with degrees 1 to 7.
+[Degrees and interval names](../degrees-and-interval-names/): a "b" before a degree means one half
+step lower.
+
+## The idea
+
+The major scale comes from one pattern of whole (W) and half (H) steps. Change the pattern, and you
+get a new scale. The **natural minor** scale uses:
+
+**W H W W H W W**
+
+Start on E. You get **E F# G A B C D**, then E again.
+
+Now compare it with E major, degree by degree:
+
+| Degree   | 1   | 2   | 3   | 4   | 5   | 6   | 7   |
+| -------- | --- | --- | --- | --- | --- | --- | --- |
+| E major  | E   | F#  | G#  | A   | B   | C#  | D#  |
+| E minor  | E   | F#  | G   | A   | B   | C   | D   |
+| Minor is | 1   | 2   | b3  | 4   | 5   | b6  | b7  |
+
+Three notes are one half step lower: the 3, the 6, and the 7. So minor is **1 2 b3 4 5 b6 b7**.
+
+The most important change is the **b3**. From the root, it is a [minor 3rd](../major-and-minor-thirds/),
+3 half steps, instead of a major 3rd. That is what makes minor sound darker.
+
+This page stays in E minor, because it sits well in open G tuning. The pattern works from any root.
+
+## Next
+
+[Relative minor](../relative-minor/) shows that E minor uses the same notes as G major.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+E minor. Switch to "Degrees" to see the b3, b6, and b7.
+
+<NeckExplorer client:load root="E" start="minor" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="minor-1-e-minor" />
+<TopicTab id="minor-2-major-then-minor" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindDegree client:load root="E" scale="minor" />
+
+</Part>
+
+</Practice>

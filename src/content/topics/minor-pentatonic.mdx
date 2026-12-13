@@ -1,0 +1,75 @@
+---
+title: Minor pentatonic
+summary: Five notes of the minor scale. The bluesy sound behind a lot of solos.
+module: 5
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindDegree from '../../components/FindDegree';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The natural minor scale](../natural-minor/): 1 2 b3 4 5 b6 b7. [Major
+pentatonic](../major-pentatonic/): the major scale with two notes left out.
+
+## The idea
+
+The **minor pentatonic** is the minor scale without the 2 and the b6. Five notes are left:
+
+**1 b3 4 5 b7**
+
+In E: **E G A B D**.
+
+| Degree     | 1   | 2   | b3  | 4   | 5   | b6  | b7  |
+| ---------- | --- | --- | --- | --- | --- | --- | --- |
+| E minor    | E   | F#  | G   | A   | B   | C   | D   |
+| Pentatonic | E   |     | G   | A   | B   |     | D   |
+
+Those are the same five notes as G major pentatonic (G A B D E). This is the [relative
+minor](../relative-minor/) idea again: same notes, different home.
+
+The minor pentatonic is the sound of a lot of blues and rock solos. In bluegrass, players often use
+it over a minor song, or mix its b3 and b7 into a major song for a bluesy edge.
+
+## Next
+
+This is the end of module 5. Module 6, Triads, stacks thirds to build chords.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<NeckExplorer client:load root="E" start="minor pentatonic" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="minor-pent-1-scale" />
+<TopicTab id="minor-pent-2-lick" />
+
+</Part>
+
+<Part name="Drill">
+
+This drill asks only the five pentatonic degrees.
+
+<FindDegree client:load root="E" scale="minor pentatonic" />
+
+</Part>
+
+</Practice>
