@@ -1,0 +1,33 @@
+/** A small plucked string sound (the Karplus-Strong method), so drills need no sound file. */
+
+let context: AudioContext | undefined;
+
+function stringBuffer(audio: AudioContext, midi: number): AudioBuffer {
+  const rate = audio.sampleRate;
+  const period = Math.round(rate / (440 * 2 ** ((midi - 69) / 12)));
+  const buffer = audio.createBuffer(1, Math.round(rate * 1.2), rate);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) {
+    samples[i] =
+      i <= period
+        ? Math.random() * 2 - 1
+        : 0.498 * (samples[i - period]! + samples[i - period - 1]!);
+  }
+  return buffer;
+}
+
+/** Strums each chord in turn. Call it from a tap, or phones stay silent. */
+export function strum(chords: number[][]): void {
+  context ??= new AudioContext();
+  void context.resume();
+  chords.forEach((chord, at) => {
+    chord.forEach((midi, string) => {
+      const source = context!.createBufferSource();
+      source.buffer = stringBuffer(context!, midi);
+      const volume = context!.createGain();
+      volume.gain.value = 0.2;
+      source.connect(volume).connect(context!.destination);
+      source.start(context!.currentTime + at * 1.3 + string * 0.03);
+    });
+  });
+}
