@@ -1,0 +1,85 @@
+---
+import { GROUPS, MODULES, THEORY, type ModuleNumber } from '../lib/modules';
+import { allPages } from '../lib/pages';
+import { withBase } from '../lib/url';
+
+/** The list of every module, so you always know where you are. */
+const { current } = Astro.props as { current?: string };
+const pages = await allPages();
+const here = pages.find((p) => p.id === current)?.data.module;
+const theory = (Object.keys(THEORY) as `${ModuleNumber}`[]).map(Number) as ModuleNumber[];
+const pagesOf = (number: number) => pages.filter((p) => p.data.module === number);
+---
+
+<div class="directory">
+  <a class="brand" href={withBase()}>
+    Banjo catalog
+  </a>
+  <input type="checkbox" id="menu" />
+  <label for="menu">Modules</label>
+  <nav aria-label="Modules">
+    <p class="kicker">Theory</p>
+    <ul>
+      {theory.map((number) => {
+        const own = pagesOf(number);
+        return (
+          <li>
+            {own.length ? (
+              <a
+                class:list={{ here: here === number }}
+                href={withBase(`${own[0]!.id}/`)}
+              >{`${number}. ${MODULES[number]}`}</a>
+            ) : (
+              <span class="coming">{`${number}. ${MODULES[number]}`}</span>
+            )}
+            {here === number && (
+              <ul>
+                {own.map((p) => (
+                  <li>
+                    <a
+                      href={withBase(`${p.id}/`)}
+                      aria-current={p.id === current ? 'page' : undefined}
+                    >
+                      {p.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+    <p class="kicker">More</p>
+    <ul>
+      {GROUPS.map((group) => (
+        <li>
+          {group.name}
+          <ul>
+            {pages
+              .filter((p) => p.data.module >= group.from && p.data.module <= group.to)
+              .map((p) => (
+                <li>
+                  <a
+                    href={withBase(`${p.id}/`)}
+                    aria-current={p.id === current ? 'page' : undefined}
+                  >
+                    {p.data.title}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+    <p class="kicker">Tools</p>
+    <ul>
+      <li>
+        <a href={withBase('neck/')}>Neck explorer</a>
+      </li>
+      <li>
+        <a href={withBase('drills/')}>Drills</a>
+      </li>
+    </ul>
+  </nav>
+</div>

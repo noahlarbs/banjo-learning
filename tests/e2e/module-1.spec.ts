@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { expect, test } from './test';
+import { expect, show, test } from './test';
 
 const spot = (drill: Locator, name: string) => drill.getByRole('button', { name, exact: true });
 
@@ -26,10 +26,16 @@ for (const { path, title, tabs } of PAGES) {
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(page.getByTestId('module')).toHaveText('Module 1: Notes and neck');
-    for (const part of ['You need', 'The idea', 'On the neck', 'Tabs', 'Drill', 'Next']) {
-      await expect(page.getByRole('heading', { level: 2, name: part, exact: true })).toBeVisible();
-    }
+    const heading = (name: string) =>
+      expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
+    for (const name of ['You need', 'The idea', 'Next']) await heading(name);
+    await show(page, 'Neck');
+    await heading('On the neck');
     await expect(page.getByRole('group', { name: 'Banjo neck' }).first()).toBeVisible();
+    await show(page, 'Tabs');
+    await heading('Tabs');
+    await show(page, 'Drill');
+    await heading('Drill');
     await expect(page.locator('section.tab[data-rendered]')).toHaveCount(tabs);
     await expect(page.getByRole('region', { name: 'Find the note' })).toBeVisible();
     // These pages do not change with the key.
@@ -45,6 +51,7 @@ for (const { path, title, tabs } of PAGES) {
 
 test('find the note works by tap and by keyboard', async ({ page }) => {
   await page.goto('./reading-tab/');
+  await show(page, 'Drill');
   const drill = page.getByRole('region', { name: 'Find the note' });
   await expect(drill.getByTestId('ask')).toHaveText('D');
 
@@ -64,12 +71,14 @@ test('find the note works by tap and by keyboard', async ({ page }) => {
 
 test('find the note knows the 5th string and both names', async ({ page }) => {
   await page.goto('./open-g-tuning/');
+  await show(page, 'Drill');
   const drill = page.getByRole('region', { name: 'Find the note' });
   await expect(drill.getByTestId('ask')).toHaveText('A');
   await spot(drill, 'String 5, fret 7').click();
   await expect(drill.getByTestId('answer')).toContainText('Yes. String 5, fret 7 is A.');
 
   await page.goto('./notes-and-half-steps/');
+  await show(page, 'Drill');
   const fourth = page.getByRole('region', { name: 'Find the note' });
   await spot(fourth, 'String 4, fret 4').click();
   await expect(fourth.getByTestId('answer')).toHaveText(
@@ -81,6 +90,7 @@ test('find the note knows the 5th string and both names', async ({ page }) => {
 
 test('the note neck shows letters only, or sharps', async ({ page }) => {
   await page.goto('./note-names/');
+  await show(page, 'Neck');
   const neck = page.getByRole('group', { name: 'Banjo neck' }).first();
   await expect(neck.locator('.mark')).not.toHaveCount(0);
   await expect(neck.locator('.mark', { hasText: '#' })).toHaveCount(0);

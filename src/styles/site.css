@@ -1,0 +1,402 @@
+/* Dark navy ink, and a navy frame around the page. */
+:root {
+  --ink: #0a1540;
+  --muted: #35416b;
+  --line: #8b93ad;
+  --soft: #f1f3f9;
+  --frame: #142a6b;
+  --edge: 6px;
+  color: var(--ink);
+}
+body {
+  margin: 0;
+  padding: var(--edge);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  border: var(--edge) solid var(--frame);
+  pointer-events: none;
+  z-index: 2000;
+}
+a,
+button,
+select {
+  color: inherit;
+}
+.shell {
+  max-width: 76rem;
+  margin: 0 auto;
+}
+main {
+  min-width: 0;
+  padding: 1rem 1.25rem;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+.kicker {
+  margin: 1.25rem 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The module list */
+.directory {
+  padding: 1rem;
+  font-size: 0.875rem;
+}
+.directory .brand {
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.directory ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.directory ul ul {
+  padding-left: 1rem;
+}
+.directory a,
+.directory .coming {
+  display: block;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  text-decoration: none;
+}
+.directory .coming {
+  color: var(--muted);
+}
+.directory a.here,
+.directory a[aria-current='page'] {
+  background: var(--ink);
+  color: #fff;
+}
+.directory a.here + ul a[aria-current='page'] {
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+.directory input {
+  position: absolute;
+  opacity: 0;
+}
+.directory label {
+  display: none;
+}
+
+/* Home */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cards > li {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+.cards h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.cards p {
+  margin: 0.4rem 0;
+}
+.cards ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+.cards .status {
+  float: right;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.tools > li {
+  background: var(--soft);
+}
+
+/* A topic page */
+.need,
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.pager {
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+.pager a {
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+}
+.views,
+.chooser {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.views {
+  display: none;
+}
+.views button,
+.chooser button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.views button[aria-pressed='true'],
+.chooser button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.part {
+  position: relative;
+}
+/* Hidden, but still as wide as before, so tabs can draw while out of sight. */
+.lesson.enhanced .tab:not(.current) {
+  position: absolute;
+  visibility: hidden;
+  left: 0;
+  right: 0;
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+/* The player bar stays at the bottom, whatever you are reading. */
+.lesson.enhanced .tab.current .controls {
+  visibility: visible;
+  position: fixed;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: var(--edge);
+  z-index: 1500;
+  padding: 0.5rem 1rem;
+  border-top: 2px solid var(--ink);
+  background: #fff;
+}
+.lesson.enhanced:has(.tab) {
+  padding-bottom: 9rem;
+}
+.controls .now {
+  display: none;
+}
+.lesson.enhanced .controls .now {
+  display: inline;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .shell.with-directory {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+  }
+  .directory {
+    position: sticky;
+    top: var(--edge);
+    max-height: calc(100vh - 2 * var(--edge));
+    overflow-y: auto;
+    box-sizing: border-box;
+    border-right: 1px solid var(--line);
+  }
+}
+@media (max-width: 899px) {
+  .directory {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .directory nav {
+    flex-basis: 100%;
+  }
+  .directory label {
+    display: inline-block;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
+  }
+  .directory input:focus-visible + label {
+    outline: 3px solid #0060d0;
+  }
+  .directory input:not(:checked) ~ nav {
+    display: none;
+  }
+}
+
+/* Wide screens read on the left and play on the right. */
+@media (min-width: 1100px) {
+  .lesson {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .practice {
+    background: var(--soft);
+    border-radius: 0.5rem;
+    padding: 0 1rem 1rem;
+  }
+}
+/* Narrow screens show one part at a time. */
+@media (max-width: 1099px) {
+  .lesson.enhanced .views {
+    display: flex;
+  }
+  .lesson.enhanced:not([data-view='Read']) .read,
+  .lesson.enhanced[data-view='Read'] .part,
+  .lesson.enhanced[data-view='Neck'] .part:not([data-part='Neck']),
+  .lesson.enhanced[data-view='Tabs'] .part:not([data-part='Tabs']),
+  .lesson.enhanced[data-view='Drill'] .part:not([data-part='Drill']) {
+    position: absolute;
+    visibility: hidden;
+    left: 0;
+    right: 0;
+    height: 0;
+    overflow: hidden;
+  }
+  .lesson {
+    position: relative;
+  }
+  .practice .part {
+    position: static;
+  }
+}
+
+/* Neck, tables, choices, and drills */
+table {
+  border-collapse: collapse;
+}
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 0.25rem 0.75rem;
+  text-align: left;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-block: 1rem;
+  padding: 0;
+  border: 0;
+}
+.choices label {
+  position: relative;
+}
+.choices input {
+  position: absolute;
+  opacity: 0;
+}
+.choices span {
+  display: inline-block;
+  min-width: 2.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  text-align: center;
+  cursor: pointer;
+}
+.choices input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.choices input:focus-visible + span {
+  outline: 3px solid #0060d0;
+  outline-offset: 2px;
+}
+.neck {
+  overflow-x: auto;
+}
+/* Too small to read if squeezed, so phones scroll sideways. */
+.neck svg {
+  width: 100%;
+  min-width: 36rem;
+}
+.neck .fret,
+.neck .string {
+  stroke: var(--line);
+}
+.neck .nut {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.neck text {
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-size: 13px;
+}
+.neck .fret-number {
+  fill: var(--muted);
+}
+.neck .mark circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.neck .mark text {
+  fill: var(--ink);
+}
+.neck .root circle {
+  fill: var(--ink);
+}
+.neck .root text {
+  fill: #fff;
+}
+.neck .target {
+  fill: transparent;
+  cursor: pointer;
+}
+.neck .target:hover {
+  fill: rgb(0 96 208 / 15%);
+}
+.neck .target:focus-visible {
+  outline: none;
+  stroke: #0060d0;
+  stroke-width: 3;
+}
+.drill {
+  margin-block: 2rem;
+}
+.drill button {
+  min-width: 4rem;
+  min-height: 2.75rem;
+  margin-right: 0.5rem;
+  font: inherit;
+}
+
+@media print {
+  body {
+    padding: 0;
+  }
+  body::before,
+  .directory {
+    display: none;
+  }
+}

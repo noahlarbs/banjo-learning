@@ -1,52 +1,96 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { MODULES, type ModuleNumber } from '../lib/modules';
+import { GROUPS, MODULES, THEORY, type ModuleNumber } from '../lib/modules';
+import { allPages } from '../lib/pages';
 import { withBase } from '../lib/url';
 
-const topics = await getCollection('topics');
-const modules = [...new Set(topics.map((t) => t.data.module as ModuleNumber))]
-  .sort((a, b) => a - b)
-  .map((number) => ({
-    number,
-    name: MODULES[number],
-    topics: topics
-      .filter((t) => t.data.module === number)
-      .sort((a, b) => a.data.order - b.data.order),
-  }));
+const pages = await allPages();
+const modules = (Object.keys(THEORY).map(Number) as ModuleNumber[]).map((number) => ({
+  number,
+  name: MODULES[number],
+  about: THEORY[number],
+  pages: pages.filter((p) => p.data.module === number),
+}));
 ---
 
-<Base title="Banjo catalog">
+<Base title="Banjo catalog" directory={false}>
   <h1>Banjo catalog</h1>
-  <p>
-    Music theory, tabs, and drills for banjo. The modules build on each other, from the first idea
-    up. Each page also says what it needs, so you can start anywhere.
-  </p>
-  <h2>Topics</h2>
-  <ol class="modules">
+  <p>Banjo theory, built up one idea at a time, with tabs to play along the way.</p>
+
+  <h2 class="kicker">Tools</h2>
+  <ul class="cards tools">
+    <li>
+      <h3>
+        <a href={withBase('neck/')}>Neck explorer</a>
+      </h3>
+      <p>Any scale or chord, in any key.</p>
+    </li>
+    <li>
+      <h3>
+        <a href={withBase('drills/')}>Drills</a>
+      </h3>
+      <p>Find the note · Find the degree · Hear the chord</p>
+    </li>
+    <li>
+      <h3>Tab PDFs</h3>
+      <p>Each page's tabs, ready to print.</p>
+      <details>
+        <summary>Show the list</summary>
+        <ul>
+          {pages.map((p) => (
+            <li>
+              <a href={withBase(`pdf/${p.id}.pdf`)}>{p.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </li>
+  </ul>
+
+  <h2 class="kicker">Theory, in order</h2>
+  <ol class="cards modules">
     {modules.map((m) => (
       <li value={m.number}>
-        <strong>{m.name}</strong>
+        <span class="status">{m.pages.length ? 'Ready' : 'Coming'}</span>
+        <h3>
+          {m.number}. {m.name}
+        </h3>
+        <p>{m.about}</p>
         <ul>
-          {m.topics.map((t) => (
+          {m.pages.map((p) => (
             <li>
-              <a href={withBase(`${t.id}/`)}>{t.data.title}</a>: {t.data.summary}
+              <a href={withBase(`${p.id}/`)}>{p.data.title}</a>
             </li>
           ))}
         </ul>
       </li>
     ))}
   </ol>
-  <h2>Tools</h2>
-  <ul>
+
+  <h2 class="kicker">After the theory</h2>
+  <ul class="cards">
+    {GROUPS.map((group) => (
+      <li>
+        <h3>{group.name}</h3>
+        <p>{group.about}</p>
+        <ul>
+          {pages
+            .filter((p) => p.data.module >= group.from && p.data.module <= group.to)
+            .map((p) => (
+              <li>
+                <a href={withBase(`${p.id}/`)}>{p.data.title}</a>
+              </li>
+            ))}
+        </ul>
+      </li>
+    ))}
     <li>
-      <a href={withBase('neck/')}>Neck: scales and chords in any key</a>
-    </li>
-    <li>
-      <a href={withBase('drills/')}>Drills: find notes and degrees, and hear chords</a>
-    </li>
-    <li>
-      <a href={withBase('sound-test/')}>Sound test</a>
+      <span class="status">Coming</span>
+      <h3>Tune library</h3>
+      <p>Whole tunes, each with melody, backup, a solo, and links to the theory inside.</p>
     </li>
   </ul>
+  <p>
+    <a href={withBase('sound-test/')}>Sound test</a>
+  </p>
 </Base>

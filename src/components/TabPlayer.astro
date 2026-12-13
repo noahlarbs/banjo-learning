@@ -25,6 +25,9 @@ const { tab, followKey = false } = Astro.props;
     <button type="button" disabled>
       Play
     </button>
+    <span class="now" aria-hidden="true">
+      {tab.title}
+    </span>
     <label>
       Speed
       <select>

@@ -6,9 +6,14 @@ order: 4
 usesKey: false
 ---
 
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
 import FindNote from '../../components/FindNote';
 import NoteNeck from '../../components/NoteNeck';
 import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
 
 ## You need
 
@@ -35,16 +40,37 @@ that. Tab numbers count from the capo, so with a capo on fret 2, a 0 means "the 
 
 Many tabs also write T, I, or M under each note, for thumb, index, and middle finger.
 
+## Next
+
+This is the end of module 1. Module 2, Rhythm, is next. It explains the beat, and how to count the
+notes in each bar.
+
+Back to [all topics](../).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
 ## On the neck
 
 The letter notes on the neck. Find a number in a tab, then find it here, and you know the note.
 
 <NoteNeck client:load start="naturals" />
 
+</Part>
+
+<Part name="Tabs">
+
 ## Tabs
 
 <TopicTab id="reading-1-first-tab" />
 <TopicTab id="reading-2-pinches" />
+
+</Part>
+
+<Part name="Drill">
 
 ## Drill
 
@@ -52,9 +78,6 @@ Find the note. When you get it right, it tells you how tab would write that plac
 
 <FindNote client:load start="D" />
 
-## Next
+</Part>
 
-This is the end of module 1. Module 2, Rhythm, is next. It explains the beat, and how to count the
-notes in each bar.
-
-Back to [all topics](../).
+</Practice>

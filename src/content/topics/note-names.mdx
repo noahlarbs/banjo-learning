@@ -6,9 +6,14 @@ order: 2
 usesKey: false
 ---
 
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
 import FindNote from '../../components/FindNote';
 import NoteNeck from '../../components/NoteNeck';
 import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
 
 ## You need
 
@@ -38,15 +43,34 @@ time:
 
 **C, C#/Db, D, D#/Eb, E, F, F#/Gb, G, G#/Ab, A, A#/Bb, B,** then C again.
 
+## Next
+
+[Open G tuning](../open-g-tuning/) names the note on each open string, and explains the short 5th
+string.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
 ## On the neck
 
 Pick "Letters only" to see the gaps at B to C and E to F. Pick sharps or flats to fill them in.
 
 <NoteNeck client:load start="naturals" />
 
+</Part>
+
+<Part name="Tabs">
+
 ## Tabs
 
 <TopicTab id="names-1-letters" />
+
+</Part>
+
+<Part name="Drill">
 
 ## Drill
 
@@ -55,7 +79,6 @@ it, then move one fret.
 
 <FindNote client:load strings={[1, 2, 3, 4]} lastFret={5} start="C" />
 
-## Next
+</Part>
 
-[Open G tuning](../open-g-tuning/) names the note on each open string, and explains the short 5th
-string.
+</Practice>

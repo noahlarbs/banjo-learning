@@ -6,9 +6,14 @@ order: 1
 usesKey: false
 ---
 
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
 import FindNote from '../../components/FindNote';
 import NoteNeck from '../../components/NoteNeck';
 import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
 
 ## You need
 
@@ -32,6 +37,17 @@ that they get the same name.
 So there are only 12 notes. After 12, they start over, one octave higher. Most banjos have a double
 dot at fret 12 to mark the octave.
 
+## Next
+
+Each of the 12 notes has a name. [Note names](../note-names/) shows them, and why some notes have
+two names.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
 ## On the neck
 
 Here is every note on the 4th string, from open to fret 12. Open is D, and fret 12 is D again, one
@@ -39,10 +55,18 @@ octave up. The names are on the [next page](../note-names/).
 
 <NoteNeck client:load strings={[4]} />
 
+</Part>
+
+<Part name="Tabs">
+
 ## Tabs
 
 <TopicTab id="notes-1-half-steps" />
 <TopicTab id="notes-2-octaves" />
+
+</Part>
+
+<Part name="Drill">
 
 ## Drill
 
@@ -50,7 +74,6 @@ Find each note on the 4th string. Count frets up from the open D, or use the nec
 
 <FindNote client:load strings={[4]} start="E" />
 
-## Next
+</Part>
 
-Each of the 12 notes has a name. [Note names](../note-names/) shows them, and why some notes have
-two names.
+</Practice>

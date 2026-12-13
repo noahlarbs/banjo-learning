@@ -25,7 +25,7 @@ const title =
 if (!title) throw new Error(`Tabs name the topic "${topic}", but it has no page`);
 ---
 
-<Base title={`${title} tabs · Banjo catalog`}>
+<Base title={`${title} tabs · Banjo catalog`} directory={false}>
   <div class="print">
     <h1>{title}</h1>
     {tabs.map((tab) => (
@@ -42,12 +42,8 @@ if (!title) throw new Error(`Tabs name the topic "${topic}", but it has no page`
     break-inside: avoid;
   }
   @media print {
-    body {
-      max-width: none;
+    main {
       padding: 0;
-    }
-    nav {
-      display: none;
     }
   }
 </style>

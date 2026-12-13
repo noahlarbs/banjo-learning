@@ -24,3 +24,18 @@ export const test = process.env.BROWSER_SINGLE_PROCESS
   : base;
 
 export { expect } from '@playwright/test';
+
+/** Narrow screens show one part of a topic page at a time. This picks it, where there is a choice. */
+export async function show(page: import('@playwright/test').Page, part: string): Promise<void> {
+  const button = page.locator('.views button', { hasText: part });
+  if (await button.isVisible()) await button.click();
+}
+
+/** Topic pages show one tab at a time. */
+export async function choose(page: import('@playwright/test').Page, tab: string): Promise<void> {
+  await show(page, 'Tabs');
+  await page
+    .getByRole('group', { name: 'Choose a tab' })
+    .getByRole('button', { name: tab, exact: true })
+    .click();
+}

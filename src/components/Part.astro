@@ -1,0 +1,8 @@
+---
+/** One kind of practice. Narrow screens show one at a time. */
+const { name } = Astro.props as { name: 'Neck' | 'Tabs' | 'Drill' };
+---
+
+<div class="part" data-part={name}>
+  <slot />
+</div>

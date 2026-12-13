@@ -3,23 +3,29 @@ import { getCollection, render } from 'astro:content';
 import KeyPicker from '../components/KeyPicker';
 import Base from '../layouts/Base.astro';
 import { MODULES, type ModuleNumber } from '../lib/modules';
+import { allPages } from '../lib/pages';
 import { withBase } from '../lib/url';
 
 export async function getStaticPaths() {
-  const topics = await getCollection('topics');
+  const pages = await allPages();
   const tabs = await getCollection('tabs');
-  return topics.map((entry) => ({
+  return pages.map((entry, i) => ({
     params: { topic: entry.id },
-    props: { entry, hasTabs: tabs.some((t) => t.data.topic === entry.id) },
+    props: {
+      entry,
+      hasTabs: tabs.some((t) => t.data.topic === entry.id),
+      previous: pages[i - 1],
+      next: pages[i + 1],
+    },
   }));
 }
 
-const { entry, hasTabs } = Astro.props;
+const { entry, hasTabs, previous, next } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<Base title={`${entry.data.title} · Banjo catalog`}>
-  <p data-testid="module">
+<Base title={`${entry.data.title} · Banjo catalog`} current={entry.id}>
+  <p class="kicker" data-testid="module">
     Module {entry.data.module}: {MODULES[entry.data.module as ModuleNumber]}
   </p>
   <h1>{entry.data.title}</h1>
@@ -30,5 +36,31 @@ const { Content } = await render(entry);
       <a href={withBase(`pdf/${entry.id}.pdf`)}>Print these tabs (PDF)</a>
     </p>
   )}
-  <Content />
+  <div class="lesson" data-view="Read">
+    <div class="views" role="group" aria-label="Show">
+      {['Read', 'Neck', 'Tabs', 'Drill'].map((view) => (
+        <button type="button" aria-pressed={view === 'Read' ? 'true' : 'false'}>
+          {view}
+        </button>
+      ))}
+    </div>
+    <Content />
+  </div>
+  <nav class="pager" aria-label="Pages">
+    <span>{previous && <a href={withBase(`${previous.id}/`)}>← {previous.data.title}</a>}</span>
+    <span>{next && <a href={withBase(`${next.id}/`)}>Next page: {next.data.title} →</a>}</span>
+  </nav>
 </Base>
+
+<script>
+  import { setUpLesson } from '../lib/lesson';
+
+  document.querySelectorAll<HTMLElement>('.lesson').forEach(setUpLesson);
+</script>
+
+<style is:global>
+  .views {
+    grid-column: 1 / -1;
+    margin-bottom: 0.5rem;
+  }
+</style>

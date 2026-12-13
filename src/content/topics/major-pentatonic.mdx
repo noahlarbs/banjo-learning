@@ -5,16 +5,21 @@ module: 4
 order: 2
 ---
 
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
 import FindDegree from '../../components/FindDegree';
 import NeckExplorer from '../../components/NeckExplorer';
 import TopicTab from '../../components/TopicTab.astro';
 
+<Read>
+
 ## You need
 
-- **The major scale:** the seven notes that sound like "home" in a key. In G, they are G A B C D E
+- **The major scale:** the seven notes of a key, starting on its root note. In G, they are G A B C D E
   F#. You can see them on the [neck page](../neck/).
-- **Degrees:** each note of the scale gets a number, 1 to 7, counting up from the key note. That
-  number is its **degree**. The key note is always 1. In G, G is 1, A is 2, and F# is 7.
+- **Degrees:** each note of the scale gets a number, 1 to 7, counting up from the root note. That
+  number is its **degree**. The root note is always 1. In G, G is 1, A is 2, and F# is 7.
 
 ## The idea
 
@@ -31,21 +36,6 @@ In G:
 | Major scale | G   | A   | B   | C   | D   | E   | F#  |
 | Pentatonic  | G   | A   | B   |     | D   | E   |     |
 
-## On the neck
-
-<NeckExplorer client:load />
-
-The first shape in G: frets 0 and 2 on the 4th and 3rd strings, the open 2nd string, then frets 0 and
-2 on the 1st string.
-
-## Tabs
-
-<TopicTab id="pentatonic-1-scale" />
-<TopicTab id="pentatonic-2-lick" />
-<TopicTab id="pentatonic-3-backup" />
-<TopicTab id="pentatonic-4-solo" />
-<TopicTab id="pentatonic-5-up-the-neck" />
-
 ## Exercises
 
 Go in order. They get harder.
@@ -58,10 +48,43 @@ Go in order. They get harder.
 
 This drill asks only the five pentatonic degrees. The [Drills page](../drills/) asks all seven.
 
-<FindDegree client:load scale="major pentatonic" />
-
 ## More to study
 
 - [Eli Gilbert's playlists](https://www.youtube.com/@EliGilbertBanjo/playlists), for theory and solo videos
 - [Basic Music Theory for Banjo Players](https://www.melbay.com/Products/30671MEB/basic-music-theory-for-banjo-players.aspx), a book
 - [Banjo Hangout tabs](https://www.banjohangout.org/tab/), shared by players
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<NeckExplorer client:load />
+
+The first shape in G: frets 0 and 2 on the 4th and 3rd strings, the open 2nd string, then frets 0 and
+2 on the 1st string.
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="pentatonic-1-scale" />
+<TopicTab id="pentatonic-2-lick" />
+<TopicTab id="pentatonic-3-backup" />
+<TopicTab id="pentatonic-4-solo" />
+<TopicTab id="pentatonic-5-up-the-neck" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindDegree client:load scale="major pentatonic" />
+
+</Part>
+
+</Practice>
