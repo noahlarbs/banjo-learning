@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import KeyPicker from '../components/KeyPicker';
 import Base from '../layouts/Base.astro';
+import { MODULES, type ModuleNumber } from '../lib/modules';
 import { withBase } from '../lib/url';
 
 export async function getStaticPaths() {
@@ -14,6 +15,9 @@ const { Content } = await render(entry);
 ---
 
 <Base title={`${entry.data.title} · Banjo catalog`}>
+  <p data-testid="module">
+    Module {entry.data.module}: {MODULES[entry.data.module as ModuleNumber]}
+  </p>
   <h1>{entry.data.title}</h1>
   <p>{entry.data.summary}</p>
   <KeyPicker client:load />

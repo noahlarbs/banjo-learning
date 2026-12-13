@@ -20,6 +20,36 @@ test('find the degree works by tap and by keyboard', async ({ page }) => {
   await expect(drill.getByTestId('ask')).not.toHaveText('1');
 });
 
+test('find the degree on the drills page asks for 4 and 7', async ({ page }) => {
+  await page.goto('./drills/?key=G');
+  const drill = page.getByRole('region', { name: 'Find the degree' });
+  const seen = new Set<string>();
+  for (let i = 0; i < 100 && !(seen.has('4') && seen.has('7')); i++) {
+    await drill.getByRole('button', { name: 'Skip' }).click();
+    seen.add((await drill.getByTestId('ask').textContent()) ?? '');
+  }
+  expect(seen).toContain('4');
+  expect(seen).toContain('7');
+
+  // The 7 in G is F#: string 1, fret 4.
+  await page.goto('./drills/?key=G');
+  for (let i = 0; i < 100; i++) {
+    if ((await drill.getByTestId('ask').textContent()) === '7') break;
+    await drill.getByRole('button', { name: 'Skip' }).click();
+  }
+  await spot(page, 'String 1, fret 4').click();
+  await expect(drill.getByTestId('answer')).toContainText('Yes. String 1, fret 4 is F#, the 7.');
+});
+
+test('find the degree on the major pentatonic page skips 4 and 7', async ({ page }) => {
+  await page.goto('./major-pentatonic/?key=G');
+  const drill = page.getByRole('region', { name: 'Find the degree' });
+  for (let i = 0; i < 40; i++) {
+    await drill.getByRole('button', { name: 'Skip' }).click();
+    await expect(drill.getByTestId('ask')).toHaveText(/^[12356]$/);
+  }
+});
+
 test('hear the chord accepts the right answer', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

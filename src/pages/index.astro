@@ -1,22 +1,42 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { MODULES, type ModuleNumber } from '../lib/modules';
 import { withBase } from '../lib/url';
 
-const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
+const topics = await getCollection('topics');
+const modules = [...new Set(topics.map((t) => t.data.module as ModuleNumber))]
+  .sort((a, b) => a - b)
+  .map((number) => ({
+    number,
+    name: MODULES[number],
+    topics: topics
+      .filter((t) => t.data.module === number)
+      .sort((a, b) => a.data.order - b.data.order),
+  }));
 ---
 
 <Base title="Banjo catalog">
   <h1>Banjo catalog</h1>
-  <p>Music theory, tabs, and drills for banjo. Open anything, in any order.</p>
+  <p>
+    Music theory, tabs, and drills for banjo. The modules build on each other, from the first idea
+    up. Each page also says what it needs, so you can start anywhere.
+  </p>
   <h2>Topics</h2>
-  <ul>
-    {topics.map((t) => (
-      <li>
-        <a href={withBase(`${t.id}/`)}>{t.data.title}</a>: {t.data.summary}
+  <ol class="modules">
+    {modules.map((m) => (
+      <li value={m.number}>
+        <strong>{m.name}</strong>
+        <ul>
+          {m.topics.map((t) => (
+            <li>
+              <a href={withBase(`${t.id}/`)}>{t.data.title}</a>: {t.data.summary}
+            </li>
+          ))}
+        </ul>
       </li>
     ))}
-  </ul>
+  </ol>
   <h2>Tools</h2>
   <ul>
     <li>

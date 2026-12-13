@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { pickNext } from '../lib/drills';
+import { degreesToAsk, pickNext } from '../lib/drills';
 import { currentKey, startKey } from '../lib/key';
 import type { Key } from '../lib/music/keys';
 import { positions, type Position } from '../lib/music/neck';
@@ -10,7 +10,6 @@ import Neck from './Neck';
 const LAST_FRET = 12;
 
 function Drill({ musicKey, scale }: { musicKey: Key; scale: ScaleName }) {
-  const tones = scaleTones(musicKey, scale);
   const all = scaleTones(musicKey, 'major');
   // Always start on the 1, so the server and the browser draw the same page.
   const [degree, setDegree] = useState('1');
@@ -31,12 +30,7 @@ function Drill({ musicKey, scale }: { musicKey: Key; scale: ScaleName }) {
   };
 
   const next = () => {
-    setDegree(
-      pickNext(
-        tones.map((t) => t.degree),
-        degree,
-      ),
-    );
+    setDegree(pickNext(degreesToAsk(scale), degree));
     setPicked(undefined);
   };
 
@@ -72,7 +66,8 @@ function Drill({ musicKey, scale }: { musicKey: Key; scale: ScaleName }) {
   );
 }
 
-export default function FindDegree({ scale = 'major pentatonic' }: { scale?: ScaleName }) {
+/** Asks all 7 degrees of the major scale, unless a page asks for a smaller scale. */
+export default function FindDegree({ scale = 'major' }: { scale?: ScaleName }) {
   useEffect(startKey, []);
   const key = currentKey.value;
   return (
