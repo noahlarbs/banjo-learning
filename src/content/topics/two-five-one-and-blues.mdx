@@ -1,0 +1,85 @@
+---
+title: 2 5 1 and the 12-bar blues
+summary: Two chord patterns that show up in song after song. Learn them by number.
+module: 7
+order: 3
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import NameChord from '../../components/NameChord';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Chords in a key](../chords-in-a-key/): major on 1, 4, and 5, and minor on 2, 3, and 6.
+
+## The idea
+
+A **chord progression** is the order of chords in a song. Some progressions are so common that
+players name them by their numbers.
+
+### 2 5 1
+
+The 2 chord leads to the 5, and the 5 leads home to the 1. In G that is **Am, D, G**. In C it is
+**Dm, G, C**.
+
+It works because each chord is a 5th above the next one. That pull toward home is the strongest
+move in a key. You hear 2 5 1 at the end of many lines, as a way to land on the 1.
+
+### The 12-bar blues
+
+Twelve bars, using only 1, 4, and 5:
+
+| Bars    | Chord numbers, one per bar |
+| ------- | -------------------------- |
+| 1 to 4  | 1 1 1 1                    |
+| 5 to 8  | 4 4 1 1                    |
+| 9 to 12 | 5 4 1 1                    |
+
+In G: G G G G, C C G G, D C G G. Then it starts again.
+
+Lots of blues, rock, and some bluegrass songs use it. Once you know it by number, you can follow it
+in any key without being told the chords.
+
+For backup over these, use [rolling backup](../rolling-backup-g/), or the [three movable
+shapes](../three-movable-shapes/) up the neck.
+
+## Next
+
+This is the end of module 7. Module 8, Bigger chords, adds a 4th note to a triad.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Pick the 2, 5, and 1 chords in the menu, one at a time, and see where they sit.
+
+<NeckExplorer client:load start="2" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="blues-1-two-five-one" />
+<TopicTab id="blues-2-twelve-bar" />
+
+</Part>
+
+<Part name="Drill">
+
+<NameChord client:load numbers={[1, 2, 4, 5, 6]} start={{ key: 'C', number: 2 }} />
+
+</Part>
+
+</Practice>

@@ -1,0 +1,15 @@
+title: 1 6 4 5 in G
+topic: chords-in-a-key
+order: 1
+kind: backup
+key: G
+moves: capo
+chords: [G, Em, C, D]
+tempo: 80
+playtested: false
+about: G, Em, C, D. That is the 1, 6, 4, and 5 chords in G, one bar each, with a forward roll on the top three strings. Em only changes the 1st string to fret 2.
+tex: |
+  :8 0.3 0.2 0.1 0.3 0.2 0.1 0.3 0.1 |
+  0.3 0.2 2.1 0.3 0.2 2.1 0.3 2.1 |
+  0.3 1.2 2.1 0.3 1.2 2.1 0.3 2.1 |
+  2.3 3.2 4.1 2.3 3.2 4.1 2.3 4.1

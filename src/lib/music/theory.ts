@@ -58,6 +58,34 @@ export function triad(root: string, quality: Quality): Tone[] {
   return tones(chord.notes, chord.intervals);
 }
 
+export type DegreeNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+
+export interface KeyChord {
+  /** Such as Am or F#dim. */
+  name: string;
+  quality: Quality;
+  tones: Tone[];
+}
+
+/** The triad built on a degree of a major key, using only notes of that key. */
+export function chordOfDegree(key: Key, number: DegreeNumber): KeyChord {
+  const scale = scaleTones(key, 'major').map((t) => t.note);
+  const [root, third, fifth] = [0, 2, 4].map((i) => scale[(number - 1 + i) % 7]!);
+  const up = (from: string, to: string) => (Note.chroma(to)! - Note.chroma(from)! + 12) % 12;
+  const quality: Quality =
+    up(root!, third!) === 4 ? 'major' : up(root!, fifth!) === 7 ? 'minor' : 'diminished';
+  return { name: `${root}${QUALITIES[quality].short}`, quality, tones: triad(root!, quality) };
+}
+
+/** The sharps or flats in a major key, such as F# and C# for D. */
+export function keySignature(key: Key): string[] {
+  const notes = scaleTones(key, 'major').map((t) => t.note);
+  const altered = notes.filter((n) => n.length > 1);
+  // List them in the order they are added around the circle of fifths.
+  const order = altered[0]?.endsWith('#') ? 'FCGDAEB' : 'BEADGCF';
+  return altered.sort((a, b) => order.indexOf(a[0]!) - order.indexOf(b[0]!));
+}
+
 /** Which tone, if any, sounds at this pitch. Works in any octave and for any spelling. */
 export function toneAt(tonesToFind: Tone[], midi: number): Tone | undefined {
   return tonesToFind.find((t) => Note.chroma(t.note) === midi % 12);

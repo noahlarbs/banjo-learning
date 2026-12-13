@@ -1,0 +1,15 @@
+title: D major, with F# and C#
+topic: keys-and-signatures
+order: 1
+kind: scale
+key: D
+moves: fixed
+scale: D major
+tempo: 70
+playtested: false
+about: D E F# G A B C# D, from the open 4th string up to the open 1st string, then back. The two sharps are fret 4 on the 4th string (F#) and fret 2 on the 2nd string (C#).
+tex: |
+  :4 0.4 2.4 4.4 0.3 |
+  2.3 0.2 2.2 0.1 |
+  2.2 0.2 2.3 0.3 |
+  4.4 2.4 :2 0.4

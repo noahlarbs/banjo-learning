@@ -1,0 +1,15 @@
+title: 2 5 1 in G
+topic: two-five-one-and-blues
+order: 1
+kind: backup
+key: G
+moves: capo
+chords: [Am, D, G, G]
+tempo: 80
+playtested: false
+about: Am, D, then G for two bars. The 2 chord pulls to the 5, and the 5 pulls home to the 1.
+tex: |
+  :8 2.3 1.2 2.1 2.3 1.2 2.1 2.3 2.1 |
+  2.3 3.2 4.1 2.3 3.2 4.1 2.3 4.1 |
+  0.3 0.2 0.1 0.3 0.2 0.1 0.3 0.1 |
+  0.3 0.2 0.1 0.3 :2 (0.3 0.2 0.1)
