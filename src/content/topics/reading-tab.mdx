@@ -1,0 +1,60 @@
+---
+title: Reading tab
+summary: How tab shows strings, frets, and notes played together.
+module: 1
+order: 4
+usesKey: false
+---
+
+import FindNote from '../../components/FindNote';
+import NoteNeck from '../../components/NoteNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+## You need
+
+[Open G tuning](../open-g-tuning/): the string numbers, and the short 5th string. [Half
+steps](../notes-and-half-steps/): each fret is one half step higher.
+
+## The idea
+
+**Tab** is a picture of the strings. It has five lines, one for each string.
+
+- **The top line is the 1st string,** the thin one nearest the floor. The bottom line is the 5th
+  string. This looks upside down at first, because the 1st string is lowest when you hold the banjo.
+  But it is the highest note, so it goes on top.
+- **A number is a fret.** 0 means the open string.
+- **Read left to right,** one number at a time.
+- **Numbers stacked on top of each other** are played at the same time. Two at once is a
+  **pinch**.
+- **Bar lines** cut the tab into **bars**, small chunks that each take the same amount of time.
+- **Stems** under the numbers show how long each note lasts. Module 2 explains rhythm. Until then,
+  press Play and listen.
+
+Tab shows where to play, not which note it is. The neck and the note names from this module tell you
+that. Tab numbers count from the capo, so with a capo on fret 2, a 0 means "the capo fret".
+
+Many tabs also write T, I, or M under each note, for thumb, index, and middle finger.
+
+## On the neck
+
+The letter notes on the neck. Find a number in a tab, then find it here, and you know the note.
+
+<NoteNeck client:load start="naturals" />
+
+## Tabs
+
+<TopicTab id="reading-1-first-tab" />
+<TopicTab id="reading-2-pinches" />
+
+## Drill
+
+Find the note. When you get it right, it tells you how tab would write that place.
+
+<FindNote client:load start="D" />
+
+## Next
+
+This is the end of module 1. Module 2, Rhythm, is next. It explains the beat, and how to count the
+notes in each bar.
+
+Back to [all topics](../).

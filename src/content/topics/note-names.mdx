@@ -1,0 +1,61 @@
+---
+title: Note names
+summary: The 12 note names, sharps and flats, and the two places with no note between letters.
+module: 1
+order: 2
+usesKey: false
+---
+
+import FindNote from '../../components/FindNote';
+import NoteNeck from '../../components/NoteNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+## You need
+
+[Notes and half steps](../notes-and-half-steps/): one fret is one half step. There are 12 notes, and
+then they repeat one octave higher.
+
+## The idea
+
+Seven notes get a letter: **A B C D E F G**. After G comes A again.
+
+Most letters are two half steps apart, so one note sits between them. That note has no letter of its
+own. It borrows a name from the letter on either side:
+
+- **Sharp (#)** means one half step higher. The note one fret above F is **F#**, "F sharp".
+- **Flat (b)** means one half step lower. The note one fret below G is **Gb**, "G flat".
+
+F# and Gb are the same note, with two names. Which name to use depends on the key. Module 7 explains
+that.
+
+Two pairs of letters are only one half step apart, so nothing sits between them:
+
+- **B to C:** the open 2nd string is B. Fret 1 is C.
+- **E to F:** on the 4th string, fret 2 is E. Fret 3 is F.
+
+That makes 7 letters plus 5 sharps or flats: 12 notes. Here they are from C, one half step at a
+time:
+
+**C, C#/Db, D, D#/Eb, E, F, F#/Gb, G, G#/Ab, A, A#/Bb, B,** then C again.
+
+## On the neck
+
+Pick "Letters only" to see the gaps at B to C and E to F. Pick sharps or flats to fill them in.
+
+<NoteNeck client:load start="naturals" />
+
+## Tabs
+
+<TopicTab id="names-1-letters" />
+
+## Drill
+
+Find each note in the first five frets. When it asks for a sharp or flat, find the letter next to
+it, then move one fret.
+
+<FindNote client:load strings={[1, 2, 3, 4]} lastFret={5} start="C" />
+
+## Next
+
+[Open G tuning](../open-g-tuning/) names the note on each open string, and explains the short 5th
+string.

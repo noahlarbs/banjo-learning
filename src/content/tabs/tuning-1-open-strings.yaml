@@ -1,0 +1,13 @@
+title: The open strings
+topic: open-g-tuning
+order: 1
+kind: exercise
+key: G
+moves: fixed
+chords: [G, G]
+tempo: 70
+playtested: false
+about: Every open string, from the 4th string up to the 1st, then the 5th. The last beat strums four strings at once. Together they make a G chord.
+tex: |
+  :4 0.4 0.3 0.2 0.1 |
+  0.5 0.1 :2 (0.4 0.3 0.2 0.1)
