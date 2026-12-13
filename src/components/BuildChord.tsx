@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { pickNext } from '../lib/drills';
 import { positions, type Mark, type Position } from '../lib/music/neck';
 import { nameOf } from '../lib/music/notes';
-import { triad, toneAt, type Quality } from '../lib/music/theory';
+import { chordName, chordTones, toneAt, type ChordKind } from '../lib/music/theory';
 import { pitchAt } from '../lib/music/tuning';
 import Neck from './Neck';
 
@@ -10,12 +10,13 @@ const LAST_FRET = 12;
 
 interface Ask {
   root: string;
-  quality: Quality;
+  quality: ChordKind;
 }
 
 interface Props {
   roots?: string[];
-  qualities?: Quality[];
+  /** The kinds of chord it asks for. */
+  qualities?: ChordKind[];
   /** The first chord. The server and the browser must draw the same page. */
   start?: Ask;
 }
@@ -33,10 +34,10 @@ export default function BuildChord({
   const [answer, setAnswer] = useState(' ');
   const [score, setScore] = useState({ right: 0, tries: 0 });
 
-  const tones = triad(ask.root, ask.quality);
+  const tones = chordTones(ask.root, ask.quality);
   const missing = tones.filter((t) => !found.some((f) => f.degree === t.degree));
   const solved = missing.length === 0;
-  const name = `${ask.root} ${ask.quality}`;
+  const name = chordName(ask.root, ask.quality);
 
   const pick = (position: Position) => {
     if (solved) return;

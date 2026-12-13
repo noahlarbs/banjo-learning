@@ -1,23 +1,24 @@
 import { useState } from 'preact/hooks';
 import { KEYS, type Key } from '../lib/music/keys';
 import { markNeck } from '../lib/music/neck';
-import { QUALITIES, triad, type Quality } from '../lib/music/theory';
+import { CHORD_KINDS, chordName, chordTones, type ChordKind } from '../lib/music/theory';
 import Neck, { type Labels } from './Neck';
 
 interface Props {
   root?: Key;
-  quality?: Quality;
+  /** The kinds of chord to choose from. The first one shows first. */
+  kinds?: ChordKind[];
 }
 
-/** Pick a root and a kind of triad, and see its notes everywhere on the neck. */
+/** Pick a root and a kind of chord, and see its notes everywhere on the neck. */
 export default function ChordExplorer({
   root: startRoot = 'C',
-  quality: startQuality = 'major',
+  kinds = ['major', 'minor', 'diminished', 'augmented'],
 }: Props) {
   const [root, setRoot] = useState<Key>(startRoot);
-  const [quality, setQuality] = useState<Quality>(startQuality);
+  const [kind, setKind] = useState<ChordKind>(kinds[0]!);
   const [labels, setLabels] = useState<Labels>('degrees');
-  const tones = triad(root, quality);
+  const tones = chordTones(root, kind);
 
   return (
     <div>
@@ -33,13 +34,13 @@ export default function ChordExplorer({
       </label>
       <fieldset class="choices">
         <legend>Kind</legend>
-        {(Object.keys(QUALITIES) as Quality[]).map((value) => (
+        {kinds.map((value) => (
           <label key={value}>
             <input
               type="radio"
               name="quality"
-              checked={quality === value}
-              onChange={() => setQuality(value)}
+              checked={kind === value}
+              onChange={() => setKind(value)}
             />
             <span>{value}</span>
           </label>
@@ -59,12 +60,9 @@ export default function ChordExplorer({
           </label>
         ))}
       </fieldset>
-      <h2>
-        {root} {quality}
-      </h2>
+      <h2>{chordName(root, kind)}</h2>
       <p data-testid="tones">
-        Notes: {tones.map((t) => t.note).join(' ')}. Degrees: {tones.map((t) => t.degree).join(' ')}
-        . Built from a {QUALITIES[quality].thirds}.
+        {`Notes: ${tones.map((t) => t.note).join(' ')}. Degrees: ${tones.map((t) => t.degree).join(' ')}. ${CHORD_KINDS[kind].about}`}
       </p>
       <Neck marks={markNeck(tones, 12)} labels={labels} />
     </div>

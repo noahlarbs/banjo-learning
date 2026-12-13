@@ -1,0 +1,15 @@
+title: C and Cadd9
+topic: sixths-and-ninths
+order: 2
+kind: roll
+key: G
+moves: capo
+chords: [C, Cadd9, C, Cadd9]
+tempo: 80
+playtested: false
+about: A forward roll on C, then lift your finger off the 1st string. The open D is the 9 of C, and the chord rings brighter.
+tex: |
+  :8 0.3 1.2 2.1 0.3 1.2 2.1 0.3 2.1 |
+  0.3 1.2 0.1 0.3 1.2 0.1 0.3 0.1 |
+  0.3 1.2 2.1 0.3 1.2 2.1 0.3 2.1 |
+  0.3 1.2 0.1 0.3 :2 (0.3 1.2 0.1)

@@ -1,0 +1,15 @@
+title: 7 chords with notes left out
+topic: partial-chords
+order: 2
+kind: backup
+key: G
+moves: capo
+chords: [G7, C, D7, G]
+tempo: 80
+playtested: false
+about: Three strings for each chord. G7 keeps G, B, and F, and drops the D. D7 keeps A, C, and F#, and drops the D root. The bass player has the root, so you do not need it.
+tex: |
+  :2 (0.3 0.2 3.1) (0.3 0.2 3.1) |
+  (0.3 1.2 2.1) (0.3 1.2 2.1) |
+  (2.3 1.2 4.1) (2.3 1.2 4.1) |
+  :1 (0.3 0.2 0.1)

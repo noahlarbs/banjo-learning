@@ -58,6 +58,35 @@ export function triad(root: string, quality: Quality): Tone[] {
   return tones(chord.notes, chord.intervals);
 }
 
+/** Every kind of chord the site teaches. `label` follows the root: "C major", "C7", "Csus4". */
+export const CHORD_KINDS = {
+  major: { tonal: 'M', label: ' major', about: 'A major 3rd, then a minor 3rd.' },
+  minor: { tonal: 'm', label: ' minor', about: 'A minor 3rd, then a major 3rd.' },
+  diminished: { tonal: 'dim', label: ' diminished', about: 'Two minor 3rds.' },
+  augmented: { tonal: 'aug', label: ' augmented', about: 'Two major 3rds.' },
+  '7': { tonal: '7', label: '7', about: 'A major triad, plus the b7.' },
+  maj7: { tonal: 'maj7', label: 'maj7', about: 'A major triad, plus the 7.' },
+  m7: { tonal: 'm7', label: 'm7', about: 'A minor triad, plus the b7.' },
+  '6': { tonal: '6', label: '6', about: 'A major triad, plus the 6.' },
+  add9: { tonal: 'add9', label: 'add9', about: 'A major triad, plus the 9 (the 2, an octave up).' },
+  '9': { tonal: '9', label: '9', about: 'A 7 chord, plus the 9.' },
+  sus2: { tonal: 'sus2', label: 'sus2', about: 'The 3 is swapped for the 2.' },
+  sus4: { tonal: 'sus4', label: 'sus4', about: 'The 3 is swapped for the 4.' },
+} as const;
+
+export type ChordKind = keyof typeof CHORD_KINDS;
+
+/** The notes of any chord the site teaches, spelled for its root. */
+export function chordTones(root: string, kind: ChordKind): Tone[] {
+  const chord = Chord.get(`${root}${CHORD_KINDS[kind].tonal}`);
+  if (chord.empty) throw new RangeError(`Unknown chord: ${root} ${kind}`);
+  return tones(chord.notes, chord.intervals);
+}
+
+/** A chord's name, such as "C major", "G7", or "Dsus4". */
+export const chordName = (root: string, kind: ChordKind): string =>
+  `${root}${CHORD_KINDS[kind].label}`;
+
 export type DegreeNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export interface KeyChord {

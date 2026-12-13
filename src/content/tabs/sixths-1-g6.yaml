@@ -1,0 +1,15 @@
+title: G and G6
+topic: sixths-and-ninths
+order: 1
+kind: roll
+key: G
+moves: capo
+chords: [G, G6, G, G6]
+tempo: 80
+playtested: false
+about: A forward roll on G, then the same roll with fret 2 on the 1st string. That E is the 6. The last bar holds the G6, a sound that ends many bluegrass tunes.
+tex: |
+  :8 0.3 0.2 0.1 0.3 0.2 0.1 0.3 0.1 |
+  0.3 0.2 2.1 0.3 0.2 2.1 0.3 2.1 |
+  0.3 0.2 0.1 0.3 0.2 0.1 0.3 0.1 |
+  :1 (0.3 0.2 2.1)

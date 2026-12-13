@@ -1,0 +1,69 @@
+---
+title: Sus chords
+summary: Swap the 3 for a 2 or a 4. The chord hangs, neither major nor minor, until it resolves.
+module: 8
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import BuildChord from '../../components/BuildChord';
+import ChordExplorer from '../../components/ChordExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Building triads](../building-triads/): the 3 decides if a chord is major or minor.
+
+## The idea
+
+**Sus** is short for **suspended**. A sus chord takes out the 3 and puts in a neighbor:
+
+| Name | Degrees | From G | From D |
+| ---- | ------- | ------ | ------ |
+| sus4 | 1 4 5   | G C D  | D G A  |
+| sus2 | 1 2 5   | G A D  | D E A  |
+
+With no 3, the chord is **neither major nor minor**. It sounds open, like it is waiting.
+
+The usual move is to **resolve**: the 4 falls to the 3, or the 2 climbs to the 3. On banjo this is
+often one finger. For G, put fret 1 on the 2nd string (C, the 4), then lift it (B, the 3).
+
+You hear sus chords in fills and at the ends of lines, where a small hang before home sounds good.
+
+## Next
+
+[Partial chords](../partial-chords/) shows why banjo players rarely play every note of a chord.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<ChordExplorer client:load root="D" kinds={['sus4', 'sus2', 'major']} />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="sus-1-g-sus4" />
+<TopicTab id="sus-2-d-sus" />
+
+</Part>
+
+<Part name="Drill">
+
+<BuildChord client:load qualities={['sus2', 'sus4']} start={{ root: 'G', quality: 'sus4' }} />
+
+</Part>
+
+</Practice>
