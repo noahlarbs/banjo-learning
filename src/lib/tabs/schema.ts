@@ -1,0 +1,27 @@
+import { z } from 'astro/zod';
+import { KEYS } from '../music/keys';
+
+/** One tab file in src/content/tabs/. */
+export const tabSchema = z.strictObject({
+  title: z.string(),
+  /** The page this tab belongs to. */
+  topic: z.string(),
+  kind: z.enum(['scale', 'lick', 'backup', 'fill', 'solo', 'roll']),
+  key: z.enum(KEYS),
+  /**
+   * What happens when the reader picks another key.
+   * capo: same frets, with a capo. shift: no open strings, so the frets move. fixed: it stays.
+   */
+  moves: z.enum(['capo', 'shift', 'fixed']),
+  /** If set, every note must belong to this Tonal scale, such as "G major pentatonic". */
+  scale: z.string().optional(),
+  tempo: z.number().int().min(40).max(200),
+  /** Only true after a person has played it on a banjo. */
+  playtested: z.boolean(),
+  /** A short line shown above the tab. */
+  about: z.string(),
+  /** alphaTex notes only. The tuning and tempo are added for you. */
+  tex: z.string(),
+});
+
+export type Tab = z.infer<typeof tabSchema>;

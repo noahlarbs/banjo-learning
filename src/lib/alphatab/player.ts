@@ -1,11 +1,23 @@
-import { AlphaTabApi, NotationElement, midi, synth } from '@coderline/alphatab';
+import { effect } from '@preact/signals';
+import { AlphaTabApi, NotationElement, PlayerMode, midi, synth } from '@coderline/alphatab';
+import { currentKey, startKey } from '../key';
+import { planMove } from '../tabs/move';
+import { banjoString, notes, readScore } from '../tabs/score';
+import type { Tab } from '../tabs/schema';
 import { withBase } from '../url';
 import { fixFifthString } from './fifthString';
 
-/** Draws a tab inside `root` and wires up its Play button. */
+/** Stops the one tab that can make sound, and frees its audio. Phones only allow a few. */
+let releaseActive: (() => void) | undefined;
+
+/** Draws a tab inside `root` and wires up its controls. */
 export function setUpPlayer(root: HTMLElement): void {
+  const tab = JSON.parse(root.dataset.tab!) as Tab;
   const sheet = root.querySelector<HTMLElement>('[data-sheet]')!;
   const button = root.querySelector<HTMLButtonElement>('button')!;
+  const moved = root.querySelector<HTMLElement>('[data-moved]')!;
+  const speed = root.querySelector<HTMLSelectElement>('select')!;
+  const toggle = (name: string) => root.querySelector<HTMLInputElement>(`[name="${name}"]`)!;
 
   fixFifthString();
   const api = new AlphaTabApi(sheet, {
@@ -26,13 +38,16 @@ export function setUpPlayer(root: HTMLElement): void {
         [NotationElement.TrackNames, false],
         [NotationElement.EffectDynamics, false],
         [NotationElement.EffectTempo, false],
+        [NotationElement.EffectCapo, false],
       ]),
     },
-    player: { playerMode: 'EnabledSynthesizer', scrollMode: 'off' },
+    // No player yet. It is made on the first Play tap, so no sound file loads before that.
+    player: {
+      playerMode: 'Disabled',
+      scrollMode: 'off',
+      soundFont: withBase('soundfont/sonivox.sf3'),
+    },
   });
-
-  let soundRequested = false;
-  let soundLoaded = false;
 
   const show = (state: 'ready' | 'loading' | 'playing' | 'failed') => {
     root.dataset.state = state;
@@ -45,13 +60,48 @@ export function setUpPlayer(root: HTMLElement): void {
     }[state];
   };
 
+  const applyControls = () => {
+    api.playbackSpeed = Number(speed.value);
+    api.isLooping = toggle('loop').checked;
+    api.metronomeVolume = toggle('metronome').checked ? 1 : 0;
+    api.countInVolume = toggle('count-in').checked ? 1 : 0;
+  };
+
+  let live = false;
+  const setMode = (mode: PlayerMode) => {
+    live = mode !== PlayerMode.Disabled;
+    api.settings.player.playerMode = mode;
+    api.updateSettings();
+  };
+  const release = () => {
+    api.stop();
+    setMode(PlayerMode.Disabled);
+    show('ready');
+  };
+
+  /** Draws the tab as it should be played in `key`. */
+  const draw = (key: Tab['key']) => {
+    const score = readScore(tab);
+    const all = notes(score);
+    const move = planMove(
+      tab,
+      key,
+      all.map((n) => ({ string: banjoString(n), fret: n.fret })),
+    );
+    for (const note of all) note.fret += move.shift;
+    score.tracks[0]!.staves[0]!.capo = move.capo;
+    moved.textContent = move.message;
+    if (live) api.stop();
+    api.renderScore(score);
+  };
+
   // The browser tests read this to check which notes will really sound.
   api.midiLoad.on((file) => {
     const keys = file.events.flatMap((e) => (e instanceof midi.NoteOnEvent ? [e.noteKey] : []));
     root.dataset.notes = keys.filter((k, i) => k !== keys[i - 1]).join(' ');
   });
   api.playerReady.on(() => {
-    soundLoaded = true;
+    applyControls();
     show('playing');
     api.play();
   });
@@ -62,21 +112,27 @@ export function setUpPlayer(root: HTMLElement): void {
     root.dataset.time = String(Math.round(e.currentTime));
   });
   api.error.on(() => {
-    if (soundRequested && !soundLoaded) show('failed');
+    if (root.dataset.state === 'loading') show('failed');
   });
 
   button.addEventListener('click', () => {
-    if (soundLoaded) {
+    if (live) {
       if (root.dataset.state === 'playing') api.stop();
       else api.play();
-    } else if (!soundRequested) {
-      // The sound file is about 1 MB, so it only loads when someone wants to hear it.
-      soundRequested = true;
-      show('loading');
-      api.loadSoundFontFromUrl(withBase('soundfont/sonivox.sf3'), false);
+      return;
     }
+    releaseActive?.();
+    releaseActive = release;
+    show('loading');
+    setMode(PlayerMode.EnabledSynthesizer);
   });
+  root.addEventListener('change', () => live && applyControls());
 
-  api.tex(root.dataset.tex!);
+  if (root.hasAttribute('data-follow-key')) {
+    startKey();
+    effect(() => draw(currentKey.value));
+  } else {
+    draw(tab.key);
+  }
   show('ready');
 }

@@ -1,0 +1,54 @@
+import { Note, Scale } from 'tonal';
+import { pitchAt } from '../music/tuning';
+import { banjoString, bars, notes, readScore } from './score';
+import type { Tab } from './schema';
+
+const HIGHEST_FRET = 22;
+
+/** Problems a computer can find in a tab. It cannot tell whether a tab feels good to play. */
+export function checkTab(tab: Tab): string[] {
+  if (tab.tex.includes('\\tuning')) return ['Leave \\tuning out of tex. It is added for you.'];
+
+  let score;
+  try {
+    score = readScore(tab);
+  } catch (error) {
+    return [`The tex cannot be read: ${(error as Error).message}`];
+  }
+
+  const problems: string[] = [];
+  for (const [i, bar] of bars(score).entries()) {
+    if (bar.masterBar.isAnacrusis) continue;
+    const length = bar.voices[0]!.beats.reduce((sum, beat) => sum + beat.playbackDuration, 0);
+    if (length !== bar.masterBar.calculateDuration()) {
+      problems.push(
+        `Bar ${i + 1} is too ${length < bar.masterBar.calculateDuration() ? 'short' : 'long'}.`,
+      );
+    }
+  }
+
+  const scale = tab.scale ? Scale.get(tab.scale).notes.map((n) => Note.chroma(n)) : undefined;
+  if (scale?.length === 0) problems.push(`Unknown scale: ${tab.scale}`);
+
+  for (const note of notes(score)) {
+    const string = banjoString(note);
+    const where = `String ${string}, fret ${note.fret}`;
+    let pitch: number;
+    try {
+      if (note.fret > HIGHEST_FRET) throw new RangeError('too high');
+      pitch = pitchAt(string, note.fret);
+    } catch {
+      problems.push(`${where} does not exist.`);
+      continue;
+    }
+    if (scale?.length && !scale.includes(pitch % 12)) {
+      problems.push(
+        `${where} is ${Note.pitchClass(Note.fromMidi(pitch))}, which is not in ${tab.scale}.`,
+      );
+    }
+    if (tab.moves === 'shift' && note.fret === 0) {
+      problems.push(`${where} is open, so this tab cannot use moves: shift.`);
+    }
+  }
+  return problems;
+}

@@ -1,23 +1,18 @@
 ---
+import { getEntry } from 'astro:content';
+import KeyPicker from '../components/KeyPicker';
 import TabPlayer from '../components/TabPlayer.astro';
 import Base from '../layouts/Base.astro';
 
-const header = '\\tuning (D4 B3 G3 D3 G4) \\instrument banjo \\tempo 80\n.\n';
-const roll = `${header}:8 0.3 0.2 0.1 0.5 0.1 0.2 0.3 0.1 | 0.3 0.2 0.1 0.5 0.1 0.2 0.3 0.1`;
-const fifth = `${header}:4 7.1 7.5 9.1 9.5 | 7.1 7.5 0.5 0.5`;
+const roll = (await getEntry('tabs', 'forward-reverse-roll'))!.data;
+const fifth = (await getEntry('tabs', 'fifth-string-check'))!.data;
 ---
 
 <Base title="Sound test · Banjo catalog">
   <h1>Sound test</h1>
+  <p>Pick a key to hear the roll with a capo.</p>
+  <KeyPicker client:load />
 
-  <TabPlayer title="Forward and reverse roll in G" tex={roll}>
-    <p>All open strings. Thumb, index, and middle finger take turns.</p>
-  </TabPlayer>
-
-  <TabPlayer title="5th string check" tex={fifth}>
-    <p>
-      Fret 7 on the 1st string and fret 7 on the 5th string are the same note. In each pair, both
-      should sound the same.
-    </p>
-  </TabPlayer>
+  <TabPlayer tab={roll} followKey />
+  <TabPlayer tab={fifth} />
 </Base>

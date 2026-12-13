@@ -1,0 +1,11 @@
+title: Forward and reverse roll
+topic: sound-test
+kind: roll
+key: G
+moves: capo
+tempo: 80
+playtested: false
+about: All open strings. Thumb, index, and middle finger take turns.
+tex: |
+  :8 0.3 0.2 0.1 0.5 0.1 0.2 0.3 0.1 |
+  0.3 0.2 0.1 0.5 0.1 0.2 0.3 0.1
