@@ -51,7 +51,7 @@ const modules = (Object.keys(THEORY).map(Number) as ModuleNumber[]).map((number)
   <ol class="cards modules">
     {modules.map((m) => (
       <li value={m.number}>
-        <span class="status">{m.pages.length ? 'Ready' : 'Coming'}</span>
+        {m.pages.length === 0 && <span class="status">Coming</span>}
         <h3>
           {m.number}. {m.name}
         </h3>
