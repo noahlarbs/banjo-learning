@@ -1,0 +1,14 @@
+title: C in three shapes
+topic: three-movable-shapes
+order: 2
+kind: exercise
+key: G
+moves: fixed
+chords: [C, C, C]
+tempo: 80
+playtested: false
+about: Bar 1 is the C chord you may already know near the nut. It is the D shape. Bar 2 is the barre at fret 5. Bar 3 is the F shape at fret 10.
+tex: |
+  :8 2.4 0.3 1.2 2.1 2.4 0.3 1.2 2.1 |
+  5.4 5.3 5.2 5.1 5.4 5.3 5.2 5.1 |
+  10.4 9.3 8.2 10.1 10.4 9.3 8.2 10.1

@@ -1,0 +1,14 @@
+title: Change the lowest note
+topic: inversions
+order: 2
+kind: exercise
+key: G
+moves: capo
+chords: [G, G, G]
+tempo: 70
+playtested: false
+about: Each bar plays a low note on the 4th string, then the rest of a G chord. Bar 1 has D in the bass, like the open strings. Bar 2 has G. Bar 3 has B. Listen to how the chord feels steadier with G at the bottom.
+tex: |
+  :2 0.4 (0.3 0.2 0.1) |
+  5.4 (4.3 3.2 5.1) |
+  9.4 (7.3 8.2 9.1)

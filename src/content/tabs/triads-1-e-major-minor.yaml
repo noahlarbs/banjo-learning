@@ -1,0 +1,13 @@
+title: E major, then E minor
+topic: building-triads
+order: 1
+kind: exercise
+key: G
+moves: fixed
+chords: [E, Em]
+tempo: 70
+playtested: false
+about: Bar 1 is E major, one note at a time, then all at once. Bar 2 drops the 3rd string from fret 1 to open. That one fret turns G# into G, the major 3rd into a minor 3rd, and E major into E minor.
+tex: |
+  :8 2.4 1.3 0.2 2.1 :2 (2.4 1.3 0.2 2.1) |
+  :8 2.4 0.3 0.2 2.1 :2 (2.4 0.3 0.2 2.1)
