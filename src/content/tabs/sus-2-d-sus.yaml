@@ -1,0 +1,15 @@
+title: D, Dsus4, D, Dsus2
+topic: sus-chords
+order: 2
+kind: roll
+key: G
+moves: capo
+chords: [D, Dsus4, D, Dsus2]
+tempo: 80
+playtested: false
+about: Only the 1st string moves. Fret 4 is F#, the 3. Fret 5 is G, the 4. Fret 2 is E, the 2. Keep the other fingers down.
+tex: |
+  :8 2.3 3.2 4.1 2.3 3.2 4.1 2.3 4.1 |
+  2.3 3.2 5.1 2.3 3.2 5.1 2.3 5.1 |
+  2.3 3.2 4.1 2.3 3.2 4.1 2.3 4.1 |
+  2.3 3.2 2.1 2.3 :2 (2.3 3.2 2.1)

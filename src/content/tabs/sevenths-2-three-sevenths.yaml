@@ -1,0 +1,15 @@
+title: G7, C7, and D7 near the nut
+topic: seventh-chords
+order: 2
+kind: exercise
+key: G
+moves: fixed
+chords: [G7, C7, D7, G]
+tempo: 70
+playtested: false
+about: One 7 chord in each bar, low string to high, then all at once. G7 puts F on the 4th string at fret 3. C7 puts Bb on the 3rd string at fret 3. D7 puts C on the 2nd string at fret 1.
+tex: |
+  :8 3.4 0.3 0.2 0.1 :2 (3.4 0.3 0.2 0.1) |
+  :8 2.4 3.3 1.2 2.1 :2 (2.4 3.3 1.2 2.1) |
+  :8 0.4 2.3 1.2 4.1 :2 (0.4 2.3 1.2 4.1) |
+  :1 (0.4 0.3 0.2 0.1)

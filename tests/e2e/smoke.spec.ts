@@ -10,7 +10,7 @@ test('home page opens under the GitHub Pages path', async ({ page }) => {
   const modules = page.locator('ol.modules > li');
   await expect(modules.filter({ hasText: 'Ready' })).toHaveCount(0);
   await expect(modules.filter({ hasText: 'Notes and neck' }).locator('.status')).toHaveCount(0);
-  await expect(modules.filter({ hasText: 'Bigger chords' }).locator('.status')).toHaveText(
+  await expect(page.locator('li', { hasText: 'Tune library' }).locator('.status')).toHaveText(
     'Coming',
   );
   expect(errors).toEqual([]);

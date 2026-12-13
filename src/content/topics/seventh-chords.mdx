@@ -1,0 +1,77 @@
+---
+title: 7th chords
+summary: Stack one more third on a triad. The 7 chord is the one that pulls you home.
+module: 8
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import BuildChord from '../../components/BuildChord';
+import ChordExplorer from '../../components/ChordExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Building triads](../building-triads/): a triad is the 1, 3, and 5. [Chords in a
+key](../chords-in-a-key/): the 5 chord leads home to the 1.
+
+## The idea
+
+A triad stacks two thirds. Stack **one more third** on top, and you reach the 7th degree. Now the
+chord has four notes.
+
+Which 7th you add, and which triad you start from, gives three common kinds:
+
+| Name       | Written | Degrees   | Notes    |
+| ---------- | ------- | --------- | -------- |
+| Dominant 7 | G7      | 1 3 5 b7  | G B D F  |
+| Major 7    | Gmaj7   | 1 3 5 7   | G B D F# |
+| Minor 7    | Am7     | 1 b3 5 b7 | A C E G  |
+
+When a chord name just says **7**, like G7 or D7, it means the dominant 7: a major triad plus the
+**b7**. This is the one you will play the most.
+
+Why: the b7 wants to move. In D7, the b7 is C. Go to G, and that C steps down one fret to B. Your ear
+hears the pull. That is why players often turn the **5 chord into a 7** right before going home. In
+G, that is D7 to G.
+
+Major 7 and minor 7 sound softer and jazzier. They are rare in bluegrass, but you will see them in
+other songs.
+
+## Next
+
+[6ths and 9ths](../sixths-and-ninths/) adds other notes to a triad, for color instead of pull.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<ChordExplorer client:load root="D" kinds={['7', 'maj7', 'm7', 'major']} />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="sevenths-1-d7-to-g" />
+<TopicTab id="sevenths-2-three-sevenths" />
+
+</Part>
+
+<Part name="Drill">
+
+<BuildChord client:load qualities={['7', 'maj7', 'm7']} start={{ root: 'D', quality: '7' }} />
+
+</Part>
+
+</Practice>

@@ -1,0 +1,15 @@
+title: G, Gsus4, G
+topic: sus-chords
+order: 1
+kind: roll
+key: G
+moves: capo
+chords: [G, Gsus4, G, G]
+tempo: 80
+playtested: false
+about: Bar 2 puts fret 1 on the 2nd string. That C is the 4, and it hangs, waiting. Bar 3 lets it fall back to B, the 3, and the chord settles.
+tex: |
+  :8 0.3 0.2 0.1 0.3 0.2 0.1 0.3 0.1 |
+  0.3 1.2 0.1 0.3 1.2 0.1 0.3 0.1 |
+  0.3 0.2 0.1 0.3 0.2 0.1 0.3 0.1 |
+  :1 (0.3 0.2 0.1)

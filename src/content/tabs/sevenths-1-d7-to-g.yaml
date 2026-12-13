@@ -1,0 +1,15 @@
+title: D, then D7, then home to G
+topic: seventh-chords
+order: 1
+kind: backup
+key: G
+moves: capo
+chords: [D, D7, G, G]
+tempo: 80
+playtested: false
+about: Bar 1 is D. Bar 2 is D7, which adds C, the b7. Listen to how it leans toward G. Bar 3 lands on G, and the C drops one fret to B.
+tex: |
+  :8 2.3 3.2 4.1 2.3 3.2 4.1 2.3 4.1 |
+  2.3 1.2 4.1 2.3 1.2 4.1 2.3 4.1 |
+  0.3 0.2 0.1 0.3 0.2 0.1 0.3 0.1 |
+  0.3 0.2 0.1 0.3 :2 (0.3 0.2 0.1)

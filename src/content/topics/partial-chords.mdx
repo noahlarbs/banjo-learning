@@ -1,0 +1,82 @@
+---
+title: Partial chords
+summary: Play two or three notes of a chord, not all of them. Which notes to keep, and which to drop.
+module: 8
+order: 4
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import BuildChord from '../../components/BuildChord';
+import ChordExplorer from '../../components/ChordExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[7th chords](../seventh-chords/) and [6ths and 9ths](../sixths-and-ninths/): chords with four or
+five notes. [Inversions](../inversions/): the same notes in a different order.
+
+## The idea
+
+A banjo has five strings, and a roll often uses only three. A band also has a bass and a guitar. So
+banjo players rarely play every note of a chord. A **partial chord** is a few notes that still say
+which chord it is.
+
+Which notes matter most:
+
+1. **The 3** says major or minor. Keep it.
+2. **The 7, 6, or 9** says which bigger chord it is. Keep it, if the chord has one.
+3. **The root** names the chord, but the bass player usually has it. You can drop it.
+4. **The 5** adds the least. Drop it first.
+
+So a D7 on three strings can be **A C F#**: the 5, the b7, and the 3, with no D at all. It still
+sounds like D7 with the band.
+
+**Two strings** are often enough. A pinch on the 2nd and 1st strings gives two notes of a chord. Up
+the neck, each chord has several of these pairs. They are quick to move between, and they cut
+through a loud jam.
+
+## Next
+
+This is the end of module 8, and the end of the theory modules. Everything after this builds on
+them: backup, solos, and styles.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Every note of the chord is marked. Pick two or three on neighboring strings, and you have a partial
+chord.
+
+<ChordExplorer client:load root="D" kinds={['7', 'major', 'minor', '6']} />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="partial-1-two-strings" />
+<TopicTab id="partial-2-leave-notes-out" />
+
+</Part>
+
+<Part name="Drill">
+
+<BuildChord
+  client:load
+  qualities={['major', 'minor', '7', '6']}
+  start={{ root: 'G', quality: '7' }}
+/>
+
+</Part>
+
+</Practice>
