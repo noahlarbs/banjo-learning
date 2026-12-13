@@ -1,0 +1,13 @@
+title: Plain scale
+topic: major-pentatonic
+order: 1
+kind: scale
+key: G
+moves: capo
+scale: G major pentatonic
+tempo: 80
+playtested: false
+about: The first shape, up and back down. Start and end on the 3rd string, which is the 1.
+tex: |
+  :8 0.3 2.3 0.2 0.1 2.1 0.1 0.2 2.3 |
+  0.3 2.4 0.4 2.4 :2 0.3

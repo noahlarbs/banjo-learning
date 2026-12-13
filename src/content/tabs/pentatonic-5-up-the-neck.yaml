@@ -1,0 +1,13 @@
+title: Up the neck
+topic: major-pentatonic
+order: 5
+kind: scale
+key: G
+moves: shift
+scale: G major pentatonic
+tempo: 72
+playtested: false
+about: No open strings, so you can slide this whole shape to any key.
+tex: |
+  :8 5.4 7.4 9.4 7.3 9.3 8.2 10.2 9.1 |
+  10.2 8.2 9.3 7.3 9.4 7.4 :4 5.4

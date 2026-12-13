@@ -1,22 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import TabPlayer from '../../components/TabPlayer.astro';
 import Base from '../../layouts/Base.astro';
-import { TOPICS } from '../../lib/topics';
 
 // One plain page of tabs for each topic. `npm run pdf` saves these as PDF files.
 export async function getStaticPaths() {
   const tabs = await getCollection('tabs');
   return [...new Set(tabs.map((t) => t.data.topic))].map((topic) => ({
     params: { topic },
-    props: { tabs: tabs.filter((t) => t.data.topic === topic).map((t) => t.data) },
+    props: {
+      tabs: tabs
+        .filter((t) => t.data.topic === topic)
+        .map((t) => t.data)
+        .sort((a, b) => a.order - b.order),
+    },
   }));
 }
 
 const { topic } = Astro.params;
 const { tabs } = Astro.props;
-const title = TOPICS[topic];
-if (!title) throw new Error(`Add "${topic}" to src/lib/topics.ts`);
+// The sound test is the one tab page that is not a topic.
+const title =
+  topic === 'sound-test' ? 'Sound test' : (await getEntry('topics', topic!))?.data.title;
+if (!title) throw new Error(`Tabs name the topic "${topic}", but it has no page`);
 ---
 
 <Base title={`${title} tabs · Banjo catalog`}>

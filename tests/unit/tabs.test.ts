@@ -17,6 +17,7 @@ describe.each(readdirSync(folder))('%s', (file) => {
 const scale: Tab = {
   title: 'Test',
   topic: 'test',
+  order: 1,
   kind: 'scale',
   key: 'G',
   moves: 'capo',
