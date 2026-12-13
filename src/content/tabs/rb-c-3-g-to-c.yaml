@@ -1,0 +1,15 @@
+title: G to C and back
+topic: backup-licks-c
+order: 3
+kind: backup
+key: G
+moves: capo
+chords: [G, C, C, G]
+tempo: 80
+playtested: false
+about: One bar of G, two of C, then home. Only two fingers move between G and C. Keep the roll going through the change.
+tex: |
+  :8 0.3 0.2 0.1 0.5 0.2 0.1 0.5 0.1 |
+  0.3 1.2 2.1 0.5 1.2 2.1 0.5 2.1 |
+  2.4 1.2 2.1 0.3 1.2 2.1 2.4 2.1 |
+  0.3 0.2 0.1 0.5 :2 (0.5 0.1)

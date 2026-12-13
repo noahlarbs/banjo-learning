@@ -1,0 +1,13 @@
+title: C with a 2nd-string hammer-on
+topic: backup-licks-c
+order: 2
+kind: backup
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: Pluck the open 2nd string (B) and hammer on to fret 1 (C), the root of the chord. Thumb, index (hammer), middle, thumb, index, middle, thumb.
+tex: |
+  :8 0.3 0.2{h} 1.2 2.1 0.5 1.2 2.1 0.5 |
+  0.3 0.2{h} 1.2 2.1 0.5 1.2 :4 (0.3 2.1)

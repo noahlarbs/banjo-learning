@@ -1,0 +1,13 @@
+title: G with a 4th-string hammer-on
+topic: backup-licks-g
+order: 2
+kind: backup
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: Pluck the open 4th string and hammer on to fret 2. Then index and middle, while the thumb walks between the 3rd and 5th strings. Thumb, index, middle, thumb, index, thumb, middle.
+tex: |
+  :8 0.4{h} 2.4 0.2 0.1 0.3 0.2 0.5 0.1 |
+  0.4{h} 2.4 0.2 0.1 0.3 0.2 :4 (0.5 0.1)

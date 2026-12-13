@@ -1,0 +1,13 @@
+title: Two beats each
+topic: quick-changes
+order: 1
+kind: backup
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: The chords change every two beats. G, C, D, G. Each half bar is a short roll of four notes on the top three strings. Thumb, index, middle, index.
+tex: |
+  :8 0.3 0.2 0.1 0.2 0.3 1.2 2.1 1.2 |
+  2.3 3.2 4.1 3.2 0.3 0.2 0.1 0.2

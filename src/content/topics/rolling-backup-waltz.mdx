@@ -1,0 +1,68 @@
+---
+title: Rolling backup in 3/4
+summary: Six notes a bar. Rolls and pinches for waltzes.
+module: 16
+order: 7
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FollowChanges from '../../components/FollowChanges';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Rolls in time](../rolls-in-time/): a roll in 3/4 has 6 eighth notes. [Vamping in
+3/4](../waltz-vamp/): boom, chick, chick.
+
+## The idea
+
+A waltz has three beats in a bar, so a bar of eighth notes has **6 notes**, not 8. The forward roll
+gets shorter: thumb, index, middle, twice. Count "1 & 2 & 3 &".
+
+The chord shapes do not change. Only the roll does.
+
+Two ways to mark the strong beat:
+
+- **Put the thumb on beat 1,** on a low string, the way a bass player would.
+- **Pinch on beat 1,** then roll four eighth notes for beats 2 and 3.
+
+Waltzes are often slow and quiet. Leave space, and let the singer lead. If the song feels crowded,
+switch to the [waltz vamp](../waltz-vamp/).
+
+## Next
+
+This is the end of module 16. Module 17, up-the-neck backup, moves the same ideas higher on the neck.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<NeckExplorer client:load start="1" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="rb-waltz-1-roll" />
+<TopicTab id="rb-waltz-2-pinch" />
+
+</Part>
+
+<Part name="Drill">
+
+<FollowChanges client:load chords={['G', 'C', 'D']} perBar={3} />
+
+</Part>
+
+</Practice>

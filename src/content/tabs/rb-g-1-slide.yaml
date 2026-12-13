@@ -1,0 +1,13 @@
+title: G with a 3rd-string slide
+topic: backup-licks-g
+order: 1
+kind: backup
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: Slide the thumb from fret 2 to fret 4 on the 3rd string, then roll. Bar 2 ends on a pinch of the open 5th and 1st strings. Fingers in bar 1 are thumb (slide), index, thumb, middle, index, thumb, middle.
+tex: |
+  :8 2.3{sl} 4.3 0.2 0.5 0.1 0.2 0.5 0.1 |
+  0.3 0.2 0.1 0.5 :2 (0.5 0.1)

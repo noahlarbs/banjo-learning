@@ -1,0 +1,15 @@
+title: D, D7, and home to G
+topic: backup-licks-d
+order: 3
+kind: backup
+key: G
+moves: capo
+chords: [D, D7, G, G]
+tempo: 80
+playtested: false
+about: The 5 chord, then the 5 as a 7 chord, then home. In bar 3, the C on the 2nd string drops one fret to B.
+tex: |
+  :8 0.4 3.2 4.1 2.3 3.2 4.1 0.4 4.1 |
+  2.3 1.2 4.1 2.3 1.2 4.1 2.3 4.1 |
+  0.3 0.2 0.1 0.5 0.2 0.1 0.5 0.1 |
+  0.3 0.2 0.1 0.5 :2 (0.5 0.1)

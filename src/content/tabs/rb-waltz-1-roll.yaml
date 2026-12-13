@@ -1,0 +1,19 @@
+title: Rolling backup in 3/4
+topic: rolling-backup-waltz
+order: 1
+kind: backup
+key: G
+moves: capo
+chords: [G, G, C, C, D, D, G, G]
+tempo: 100
+playtested: false
+about: Six eighth notes in each bar. Thumb, index, middle, twice. Count "1 & 2 & 3 &". G, C, D, and home.
+tex: |
+  \ts 3 4 :8 0.3 0.2 0.1 0.5 0.2 0.1 |
+  0.3 0.2 0.1 0.5 0.2 0.1 |
+  0.3 1.2 2.1 0.5 1.2 2.1 |
+  0.3 1.2 2.1 0.5 1.2 2.1 |
+  2.3 3.2 4.1 2.3 3.2 4.1 |
+  0.4 3.2 4.1 2.3 3.2 4.1 |
+  0.3 0.2 0.1 0.5 0.2 0.1 |
+  :4 0.3 :2 (0.5 0.1)

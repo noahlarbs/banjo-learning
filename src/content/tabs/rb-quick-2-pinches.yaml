@@ -1,0 +1,13 @@
+title: Pinches for fast changes
+topic: quick-changes
+order: 2
+kind: backup
+key: G
+moves: capo
+scale: G major
+tempo: 90
+playtested: false
+about: When a change is too fast for a roll, pinch. One pinch on each beat, two beats per chord. G, C, D, G.
+tex: |
+  :4 (0.3 0.1) (0.3 0.1) (1.2 2.1) (1.2 2.1) |
+  (3.2 4.1) (3.2 4.1) (0.2 0.1) (0.2 0.1)
