@@ -1,0 +1,69 @@
+---
+title: Rolls in time
+summary: How a roll fills a bar with eighth notes, and how to keep it on the beat.
+module: 2
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import TapBeat from '../../components/TapBeat';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The beat and counting](../beat-and-counting/): 4/4 has four beats in a bar, and eighth notes are
+counted "1 & 2 & 3 & 4 &".
+
+## The idea
+
+A **roll** is a pattern for the picking hand. Thumb (T), index (I), and middle (M) take turns, one
+note each. Every note in a roll is an eighth note, so in 4/4 a roll has 8 notes in each bar.
+
+Count the roll, not just the fingers. Each roll puts the beat on a different finger:
+
+| Roll            | Fingers         | Count           |
+| --------------- | --------------- | --------------- |
+| Forward         | T I M T I M T M | 1 & 2 & 3 & 4 & |
+| Alternating     | T I T M T I T M | 1 & 2 & 3 & 4 & |
+| Forward-reverse | T I M T M I T M | 1 & 2 & 3 & 4 & |
+
+In the alternating thumb roll, the thumb plays every beat. In the forward roll, it does not, so the
+beat is easier to lose. Say the count out loud until it feels even.
+
+In 3/4, a bar has only 6 eighth notes, so the roll is shorter.
+
+**Swing** means playing each pair of eighth notes long-short instead of even. Bluegrass banjo rolls
+are mostly played **straight**: every note the same length. Keep them even first. A small lean on
+the beat comes on its own later.
+
+## Next
+
+Module 3, Intervals, is next. It measures how far apart two notes are.
+
+</Read>
+
+<Practice>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="rolls-1-forward" />
+<TopicTab id="rolls-2-alternating" />
+<TopicTab id="rolls-3-forward-reverse" />
+<TopicTab id="rolls-4-waltz" />
+
+</Part>
+
+<Part name="Drill">
+
+<TapBeat client:load sound="roll" />
+
+</Part>
+
+</Practice>

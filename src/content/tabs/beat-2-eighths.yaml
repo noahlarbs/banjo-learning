@@ -1,0 +1,13 @@
+title: Two notes on each beat
+topic: beat-and-counting
+order: 2
+kind: exercise
+key: G
+moves: fixed
+chords: [G, G]
+tempo: 70
+playtested: false
+about: Bar 1 is quarter notes. Bar 2 is eighth notes, two on each beat. Count "1 & 2 & 3 & 4 &". The beat stays the same speed. Only the notes in between are new.
+tex: |
+  :4 0.3 0.3 0.3 0.3 |
+  :8 0.3 0.1 0.3 0.1 0.3 0.1 0.3 0.1

@@ -1,0 +1,13 @@
+title: A roll in 3/4
+topic: rolls-in-time
+order: 4
+kind: roll
+key: G
+moves: capo
+chords: [G, G]
+tempo: 90
+playtested: false
+about: In 3/4 a bar has 6 eighth notes, so the roll is shorter. Thumb, index, middle, twice. Count "1 & 2 & 3 &".
+tex: |
+  \ts 3 4 :8 0.3 0.2 0.1 0.5 0.2 0.1 |
+  0.3 0.2 0.1 0.5 0.2 0.1

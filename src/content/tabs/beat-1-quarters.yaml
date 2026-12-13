@@ -1,0 +1,13 @@
+title: One note on each beat
+topic: beat-and-counting
+order: 1
+kind: exercise
+key: G
+moves: fixed
+chords: [G, G]
+tempo: 70
+playtested: false
+about: Quarter notes, one on each beat. Count "1 2 3 4" out loud as you play. The thumb plays every note.
+tex: |
+  :4 0.3 0.3 0.3 0.3 |
+  0.5 0.5 0.5 0.5

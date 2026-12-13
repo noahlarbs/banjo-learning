@@ -1,0 +1,68 @@
+---
+title: The beat and counting
+summary: The steady pulse under all music, how bars group it, and how to count it.
+module: 2
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import TapBeat from '../../components/TapBeat';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Reading tab](../reading-tab/): numbers are frets, and bar lines cut the tab into bars. Stems show
+how long each note lasts.
+
+## The idea
+
+The **beat** is the steady pulse you tap your foot to. It does not speed up or slow down. Everything
+else in a song lines up with it.
+
+A **bar** holds the same number of beats every time. Two numbers at the start of the music, called
+the **time signature**, say how many:
+
+- **4/4:** four beats in a bar. Count "1 2 3 4, 1 2 3 4". Most bluegrass is in 4/4.
+- **3/4:** three beats in a bar. Count "1 2 3, 1 2 3". This is waltz time.
+
+Beat 1 is the strongest. It starts each bar, so lean on it a little.
+
+Notes split the beat into smaller parts:
+
+- A **quarter note** lasts one beat. In tab it has a single stem.
+- An **eighth note** lasts half a beat, so two fit in each beat. In tab, their stems are joined by a
+  bar called a **beam**. Count them "1 & 2 & 3 & 4 &". Say "and" for the "&".
+
+In 4/4, a bar of eighth notes has 8 notes. Banjo rolls are made of eighth notes, so this is the
+count you will use most. The [next page](../rolls-in-time/) shows how.
+
+## Next
+
+[Rolls in time](../rolls-in-time/) fits the three main rolls into this count.
+
+</Read>
+
+<Practice>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="beat-1-quarters" />
+<TopicTab id="beat-2-eighths" />
+<TopicTab id="beat-3-waltz" />
+
+</Part>
+
+<Part name="Drill">
+
+<TapBeat client:load />
+
+</Part>
+
+</Practice>

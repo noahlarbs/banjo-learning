@@ -1,0 +1,13 @@
+title: Alternating thumb roll
+topic: rolls-in-time
+order: 2
+kind: roll
+key: G
+moves: capo
+chords: [G, G]
+tempo: 80
+playtested: false
+about: The thumb plays every beat, and a finger plays each "&" in between. Thumb, index, thumb, middle. Easy to keep in time, because the thumb is the beat.
+tex: |
+  :8 0.3 0.2 0.5 0.1 0.4 0.2 0.5 0.1 |
+  0.3 0.2 0.5 0.1 0.4 0.2 0.5 0.1

@@ -1,0 +1,13 @@
+title: Forward roll
+topic: rolls-in-time
+order: 1
+kind: roll
+key: G
+moves: capo
+chords: [G, G]
+tempo: 80
+playtested: false
+about: Thumb, index, middle, three times over, but the last group has only two notes. That makes 3 + 3 + 2 = 8 eighth notes, one bar of 4/4. The thumb lands on 1, on the "&" of 2, and on 4.
+tex: |
+  :8 0.3 0.2 0.1 0.5 0.2 0.1 0.3 0.1 |
+  0.3 0.2 0.1 0.5 0.2 0.1 0.3 0.1
