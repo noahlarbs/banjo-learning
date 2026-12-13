@@ -1,0 +1,15 @@
+title: Two-finger thirds
+topic: slow-song-backup
+order: 1
+kind: backup
+key: G
+moves: capo
+scale: G major
+tempo: 60
+playtested: false
+about: Thumb on the 2nd string, index on the 1st. Slide into each pair of notes, then let them ring. G, C, D, and G. Slow and quiet, with lots of room for the singer.
+tex: |
+  :8 7.2{sl} 8.2 9.1 8.2 :2 (8.2 9.1) |
+  :8 3.2{sl} 5.2 5.1 5.2 :2 (5.2 5.1) |
+  :8 5.2{sl} 7.2 7.1 7.2 :2 (7.2 7.1) |
+  :8 7.2{sl} 8.2 9.1 8.2 :2 (8.2 9.1)

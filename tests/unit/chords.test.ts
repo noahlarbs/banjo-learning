@@ -1,7 +1,13 @@
 import { Note } from 'tonal';
 import { describe, expect, it } from 'vitest';
 import { KEYS } from '../../src/lib/music/keys';
-import { shapeFrets, SHAPES, type Shape } from '../../src/lib/music/shapes';
+import {
+  shapeFrets,
+  shapePlaces,
+  shapeRoots,
+  SHAPES,
+  type Shape,
+} from '../../src/lib/music/shapes';
 import { QUALITIES, triad, type Quality } from '../../src/lib/music/theory';
 import { pitchAt } from '../../src/lib/music/tuning';
 
@@ -36,6 +42,28 @@ describe.each(KEYS)('the three shapes for %s', (root) => {
     expect(played.every((c) => chord.includes(c))).toBe(true);
     expect(new Set(played).size).toBe(3);
     expect(frets.every((p) => p.fret >= 0 && p.fret <= 14)).toBe(true);
+  });
+});
+
+describe('shape places and roots', () => {
+  it('finds a shape an octave away when it fits', () => {
+    expect(shapePlaces('G', 'barre').map((p) => p[0]!.fret)).toEqual([0, 12]);
+    expect(shapePlaces('C', 'f').map((p) => p[0]!.fret)).toEqual([10]);
+  });
+
+  it('finds the roots of each shape', () => {
+    expect(shapeRoots('C', 'd')).toEqual([
+      { string: 2, fret: 1 },
+      { string: 2, fret: 13 },
+    ]);
+    expect(shapeRoots('G', 'f')).toEqual([
+      { string: 4, fret: 5 },
+      { string: 1, fret: 5 },
+    ]);
+    expect(shapeRoots('A', 'barre')).toEqual([
+      { string: 3, fret: 2 },
+      { string: 3, fret: 14 },
+    ]);
   });
 });
 

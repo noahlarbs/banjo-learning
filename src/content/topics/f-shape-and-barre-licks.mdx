@@ -1,0 +1,70 @@
+---
+title: F-shape and barre licks
+summary: A lick for each of the other two shapes, and how to join all three in one area of the neck.
+module: 17
+order: 3
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindShape from '../../components/FindShape';
+import ShapeNeck from '../../components/ShapeNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[D-shape licks](../d-shape-licks/): a lick that moves with its shape.
+
+## The idea
+
+The same plan works for the other two shapes: **start a fret or two below a note the shape holds,
+hammer on to it, then roll.**
+
+- **F shape:** hammer on the 3rd string, from 2 frets below the shape up to it. For G at fret 5,
+  that is fret 2 to fret 4.
+- **Barre:** hammer on the 2nd string, from 2 frets below the barre up to it. For C at fret 5, that
+  is fret 3 to fret 5.
+
+Now join them. Near fret 5 in G: **F shape for G, barre for C, D shape for D.** Change shape on
+beat 1, and keep the roll going. Because these tabs use no open strings, they slide to any key. Pick
+one above.
+
+When a song has a chord you have not practiced, find the nearest shape for it first. Then use the
+lick for that shape.
+
+## Next
+
+[Slow-song backup](../slow-song-backup/): what to play when the song is too slow for rolls.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<ShapeNeck client:load only={['f', 'barre']} />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="fb-1-g-f-shape" />
+<TopicTab id="fb-2-c-barre" />
+<TopicTab id="fb-3-joining" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindShape client:load shapes={['f', 'barre']} start={{ root: 'G', shape: 'f' }} />
+
+</Part>
+
+</Practice>

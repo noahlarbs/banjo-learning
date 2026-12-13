@@ -1,0 +1,15 @@
+title: G in three places, with the open 5th string
+topic: up-the-neck-positions
+order: 2
+kind: backup
+key: G
+moves: capo
+chords: [G, G, G, G]
+tempo: 80
+playtested: false
+about: The F shape at fret 5, the D shape at fret 9, and the barre at fret 12. The open 5th string is G, so the thumb can use it in every position. It rings bright over the high notes.
+tex: |
+  :8 4.3 3.2 5.1 0.5 3.2 5.1 0.5 5.1 |
+  7.3 8.2 9.1 0.5 8.2 9.1 0.5 9.1 |
+  12.3 12.2 12.1 0.5 12.2 12.1 0.5 12.1 |
+  4.3 3.2 5.1 0.5 :2 (4.3 5.1)

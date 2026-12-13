@@ -1,0 +1,15 @@
+title: Sixths on the 3rd and 1st strings
+topic: slow-song-backup
+order: 2
+kind: backup
+key: G
+moves: shift
+chords: [G, C, D, G]
+tempo: 60
+playtested: false
+about: Pairs of notes a 6th apart, with the 2nd string skipped. Thumb on the 3rd string, middle on the 1st. Each pair holds two notes of its chord. G, C, D, and G.
+tex: |
+  :8 7.3 9.1 7.3 9.1 :2 (7.3 9.1) |
+  :8 9.3 10.1 9.3 10.1 :2 (9.3 10.1) |
+  :8 11.3 12.1 11.3 12.1 :2 (11.3 12.1) |
+  :8 7.3 9.1 7.3 9.1 :2 (7.3 9.1)

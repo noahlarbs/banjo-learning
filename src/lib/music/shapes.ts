@@ -1,5 +1,6 @@
 import { Note } from 'tonal';
 import type { Position } from './neck';
+import { pitchAt } from './tuning';
 
 /** The three movable major chord shapes on strings 4, 3, 2, and 1. */
 export const SHAPES = {
@@ -33,4 +34,19 @@ export function shapeFrets(root: string, shape: Shape): Position[] {
     frets = [d + 1, d - 1, d, d + 1];
   }
   return frets.map((fret, i) => ({ string: (4 - i) as 4 | 3 | 2 | 1, fret }));
+}
+
+/** Every place a shape fits on the neck, up to `lastFret`: its usual spot, and an octave away. */
+export function shapePlaces(root: string, shape: Shape, lastFret = 14): Position[][] {
+  const base = shapeFrets(root, shape);
+  return [-12, 0, 12]
+    .map((by) => base.map((p) => ({ ...p, fret: p.fret + by })))
+    .filter((place) => place.every((p) => p.fret >= 0 && p.fret <= lastFret));
+}
+
+/** The strings and frets in a shape where the chord's root sounds. */
+export function shapeRoots(root: string, shape: Shape, lastFret = 14): Position[] {
+  return shapePlaces(root, shape, lastFret)
+    .flat()
+    .filter((p) => pitchAt(p.string, p.fret) % 12 === Note.chroma(root));
 }

@@ -1,0 +1,82 @@
+---
+title: Slow-song backup
+summary: Two notes at a time, with space between. Thirds on the top two strings, and 6ths.
+module: 17
+order: 4
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindShape from '../../components/FindShape';
+import ShapeNeck from '../../components/ShapeNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Major and minor thirds](../major-and-minor-thirds/). [Up-the-neck
+positions](../up-the-neck-positions/).
+
+## The idea
+
+On a slow song or a ballad, a full roll is too busy. It fills every gap the singer leaves. So play
+**less**: two notes at a time, and let them ring.
+
+### Thirds on the 2nd and 1st strings
+
+Use just the thumb and index finger. Pick two notes a third apart on the 2nd and 1st strings, often
+with a short slide into the first one. Some players call this **teardrop** backup, for its sad,
+sweet sound.
+
+Each chord has a pair that holds two of its notes:
+
+| Chord | Frets on strings 2 and 1 | Notes |
+| ----- | ------------------------ | ----- |
+| G     | 8 and 9                  | G B   |
+| C     | 5 and 5                  | E G   |
+| D     | 7 and 7                  | F# A  |
+
+### 6ths on the 3rd and 1st strings
+
+Skip the 2nd string, and pick the 3rd and 1st. The two notes are a **6th** apart. 6ths sound warm and
+open, and they move smoothly from chord to chord.
+
+Either way: play on the beat, not on every eighth note. Leave space. Get quiet when the singer sings,
+and fill a little when they stop.
+
+## Next
+
+This is the end of module 17. Module 18, Fills and transitions, is next.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The thirds and 6ths come from these shapes. The D shape holds the G thirds at frets 8 and 9.
+
+<ShapeNeck client:load all />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="slow-1-thirds" />
+<TopicTab id="slow-2-sixths" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindShape client:load />
+
+</Part>
+
+</Practice>
