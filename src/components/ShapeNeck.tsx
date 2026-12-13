@@ -8,9 +8,16 @@ import Neck from './Neck';
 const LAST_FRET = 14;
 
 /** One of the three movable major shapes, for any chord. */
-export default function ShapeNeck({ root: startRoot = 'G' }: { root?: Key }) {
+export default function ShapeNeck({
+  root: startRoot = 'G',
+  only = ['barre', 'f', 'd'],
+}: {
+  root?: Key;
+  /** The shapes to choose from. The F shape shows first, if it is one of them. */
+  only?: Shape[];
+}) {
   const [root, setRoot] = useState<Key>(startRoot);
-  const [shape, setShape] = useState<Shape>('f');
+  const [shape, setShape] = useState<Shape>(only.includes('f') ? 'f' : only[0]!);
   const tones = triad(root, 'major');
   const frets = shapeFrets(root, shape);
   const marks = frets.map((p) => ({ ...p, ...toneAt(tones, pitchAt(p.string, p.fret))! }));
@@ -29,7 +36,7 @@ export default function ShapeNeck({ root: startRoot = 'G' }: { root?: Key }) {
       </label>
       <fieldset class="choices">
         <legend>Shape</legend>
-        {(Object.keys(SHAPES) as Shape[]).map((value) => (
+        {only.map((value) => (
           <label key={value}>
             <input
               type="radio"

@@ -1,0 +1,78 @@
+---
+title: The vamp
+summary: The simplest backup. Short, muted chords on the off-beats, like a snare drum.
+module: 15
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import ShapeNeck from '../../components/ShapeNeck';
+import TapBeat from '../../components/TapBeat';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Three movable shapes](../three-movable-shapes/): the F shape, with no open strings. [The beat and
+counting](../beat-and-counting/): 4/4 has four beats, counted 1 2 3 4.
+
+## The idea
+
+**Backup** is what you play while someone else sings or takes a solo. The simplest backup is the
+**vamp**: a short chord on the **off-beats**, beats 2 and 4.
+
+In a band, the bass plays on 1 and 3. The guitar and mandolin hit on 2 and 4. When you vamp, you join
+them. Together it sounds like "boom, chick, boom, chick", and the chick is you.
+
+How to vamp:
+
+1. **Hold a closed shape.** Start with the F shape. It has no open strings, so you can stop every
+   string.
+2. **Pinch the top three strings** on beat 2. Thumb, index, and middle, all at once.
+3. **Ease off right away.** Let your fretting fingers lift just off the frets, still touching the
+   strings. The chord stops short. That is **muting**, and it is what makes the vamp sound like a
+   snare drum.
+4. **Rest on 3,** and do it again on 4.
+
+Pick closer to the neck for a softer, rounder sound. Stay quieter than the singer.
+
+A vamp is also the easiest way to join a jam: you only need a chord shape and the beat.
+
+## Next
+
+[F shape and D shape](../f-and-d-shapes/) adds a second shape for the same chord, and a moving bass.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The F shape. Pick a chord to see where it goes.
+
+<ShapeNeck client:load only={['f']} />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="vamp-1-g" />
+<TopicTab id="vamp-2-one-shape" />
+
+</Part>
+
+<Part name="Drill">
+
+<TapBeat client:load sound="chop" />
+
+</Part>
+
+</Practice>

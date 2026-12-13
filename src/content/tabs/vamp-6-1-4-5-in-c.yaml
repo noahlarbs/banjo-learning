@@ -1,0 +1,19 @@
+title: 1 4 5 in C, near fret 10
+topic: vamping-through-changes
+order: 2
+kind: backup
+key: C
+moves: shift
+chords: [C, C, F, F, C, C, G, C]
+tempo: 90
+playtested: false
+about: The same three shapes, five frets higher, for the key of C. C is the F shape at fret 10, F is the barre at fret 10, and G is the D shape at fret 9.
+tex: |
+  :4 10.4 :8 (9.3 8.2 10.1) r :4 10.4 :8 (9.3 8.2 10.1) r |
+  :4 10.4 :8 (9.3 8.2 10.1) r :4 10.4 :8 (9.3 8.2 10.1) r |
+  :4 10.4 :8 (10.3 10.2 10.1) r :4 10.4 :8 (10.3 10.2 10.1) r |
+  :4 10.4 :8 (10.3 10.2 10.1) r :4 10.4 :8 (10.3 10.2 10.1) r |
+  :4 10.4 :8 (9.3 8.2 10.1) r :4 10.4 :8 (9.3 8.2 10.1) r |
+  :4 10.4 :8 (9.3 8.2 10.1) r :4 10.4 :8 (9.3 8.2 10.1) r |
+  :4 9.4 :8 (7.3 8.2 9.1) r :4 9.4 :8 (7.3 8.2 9.1) r |
+  :4 10.4 :8 (9.3 8.2 10.1) r :2 (10.4 9.3 8.2 10.1)

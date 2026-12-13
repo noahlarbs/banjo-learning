@@ -1,0 +1,19 @@
+title: G, C, and D with one shape
+topic: the-vamp
+order: 2
+kind: backup
+key: G
+moves: fixed
+chords: [G, G, C, C, D, D, G, G]
+tempo: 80
+playtested: false
+about: Only the F shape, moved to each chord. G is at fret 5, C at fret 10, and D at fret 12. The big jumps are good practice. The next pages show closer shapes.
+tex: |
+  :4 r :8 (4.3 3.2 5.1) r :4 r :8 (4.3 3.2 5.1) r |
+  :4 r :8 (4.3 3.2 5.1) r :4 r :8 (4.3 3.2 5.1) r |
+  :4 r :8 (9.3 8.2 10.1) r :4 r :8 (9.3 8.2 10.1) r |
+  :4 r :8 (9.3 8.2 10.1) r :4 r :8 (9.3 8.2 10.1) r |
+  :4 r :8 (11.3 10.2 12.1) r :4 r :8 (11.3 10.2 12.1) r |
+  :4 r :8 (11.3 10.2 12.1) r :4 r :8 (11.3 10.2 12.1) r |
+  :4 r :8 (4.3 3.2 5.1) r :4 r :8 (4.3 3.2 5.1) r |
+  :4 r :8 (4.3 3.2 5.1) r :4 r :8 (4.3 3.2 5.1) r

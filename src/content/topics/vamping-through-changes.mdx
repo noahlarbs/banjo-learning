@@ -1,0 +1,77 @@
+---
+title: Vamping through chord changes
+summary: Pick the closest shape for each chord, so 1 4 5 fits under one hand. Works in any key, with no capo.
+module: 15
+order: 3
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import ShapeNeck from '../../components/ShapeNeck';
+import TapBeat from '../../components/TapBeat';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[F shape and D shape](../f-and-d-shapes/). [Chords in a key](../chords-in-a-key/): most songs use the
+1, 4, and 5 chords.
+
+## The idea
+
+Jumping one shape all over the neck is slow. Instead, use **all three shapes**, and pick the one for
+each chord that sits closest to where your hand already is.
+
+For 1 4 5, one pattern covers every key:
+
+| Chord | Shape | In G, near fret 5 | In C, near fret 10 |
+| ----- | ----- | ----------------- | ------------------ |
+| 1     | F     | G: 5 4 3 5        | C: 10 9 8 10       |
+| 4     | Barre | C: 5 5 5 5        | F: 10 10 10 10     |
+| 5     | D     | D: 4 2 3 4        | G: 9 7 8 9         |
+
+The 1 chord's F shape sets the spot. The 4 is a barre at the same fret. The 5 is a D shape one fret
+lower.
+
+**Vamping needs no capo.** It uses no open strings, so the whole pattern just slides. Move it up 2
+frets for A, or up 4 for B. Pick a key above, and the tabs slide with it.
+
+When the chords change, change shapes **on beat 1**, so the bass note lands on time. If that is
+hard, leave out the bass note and just chop on 2 and 4.
+
+## Next
+
+[Vamping in 3/4](../waltz-vamp/) uses the same shapes for waltzes.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Try G with the F shape, C with the barre, and D with the D shape. They all sit near fret 5.
+
+<ShapeNeck client:load />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="vamp-5-1-4-5-near-fret-5" />
+<TopicTab id="vamp-6-1-4-5-in-c" />
+
+</Part>
+
+<Part name="Drill">
+
+<TapBeat client:load sound="chop" />
+
+</Part>
+
+</Practice>

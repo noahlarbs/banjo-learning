@@ -1,0 +1,15 @@
+title: The vamp on G
+topic: the-vamp
+order: 1
+kind: backup
+key: G
+moves: shift
+chords: [G, G, G, G]
+tempo: 80
+playtested: false
+about: The F shape at fret 5. Rest on 1 and 3. On 2 and 4, pinch the top three strings, then ease your fingers off the frets right away so the chord stops. Keep your fingers touching the strings.
+tex: |
+  :4 r :8 (4.3 3.2 5.1) r :4 r :8 (4.3 3.2 5.1) r |
+  :4 r :8 (4.3 3.2 5.1) r :4 r :8 (4.3 3.2 5.1) r |
+  :4 r :8 (4.3 3.2 5.1) r :4 r :8 (4.3 3.2 5.1) r |
+  :4 r :8 (4.3 3.2 5.1) r :4 r :8 (4.3 3.2 5.1) r

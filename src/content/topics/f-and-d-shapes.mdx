@@ -1,0 +1,77 @@
+---
+title: F shape and D shape
+summary: Two shapes for the same chord, 4 frets apart. Switch between them for a moving bass.
+module: 15
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import ShapeNeck from '../../components/ShapeNeck';
+import TapBeat from '../../components/TapBeat';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The vamp](../the-vamp/): a muted chop on 2 and 4. [Inversions](../inversions/): the same chord can
+start on a different note.
+
+## The idea
+
+Every major chord has an F shape and a D shape. **The D shape is always 4 frets higher** than the F
+shape for the same chord:
+
+| Chord | F shape   | D shape     |
+| ----- | --------- | ----------- |
+| G     | 5 4 3 5   | 9 7 8 9     |
+| A     | 7 6 5 7   | 11 9 10 11  |
+| C     | 10 9 8 10 | 14 12 13 14 |
+
+To switch, keep your ring and pinky fingers where they are on the 4th and 1st strings, slide up 4
+frets, and swap your index and middle fingers between the 3rd and 2nd strings.
+
+Now add a **bass note**: pluck the 4th string alone on beats 1 and 3, and chop on 2 and 4. Use the F
+shape for the first half of the bar and the D shape for the second. The bass note changes from the
+root (G) to the 3rd (B), like a bass player walking between chord notes.
+
+This is still a vamp. It just moves more.
+
+## Next
+
+[Vamping through chord changes](../vamping-through-changes/) picks the closest shape for each chord,
+so your hand barely moves.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Switch between the two shapes for any chord.
+
+<ShapeNeck client:load only={['f', 'd']} />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="vamp-3-g-both-shapes" />
+<TopicTab id="vamp-4-a-both-shapes" />
+
+</Part>
+
+<Part name="Drill">
+
+<TapBeat client:load sound="chop" />
+
+</Part>
+
+</Practice>

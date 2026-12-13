@@ -1,0 +1,15 @@
+title: G with both shapes
+topic: f-and-d-shapes
+order: 1
+kind: backup
+key: G
+moves: shift
+chords: [G, G, G, G]
+tempo: 80
+playtested: false
+about: Beat 1 is a bass note on the 4th string at fret 5 (G). Beat 2 chops the F shape. Beat 3 jumps up 4 frets for a new bass note at fret 9 (B). Beat 4 chops the D shape. The bass moves like a bass player would.
+tex: |
+  :4 5.4 :8 (4.3 3.2 5.1) r :4 9.4 :8 (7.3 8.2 9.1) r |
+  :4 5.4 :8 (4.3 3.2 5.1) r :4 9.4 :8 (7.3 8.2 9.1) r |
+  :4 5.4 :8 (4.3 3.2 5.1) r :4 9.4 :8 (7.3 8.2 9.1) r |
+  :4 5.4 :8 (4.3 3.2 5.1) r :4 9.4 :8 (7.3 8.2 9.1) r

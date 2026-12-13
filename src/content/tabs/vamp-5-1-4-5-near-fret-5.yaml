@@ -1,0 +1,19 @@
+title: 1 4 5 near fret 5
+topic: vamping-through-changes
+order: 1
+kind: backup
+key: G
+moves: shift
+chords: [G, G, C, C, G, G, D, G]
+tempo: 90
+playtested: false
+about: G is the F shape at fret 5. C is the barre at fret 5. D is the D shape at fret 4. Your hand stays in one place. The bass note on 1 and 3 is the lowest note of each shape. Pick another key above, and the whole pattern slides to it.
+tex: |
+  :4 5.4 :8 (4.3 3.2 5.1) r :4 5.4 :8 (4.3 3.2 5.1) r |
+  :4 5.4 :8 (4.3 3.2 5.1) r :4 5.4 :8 (4.3 3.2 5.1) r |
+  :4 5.4 :8 (5.3 5.2 5.1) r :4 5.4 :8 (5.3 5.2 5.1) r |
+  :4 5.4 :8 (5.3 5.2 5.1) r :4 5.4 :8 (5.3 5.2 5.1) r |
+  :4 5.4 :8 (4.3 3.2 5.1) r :4 5.4 :8 (4.3 3.2 5.1) r |
+  :4 5.4 :8 (4.3 3.2 5.1) r :4 5.4 :8 (4.3 3.2 5.1) r |
+  :4 4.4 :8 (2.3 3.2 4.1) r :4 4.4 :8 (2.3 3.2 4.1) r |
+  :4 5.4 :8 (4.3 3.2 5.1) r :2 (5.4 4.3 3.2 5.1)
