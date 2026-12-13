@@ -1,4 +1,4 @@
-import type { Mark } from '../lib/music/neck';
+import type { Mark, Position } from '../lib/music/neck';
 import { STRINGS } from '../lib/music/neck';
 
 export type Labels = 'notes' | 'degrees';
@@ -17,13 +17,20 @@ interface Props {
   marks: Mark[];
   labels: Labels;
   lastFret?: number;
+  /** Places the reader can tap. */
+  targets?: Position[];
+  onPick?: (position: Position) => void;
 }
 
 /** The neck as tab shows it: string 1 on top, and the short 5th string at the bottom. */
-export default function Neck({ marks, labels, lastFret = 12 }: Props) {
+export default function Neck({ marks, labels, lastFret = 12, targets = [], onPick }: Props) {
   const width = LEFT + lastFret * FRET + 8;
   const height = y(5) + 40;
   const frets = Array.from({ length: lastFret + 1 }, (_, i) => i);
+
+  // The open 5th string sits at its own nut, at fret 5.
+  const centre = ({ string, fret }: Position) =>
+    fret > 0 ? x(fret) : string === 5 ? x(5) : LEFT - 20;
 
   return (
     <div class="neck">
@@ -72,6 +79,24 @@ export default function Neck({ marks, labels, lastFret = 12 }: Props) {
             </g>
           );
         })}
+        {targets.map((target) => (
+          <circle
+            key={`${target.string}-${target.fret}`}
+            class="target"
+            cx={centre(target)}
+            cy={y(target.string)}
+            r={14}
+            role="button"
+            tabIndex={0}
+            aria-label={`String ${target.string}, ${target.fret === 0 ? 'open' : `fret ${target.fret}`}`}
+            onClick={() => onPick?.(target)}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return;
+              event.preventDefault();
+              onPick?.(target);
+            }}
+          />
+        ))}
       </svg>
     </div>
   );

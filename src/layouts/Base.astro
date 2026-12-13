@@ -104,4 +104,25 @@ const { title } = Astro.props;
   .neck .root text {
     fill: #fff;
   }
+  .neck .target {
+    fill: transparent;
+    cursor: pointer;
+  }
+  .neck .target:hover {
+    fill: rgb(0 96 208 / 15%);
+  }
+  .neck .target:focus-visible {
+    outline: none;
+    stroke: #0060d0;
+    stroke-width: 3;
+  }
+  .drill {
+    margin-block: 2rem;
+  }
+  .drill button {
+    min-width: 4rem;
+    min-height: 2.75rem;
+    margin-right: 0.5rem;
+    font: inherit;
+  }
 </style>
