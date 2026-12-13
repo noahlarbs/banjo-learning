@@ -1,0 +1,98 @@
+---
+title: Keys and their sharps
+summary: Why D has two sharps and F has a flat. Build the major scale from a new note, and the sharps or flats appear.
+module: 7
+order: 1
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindDegree from '../../components/FindDegree';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The major scale](../the-major-scale/): W W H W W W H from the root. [Note names](../note-names/): no
+note between B and C, or between E and F.
+
+## The idea
+
+A **key** is a home note plus the major scale built on it. "In the key of D" means D is home, and
+the song mostly uses the notes of D major.
+
+**Build the scale from D,** using the pattern W W H W W W H:
+
+- D, then a whole step to E.
+- E, then a whole step. E to F is only a half step, so you need **F#**.
+- F#, then a half step to G. Then whole steps to A and B.
+- B, then a whole step. B to C is only a half step, so you need **C#**.
+- C#, then a half step to D. Done.
+
+D major is **D E F# G A B C#**. The pattern forced two sharps. That list, F# and C#, is the key's
+**key signature**.
+
+**Build it from F,** and the pattern forces a flat instead. F G A, then a half step: that note is
+**Bb**, not A#, because each letter is used once.
+
+### The circle of fifths, short
+
+Start at C, with no sharps. Go up a 5th (7 half steps) to get the next key, and it has one more
+sharp. Go up a 4th (5 half steps) instead, and each key has one more flat:
+
+| Key | Sharps or flats |
+| --- | --------------- |
+| C   | none            |
+| G   | F#              |
+| D   | F# C#           |
+| A   | F# C# G#        |
+| E   | F# C# G# D#     |
+| F   | Bb              |
+| Bb  | Bb Eb           |
+
+The new sharp is always the 7 of the new key. Laid out in a ring, these keys make the **circle of
+fifths**. Neighbors on it share all but one note, so they sound close.
+
+### Keys on a banjo
+
+Open G tuning puts home on G. For other keys, use a **capo**. It raises every string, so your G
+shapes play in a higher key: capo 2 for A, capo 4 for B. Raise the 5th string the same number of
+frets. Tab numbers then count from the capo.
+
+## Next
+
+[Chords in a key](../chords-in-a-key/) builds a chord on each note of the scale.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Pick a key above. The sharps or flats show up in the scale.
+
+<NeckExplorer client:load start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="keys-1-d-major" />
+<TopicTab id="keys-2-f-major" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindDegree client:load />
+
+</Part>
+
+</Practice>

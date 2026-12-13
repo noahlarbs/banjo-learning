@@ -1,0 +1,15 @@
+title: 1 6 2 5 in G
+topic: chords-in-a-key
+order: 2
+kind: backup
+key: G
+moves: capo
+chords: [G, Em, Am, D]
+tempo: 80
+playtested: false
+about: G, Em, Am, D. Two minor chords in a row, then the 5 leads home. Am is frets 2 1 2 on the 3rd, 2nd, and 1st strings.
+tex: |
+  :8 0.3 0.2 0.1 0.3 0.2 0.1 0.3 0.1 |
+  0.3 0.2 2.1 0.3 0.2 2.1 0.3 2.1 |
+  2.3 1.2 2.1 2.3 1.2 2.1 2.3 2.1 |
+  2.3 3.2 4.1 2.3 3.2 4.1 2.3 4.1
