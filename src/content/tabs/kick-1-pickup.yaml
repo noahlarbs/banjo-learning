@@ -1,0 +1,15 @@
+title: A pickup into G
+topic: kickoffs
+order: 1
+kind: lick
+key: G
+moves: capo
+scale: G major
+tempo: 90
+playtested: false
+about: The first bar is a pickup. It starts on beat 3 of the count, so the band hears "1, 2, and then the banjo". Hammer from the open 4th string to fret 2, then two notes that land you on beat 1 of the G bar.
+tex: |
+  \ac :8 0.4{h} 2.4 0.3 0.2 |
+  0.3 0.2 0.1 0.5 0.2 0.1 0.5 0.1 |
+  0.3 0.2 0.1 0.5 0.2 0.1 0.5 0.1 |
+  0.3 0.2 0.1 0.5 :2 (0.5 0.1)

@@ -1,0 +1,14 @@
+title: Shave and a haircut
+topic: tags-and-endings
+order: 1
+kind: lick
+key: G
+moves: capo
+scale: G major
+tempo: 90
+playtested: false
+about: The ending everyone knows. Bar 1 is the last bar of the song. Then "shave and a hair-cut" (G, D, D, E, D) and, after a rest, "two bits" (F#, G). All on the 4th and 3rd strings.
+tex: |
+  :8 0.3 0.2 0.1 0.5 0.2 0.1 0.5 0.1 |
+  :4 0.3 :8 0.4 0.4 :4 2.4 0.4 |
+  :4 r 4.4 0.3 r

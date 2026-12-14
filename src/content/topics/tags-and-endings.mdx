@@ -1,0 +1,85 @@
+---
+title: Tags and endings
+summary: Shave and a haircut, a held G6, and a tag that ends the song twice.
+module: 19
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import HearChange from '../../components/HearChange';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Fills at the end of a line](../end-of-line-fills/): fills that land on G. [6ths and
+9ths](../sixths-and-ninths/): the G6 chord.
+
+## The idea
+
+An **ending** tells everyone the song is over, so they stop together. In a jam, the person who
+kicked off the song usually ends it. They may lift a foot or the banjo neck, or call "last time!"
+before the final line.
+
+Three common endings:
+
+- **Shave and a haircut.** The rhythm everyone knows: "shave and a hair-cut, two bits". It is a
+  little corny, and that is part of the fun.
+- **A held chord.** Play a short lick and let a G or G6 ring. Softer, good for slow songs.
+- **A tag.** Play the last line again, so the song ends twice. Some bands tag it three times. Watch
+  whoever is leading: they decide how many.
+
+Every ending lands on the 1 chord, and it usually gets there from the 5: D, or D7, to G.
+
+## Next
+
+This is the end of module 19. Module 20, Jam skills, puts it all together.
+
+## More to study
+
+- [Alison Brown on tag endings (ArtistWorks)](https://blog.artistworks.com/?p=6960)
+- [Bluegrass Banjo For Dummies: intros and endings](https://www.dummies.com/art-center/music/banjo/essential-bluegrass-banjo-intros-and-endings/)
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The G major scale. "Shave and a haircut" uses G, D, E, and F# from it.
+
+<NeckExplorer client:load root="G" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="end-1-shave-and-a-haircut" />
+<TopicTab id="end-2-g6" />
+<TopicTab id="end-3-tag" />
+
+</Part>
+
+<Part name="Drill">
+
+<HearChange
+  client:load
+  changes={[
+    ['D7', 'G'],
+    ['C', 'G'],
+    ['G', 'D'],
+  ]}
+/>
+
+</Part>
+
+</Practice>

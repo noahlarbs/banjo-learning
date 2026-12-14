@@ -1,0 +1,82 @@
+---
+title: Kickoffs
+summary: How to start a song. Count it in, play a pickup, and give the band the key and the speed.
+module: 19
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import NeckExplorer from '../../components/NeckExplorer';
+import TapBeat from '../../components/TapBeat';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The beat and counting](../beat-and-counting/): counting "1 & 2 & 3 & 4 &". [Fills at the end of a
+line](../end-of-line-fills/).
+
+## The idea
+
+A **kickoff** is how a song starts. One player plays a short opening, and everyone else comes in
+after it. In a jam, whoever calls the song usually kicks it off. If it is your turn, your kickoff
+tells the band three things: **the key, the speed, and where the verse starts.**
+
+### Pickups
+
+Many kickoffs start **before beat 1**. Those early notes are a **pickup**. You count "1, 2, 3, 4",
+and the banjo comes in on the "and" after 4, or on beat 3, so its first strong note lands on the
+next 1. A pickup makes the start feel like it is moving, not standing still.
+
+In tab, the pickup is a short first bar with fewer beats than the rest.
+
+### What to play
+
+- **The last line of the song.** Many songs end each verse with the same line, often G, C, G, D, G.
+  Playing it as a kickoff sets up the verse, and the singer knows exactly when to come in.
+- **A stock kickoff lick.** Bluegrass has a few short licks that everyone uses to start a song. One
+  very common one is nicknamed "potatoes". See the links below.
+
+Before you start, say the key and count off out loud, "one, two, three, four", at the speed you
+want.
+
+## Next
+
+[Turnarounds](../turnarounds/): a short phrase that leads back to the top of the song.
+
+## More to study
+
+- [Bluegrass Banjo For Dummies: intros and endings](https://www.dummies.com/art-center/music/banjo/essential-bluegrass-banjo-intros-and-endings/)
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<NeckExplorer client:load root="G" start="1" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="kick-1-pickup" />
+<TopicTab id="kick-2-last-line" />
+
+</Part>
+
+<Part name="Drill">
+
+<TapBeat client:load sound="pickup" />
+
+</Part>
+
+</Practice>
