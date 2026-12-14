@@ -1,0 +1,13 @@
+title: A fill that lands on G
+topic: end-of-line-fills
+order: 1
+kind: fill
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: Starts high on E and steps down the G scale to land on G. Play it in the gap after the singer's line. It hands the song back to them, or to the next soloist.
+tex: |
+  :8 2.1 0.1 0.2 0.5 2.3 0.2 :4 0.3 |
+  :8 0.3 0.2 0.1 0.5 :2 (0.5 0.1)

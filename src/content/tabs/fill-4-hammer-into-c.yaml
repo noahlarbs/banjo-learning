@@ -1,0 +1,13 @@
+title: Hammer into C
+topic: fills-g-to-c
+order: 2
+kind: fill
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: The last two beats of the G bar hammer from B to C on the 2nd string. The C note arrives just before the C chord, so the change sounds smooth.
+tex: |
+  :8 0.3 0.2 0.1 0.5 0.2{h} 1.2 2.1 0.5 |
+  0.3 1.2 2.1 0.5 1.2 2.1 0.5 2.1

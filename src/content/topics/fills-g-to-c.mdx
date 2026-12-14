@@ -1,0 +1,77 @@
+---
+title: Fills from G to C
+summary: Walk up to the 4 chord, or hammer into its root, so the change sounds like it was coming.
+module: 18
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import HearChange from '../../components/HearChange';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Where fills go](../where-fills-go/). [Backup licks for C](../backup-licks-c/): the C chord near the
+nut.
+
+## The idea
+
+A **transition** is a fill that leads into a new chord. Instead of jumping to C, you walk there.
+
+**Walk up.** C is the 4 chord. The notes between G and C are A and B. In the last bar of G, let the
+thumb play G, A, B on the 3rd string, one per beat. Then the C chord lands on C, the next step up.
+Bass players walk like this all the time. When you do it too, the band hears the change coming.
+
+**Hammer into the root.** In the last two beats of G, hammer from the open 2nd string (B) to fret 1
+(C). The root of the new chord arrives a moment early, and the change sounds smooth.
+
+Either way, the rule is the same: **end the fill one step from the new chord's root**, so the next
+note is the root.
+
+## Next
+
+[Fills from G to D and back](../fills-g-to-d/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The C chord, the 4 in G. Its root, C, is one step above B on the 3rd and 2nd strings.
+
+<NeckExplorer client:load root="G" start="4" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="fill-3-walk-up-to-c" />
+<TopicTab id="fill-4-hammer-into-c" />
+
+</Part>
+
+<Part name="Drill">
+
+<HearChange
+  client:load
+  changes={[
+    ['G', 'C'],
+    ['C', 'G'],
+    ['G', 'D'],
+  ]}
+/>
+
+</Part>
+
+</Practice>

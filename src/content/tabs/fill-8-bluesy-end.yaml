@@ -1,0 +1,13 @@
+title: A bluesy fill that lands on G
+topic: end-of-line-fills
+order: 2
+kind: fill
+key: G
+moves: capo
+scale: G major blues
+tempo: 80
+playtested: false
+about: The same idea with the bluesy slide from the G licks page. Slide from Bb (fret 3) to B (fret 4) on the 3rd string, then come down to G.
+tex: |
+  :8 0.1 0.2 3.3{sl} 4.3 0.2 0.3 :4 (0.5 0.1) |
+  :8 0.3 0.2 0.1 0.5 :2 (0.3 0.1)

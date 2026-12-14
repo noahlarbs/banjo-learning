@@ -1,0 +1,79 @@
+---
+title: Fills from G to D and back
+summary: Walk up four steps to the 5 chord, and walk down four steps to come home.
+module: 18
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import HearChange from '../../components/HearChange';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Fills from G to C](../fills-g-to-c/): end the fill one step from the new root. [Backup licks for
+D](../backup-licks-d/).
+
+## The idea
+
+D is the 5 chord, a 5th above G. That is further than C, so the walk is longer.
+
+**G to D: walk up.** G, A, B, C on the 3rd string, one per beat. The next step is D, and the D chord
+lands there.
+
+**D to G: walk down.** This is the move home, and you will play it at the end of almost every song.
+In the last bar of D, walk D, C, B, A on the 3rd string. The next step down is G.
+
+Notice the C in both walks. Over D, C is the b7, the same note that makes [D7](../seventh-chords/)
+pull home. A walk down from D passes right through it.
+
+When the change comes in the middle of a bar, there is no room for a four-note walk. Use just the
+last two notes, or a [pinch](../quick-changes/).
+
+## Next
+
+[Fills at the end of a line](../end-of-line-fills/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The D chord, the 5 in G.
+
+<NeckExplorer client:load root="G" start="5" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="fill-5-walk-up-to-d" />
+<TopicTab id="fill-6-walk-down-to-g" />
+
+</Part>
+
+<Part name="Drill">
+
+<HearChange
+  client:load
+  changes={[
+    ['G', 'D'],
+    ['D', 'G'],
+    ['G', 'C'],
+  ]}
+/>
+
+</Part>
+
+</Practice>
