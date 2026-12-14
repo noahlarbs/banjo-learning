@@ -1,0 +1,82 @@
+---
+title: Thumb and index
+summary: The core of single-string style. Thumb down, index up, like a flatpick, even on one string.
+module: 14
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindNote from '../../components/FindNote';
+import ScaleWays from '../../components/ScaleWays';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[One scale, three ways](../one-scale-three-ways/). [The five rolls](../the-five-rolls/): the
+alternating thumb roll.
+
+## The idea
+
+**Single-string style** plays the melody the way a guitar player or fiddler does: one note after
+another, often several on the same string. It is the third answer to "how do you play a melody?",
+after Scruggs and melodic style.
+
+The right hand does one simple thing: **the thumb and index take turns.**
+
+- **The thumb picks down,** toward the floor.
+- **The index picks up,** toward your face.
+
+Together they work like one flatpick going down and up. Because they take turns, you can play the
+same string twice in a row, or even the same note twice. Rolls can't do that.
+
+You already know part of this. The alternating thumb roll, T I T M, has the thumb and index taking
+turns too.
+
+Keep the two fingers even. Most players' thumbs are louder at first. Practice slowly until you can't
+hear which finger played which note.
+
+### Who played it
+
+**Don Reno** brought single-string playing into bluegrass in the 1950s, mixing it with Scruggs
+rolls. Later players, like Alan Munde and Béla Fleck, built whole solos from it.
+
+## Next
+
+[Scale boxes](../scale-boxes/): the G scale in one place on the neck.
+
+## More to study
+
+- [Don Reno (Wikipedia)](https://en.wikipedia.org/wiki/Don_Reno)
+- [A beginner's guide to single-string playing (Deering)](https://www.deeringbanjos.com/blogs/deering-banjos-blog/a-beginners-guide-to-single-string-playing-on-the-5-string-banjo)
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<ScaleWays client:load start="single" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="ss-1-one-string" />
+<TopicTab id="ss-2-scale-near-nut" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindNote client:load strings={[3]} lastFret={7} names={['G', 'A', 'B', 'C', 'D']} start="A" />
+
+</Part>
+
+</Practice>

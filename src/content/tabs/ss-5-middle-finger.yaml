@@ -1,0 +1,13 @@
+title: Adding the middle finger
+topic: single-string-patterns
+order: 1
+kind: exercise
+key: G
+moves: shift
+scale: G major
+tempo: 70
+playtested: false
+about: The G box with a middle-finger note on the 1st string after each pair. Thumb, index, middle. The middle finger gives the index a rest, and adds a higher note to the line.
+tex: |
+  :8 5.4 7.4 5.1 4.3 5.3 5.1 7.3 5.1 |
+  5.2 7.2 5.1 8.2 7.2 5.1 :4 5.2

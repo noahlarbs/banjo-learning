@@ -1,0 +1,13 @@
+title: Thumb and index on one string
+topic: thumb-and-index
+order: 1
+kind: exercise
+key: G
+moves: fixed
+scale: G major
+tempo: 70
+playtested: false
+about: Each note twice, thumb then index, up the 3rd string and back. The thumb picks down, toward the floor. The index picks up, toward your face. Keep the two even, like one pick going down and up.
+tex: |
+  :8 0.3 0.3 2.3 2.3 4.3 4.3 5.3 5.3 |
+  4.3 4.3 2.3 2.3 :2 0.3

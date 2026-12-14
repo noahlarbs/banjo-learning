@@ -1,0 +1,13 @@
+title: A lick in any key
+topic: moving-the-box
+order: 2
+kind: lick
+key: G
+moves: shift
+scale: G major
+tempo: 80
+playtested: false
+about: The run from the scale boxes page. Learn it once in G, then pick a new key and play it in the new place. This is why single-string players love closed boxes.
+tex: |
+  :8 7.3 5.3 4.3 7.4 5.4 7.4 4.3 5.3 |
+  7.3 5.2 7.2 5.2 :2 7.3

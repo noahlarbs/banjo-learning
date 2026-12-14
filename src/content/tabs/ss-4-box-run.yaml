@@ -1,0 +1,13 @@
+title: A run inside the box
+topic: scale-boxes
+order: 2
+kind: lick
+key: G
+moves: shift
+scale: G major
+tempo: 80
+playtested: false
+about: A fiddle-style phrase that never leaves the box. Down from D to G, then back up to F#, and home to D. Every note comes from the G box.
+tex: |
+  :8 7.3 5.3 4.3 7.4 5.4 7.4 4.3 5.3 |
+  7.3 5.2 7.2 5.2 :2 7.3
