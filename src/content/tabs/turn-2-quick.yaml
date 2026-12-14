@@ -1,0 +1,13 @@
+title: A quick turnaround
+topic: turnarounds
+order: 2
+kind: backup
+key: G
+moves: capo
+scale: G major
+tempo: 90
+playtested: false
+about: The same four chords, two beats each, so it fits in two bars. Em, Am, then D, G. Four notes per chord on the top three strings.
+tex: |
+  :8 0.3 0.2 2.1 0.2 2.3 1.2 2.1 1.2 |
+  2.3 3.2 4.1 3.2 0.3 0.2 0.1 0.2

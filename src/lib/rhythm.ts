@@ -37,6 +37,21 @@ export function nearestCount(
   return best!;
 }
 
+/**
+ * Finds the nearest pickup: the "and" after the last beat of a bar, half a beat before the next
+ * bar starts. `beat` in the result is the bar the pickup sits in, from 0.
+ */
+export function nearestPickup(
+  time: number,
+  start: number,
+  secondsPerBeat: number,
+  perBar: number,
+): Tap {
+  const at = (bar: number) => start + (bar * perBar + perBar - 0.5) * secondsPerBeat;
+  const bar = Math.max(0, Math.round((time - at(0)) / (perBar * secondsPerBeat)));
+  return { beat: bar, offset: time - at(bar) };
+}
+
 /** Plain words for one tap. */
 export function judge(offset: number): string {
   const ms = Math.round(Math.abs(offset) * 1000);

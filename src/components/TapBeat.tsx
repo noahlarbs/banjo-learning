@@ -7,6 +7,7 @@ import {
   judge,
   nearestBeat,
   nearestCount,
+  nearestPickup,
   summary,
   type Tap,
 } from '../lib/rhythm';
@@ -31,14 +32,20 @@ interface Props {
   /**
    * click: one note on each beat. roll: a forward roll, with the beat inside it.
    * chop: a bass note on the strong beats. You tap the off-beats in between, like a vamp.
+   * pickup: a click on every beat. You tap once a bar, on the "and" after the last beat, where a
+   * kickoff's pickup notes start.
    */
-  sound?: 'click' | 'roll' | 'chop';
+  sound?: 'click' | 'roll' | 'chop' | 'pickup';
   start?: 3 | 4;
 }
+
+const TITLES = { chop: 'Chop on the off-beat', pickup: 'Start on the pickup' } as const;
 
 /** Plays a steady beat. You tap along, and it tells you how close you were. */
 export default function TapBeat({ sound = 'click', start = 4 }: Props) {
   const chop = sound === 'chop';
+  const pickup = sound === 'pickup';
+  const title = chop || pickup ? TITLES[sound] : 'Tap the beat';
   const [perBar, setPerBar] = useState<3 | 4>(start);
   const [tempo, setTempo] = useState(80);
   const [state, setState] = useState<State>('idle');
@@ -59,7 +66,7 @@ export default function TapBeat({ sound = 'click', start = 4 }: Props) {
     for (let i = 0; i < total; i++) {
       const at = begin + i * length;
       const countIn = i < perBar;
-      if (sound === 'click' || countIn) {
+      if (sound === 'click' || pickup || countIn) {
         pluckAt(i % perBar === 0 ? HIGH : LOW, at, i % perBar === 0 ? 0.3 : 0.18);
       }
       if (chop && !countIn && !chopCounts(perBar).includes((i % perBar) + 1)) {
@@ -92,6 +99,15 @@ export default function TapBeat({ sound = 'click', start = 4 }: Props) {
   };
 
   const tap = () => {
+    if (pickup) {
+      // The first pickup comes at the end of the count-in, so taps count from then on.
+      if (state !== 'count-in' && state !== 'tapping') return;
+      const found = nearestPickup(audioNow(), run.current.start, length, perBar);
+      if (found.beat >= BARS) return;
+      setTaps((t) => [...t, found]);
+      setLast(judge(found.offset));
+      return;
+    }
     if (state !== 'tapping') return;
     const found = chop
       ? nearestCount(audioNow(), run.current.start, length, perBar, chopCounts(perBar))
@@ -104,13 +120,15 @@ export default function TapBeat({ sound = 'click', start = 4 }: Props) {
   const count = beat >= 0 ? (beat % perBar) + 1 : 0;
 
   return (
-    <section
-      class="drill"
-      aria-label={chop ? 'Chop on the off-beat' : 'Tap the beat'}
-      data-state={state}
-    >
-      <h2>{chop ? 'Chop on the off-beat' : 'Tap the beat'}</h2>
-      {chop ? (
+    <section class="drill" aria-label={title} data-state={state}>
+      <h2>{title}</h2>
+      {pickup ? (
+        <p>
+          Press Start, and count along: {perBar === 4 ? '1 2 3 4' : '1 2 3'}. Tap the big button, or
+          press Space on it, on the "and" right after {perBar}, half a beat before the next 1. Do it
+          once in every bar, for {BARS} bars. That is where a kickoff's pickup notes start.
+        </p>
+      ) : chop ? (
         <p>
           Press Start. The first bar counts you in. Then a bass note plays on{' '}
           {perBar === 4 ? '1 and 3' : '1'}. Tap the big button, or press Space on it, in the gaps:
@@ -176,7 +194,7 @@ export default function TapBeat({ sound = 'click', start = 4 }: Props) {
         </button>
       </p>
       <p aria-live="polite" data-testid="answer">
-        {state === 'count-in'
+        {state === 'count-in' && !last
           ? 'Listen. Count along.'
           : state === 'done'
             ? summary(taps)

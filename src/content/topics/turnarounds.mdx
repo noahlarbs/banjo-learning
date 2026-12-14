@@ -1,0 +1,72 @@
+---
+title: Turnarounds
+summary: A short run of chords that leads back to the top of the song, often 6 2 5 1.
+module: 19
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FollowChanges from '../../components/FollowChanges';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[2 5 1 and the 12-bar blues](../two-five-one-and-blues/): each chord a 5th above the next pulls
+toward home. [Quick changes](../quick-changes/).
+
+## The idea
+
+A **turnaround** is a short phrase at the end of a section that leads back to the start. It "turns
+the song around" for the next verse or solo. You also hear one as an intro, and at the very end.
+
+The most common one in a major key is **6 2 5 1**. In G, that is **Em, Am, D, G**. It is the 2 5 1
+from module 7 with one more step in front. Each chord is a 5th above the next, so the chain pulls
+all the way home.
+
+Two speeds:
+
+- **One bar per chord.** Four bars, easy to hear.
+- **Two beats per chord.** The same four chords in two bars. Use half rolls or pinches.
+
+A simpler turnaround is just **5 to 1**, D to G, in the last bar or two.
+
+## Next
+
+[Tags and endings](../tags-and-endings/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Pick the 6, 2, 5, and 1 chords in the menu to see where each one sits.
+
+<NeckExplorer client:load root="G" start="6" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="turn-1-6-2-5-1" />
+<TopicTab id="turn-2-quick" />
+
+</Part>
+
+<Part name="Drill">
+
+<FollowChanges client:load chords={['G', 'Em', 'Am', 'D']} />
+
+</Part>
+
+</Practice>

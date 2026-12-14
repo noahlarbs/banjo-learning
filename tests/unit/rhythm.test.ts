@@ -5,6 +5,7 @@ import {
   judge,
   nearestBeat,
   nearestCount,
+  nearestPickup,
   summary,
 } from '../../src/lib/rhythm';
 
@@ -32,6 +33,13 @@ describe('tap timing', () => {
       offset: expect.closeTo(0.02),
     });
     expect(nearestCount(10 + 3 * 0.5, 10, 0.5, 3, [2, 3]).beat).toBe(2);
+  });
+
+  it('finds the pickup, half a beat before each bar', () => {
+    // 4/4 at 0.5 s a beat: the first pickup is at 3.5 beats, 1.75 s after the start.
+    expect(nearestPickup(10 + 1.75, 10, 0.5, 4)).toEqual({ beat: 0, offset: 0 });
+    expect(nearestPickup(10 + 3.8, 10, 0.5, 4)).toEqual({ beat: 1, offset: expect.closeTo(0.05) });
+    expect(nearestPickup(10 + 1.6, 10, 0.5, 4).offset).toBeCloseTo(-0.15);
   });
 
   it('says how close a tap was', () => {

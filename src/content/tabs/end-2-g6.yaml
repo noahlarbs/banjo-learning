@@ -1,0 +1,13 @@
+title: Ending on G6
+topic: tags-and-endings
+order: 2
+kind: lick
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: A softer ending. A short lick with the clean slide, then hold a G6 chord (open 3rd and 2nd strings, 1st string at fret 2) and let it ring.
+tex: |
+  :8 0.1 0.2 2.3{sl} 4.3 0.2 0.1 0.2 0.3 |
+  :1 (0.3 0.2 2.1)

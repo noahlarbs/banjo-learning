@@ -1,0 +1,15 @@
+title: The 6 2 5 1 turnaround
+topic: turnarounds
+order: 1
+kind: backup
+key: G
+moves: capo
+chords: [Em, Am, D, G]
+tempo: 90
+playtested: false
+about: E minor, A minor, D, G. Each chord is a 5th above the next, so each one pulls to the next, all the way home. One bar each, with a forward roll on the top three strings.
+tex: |
+  :8 0.3 0.2 2.1 0.3 0.2 2.1 0.3 2.1 |
+  2.3 1.2 2.1 2.3 1.2 2.1 2.3 2.1 |
+  2.3 3.2 4.1 2.3 3.2 4.1 2.3 4.1 |
+  0.3 0.2 0.1 0.5 :2 (0.5 0.1)
