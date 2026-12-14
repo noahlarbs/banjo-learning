@@ -1,0 +1,13 @@
+title: Hammer-ons from open strings
+topic: hammer-ons-and-pull-offs
+order: 1
+kind: lick
+key: G
+moves: capo
+scale: G major
+tempo: 70
+playtested: false
+about: Pick the open string, then bring a finger down hard on the fret, so the new note sounds without a pick. Bar 1 hammers on the 3rd string (G to A). Bar 2 hammers on the 4th (D to E).
+tex: |
+  :8 0.3{h} 2.3 0.2 0.1 0.3{h} 2.3 0.2 0.1 |
+  0.4{h} 2.4 0.3 0.2 0.4{h} 2.4 0.3 0.1

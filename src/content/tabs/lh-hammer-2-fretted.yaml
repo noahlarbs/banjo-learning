@@ -1,0 +1,13 @@
+title: A fretted hammer-on
+topic: hammer-ons-and-pull-offs
+order: 2
+kind: lick
+key: G
+moves: capo
+scale: G major
+tempo: 70
+playtested: false
+about: Hold fret 2 on the 3rd string with your index, pick it, and hammer your middle finger down on fret 4. A to B. Leave the index finger down.
+tex: |
+  :8 2.3{h} 4.3 0.2 0.1 2.3{h} 4.3 0.2 0.1 |
+  2.3{h} 4.3 0.2 0.5 :2 (0.3 0.1)

@@ -1,0 +1,13 @@
+title: A whole-step choke up the neck
+topic: chokes
+order: 1
+kind: lick
+key: G
+moves: capo
+scale: G major
+tempo: 70
+playtested: false
+about: Fret 10 on the 2nd string is A. Pick it and push the string sideways along the fret until it sounds a whole step higher, B. Then the open 5th string and the 1st string at fret 9 (B again).
+tex: |
+  :8 9.3 10.2{b (0 4)} 0.5 9.1 9.3 10.2{b (0 4)} 0.5 9.1 |
+  9.3 10.2{b (0 4)} 0.5 9.1 :2 (9.3 9.1)

@@ -1,0 +1,74 @@
+---
+title: Hammer-ons and pull-offs
+summary: Make a second note with the left hand alone. Hammer down to go up, pull off to go down.
+module: 11
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import HearMove from '../../components/HearMove';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Slides](../slides/): one pick, two notes.
+
+## The idea
+
+Like a slide, a hammer-on and a pull-off make two notes from one pick. But there is no glide: the
+pitch **jumps**, so you hear two clear notes.
+
+**Hammer-on (going up).** Pick a note, then bring a fretting finger down hard and fast on a higher
+fret, like a little hammer. The string keeps ringing, now at the new pitch. In tab, it is often
+marked with an "h".
+
+- From an **open string:** pick it open, then hammer onto fret 2. G to A on the 3rd string.
+- From a **fretted note:** hold fret 2, pick, and hammer a second finger onto fret 4. Keep the first
+  finger down.
+
+**Pull-off (going down).** Pick a fretted note, then pull the finger off the string **sideways**,
+toward the floor, so it plucks the string as it leaves. The lower note sounds, open or fretted. In
+tab, it is often marked with a "p".
+
+The most common mistake with pull-offs is lifting the finger straight up. Then the second note is
+too quiet. Pull, don't lift.
+
+## Next
+
+[Chokes](../chokes/): bending a string to raise its pitch.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<NeckExplorer client:load root="G" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="lh-hammer-1-open" />
+<TopicTab id="lh-hammer-2-fretted" />
+<TopicTab id="lh-pull-1-open" />
+
+</Part>
+
+<Part name="Drill">
+
+<HearMove client:load moves={['hammer', 'pull', 'slide']} />
+
+</Part>
+
+</Practice>

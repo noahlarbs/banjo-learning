@@ -1,0 +1,13 @@
+title: Hammer-on, choke, and slide
+topic: left-hand-together
+order: 2
+kind: lick
+key: G
+moves: capo
+scale: G major blues
+tempo: 70
+playtested: false
+about: A bluesier G lick. Hammer from G to A on the 3rd string, choke the Bb on the 3rd string up to B, then end with the clean slide from A to B.
+tex: |
+  :8 0.3{h} 2.3 0.2 0.1 3.3{b (0 2)} 0.2 0.5 0.1 |
+  2.3{sl} 4.3 0.2 0.1 :2 (0.5 0.1)

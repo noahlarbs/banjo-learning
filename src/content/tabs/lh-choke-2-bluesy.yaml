@@ -1,0 +1,13 @@
+title: A bluesy half-step choke
+topic: chokes
+order: 2
+kind: lick
+key: G
+moves: capo
+scale: G major blues
+tempo: 70
+playtested: false
+about: Fret 3 on the 3rd string is Bb, the b3. Push it up half a step to B, the 3. It is the same rub as the bluesy slide, done with a bend.
+tex: |
+  :8 0.1 0.2 3.3{b (0 2)} 0.2 0.1 0.2 3.3{b (0 2)} 0.1 |
+  0.5 0.2 3.3{b (0 2)} 0.2 :2 (0.3 0.1)

@@ -34,6 +34,29 @@ export function pluckAt(midi: number, when: number, volume = 0.2): void {
   source.start(when);
 }
 
+/**
+ * Plucks a note, then bends its pitch to `to` without plucking again, like a slide or a choke.
+ * The bend starts `after` seconds in and takes `over` seconds.
+ */
+export function pluckBend(
+  midi: number,
+  to: number,
+  when: number,
+  after: number,
+  over: number,
+  volume = 0.22,
+): void {
+  context ??= new AudioContext();
+  const source = context.createBufferSource();
+  source.buffer = stringBuffer(context, midi);
+  source.playbackRate.setValueAtTime(1, when + after);
+  source.playbackRate.linearRampToValueAtTime(2 ** ((to - midi) / 12), when + after + over);
+  const gain = context.createGain();
+  gain.gain.value = volume;
+  source.connect(gain).connect(context.destination);
+  source.start(when);
+}
+
 /** Strums each chord in turn. Call it from a tap, or phones stay silent. */
 export function strum(chords: number[][]): void {
   context ??= new AudioContext();

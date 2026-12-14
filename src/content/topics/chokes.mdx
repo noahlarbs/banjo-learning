@@ -1,0 +1,76 @@
+---
+title: Chokes
+summary: Push the string sideways to bend its pitch up. The bluesy, crying sound in bluegrass banjo.
+module: 11
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import HearMove from '../../components/HearMove';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Slides](../slides/) and [hammer-ons](../hammer-ons-and-pull-offs/). [Major and minor
+thirds](../major-and-minor-thirds/): a half step and a whole step.
+
+## The idea
+
+A **choke** (guitar players say **bend**) raises a note by pushing the string sideways along the
+fret. The string gets tighter, so the pitch goes up. Pick the note first, then push. In tab, it is
+often marked with "ch" or a curved arrow.
+
+How far to push:
+
+- **A half step:** a little push. The pitch rises one fret's worth.
+- **A whole step:** a bigger push. The pitch rises two frets' worth.
+
+Check your choke: play the target note at the higher fret first, then choke up to match it.
+
+Two common chokes:
+
+- **Fret 10 on the 2nd string,** up a whole step from A to B. It sits in the D shape for G, up the
+  neck.
+- **Fret 3 on the 3rd string,** up a half step from Bb to B. The bluesy b3 bending into the 3. It is
+  the same rub as the [bluesy slide](../backup-licks-g/).
+
+A choke takes longer than a slide. Let it sing.
+
+## Next
+
+[Putting them together](../left-hand-together/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<NeckExplorer client:load root="G" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="lh-choke-1-whole-step" />
+<TopicTab id="lh-choke-2-bluesy" />
+
+</Part>
+
+<Part name="Drill">
+
+<HearMove client:load moves={['choke', 'slide']} />
+
+</Part>
+
+</Practice>
