@@ -1,0 +1,13 @@
+title: 'G scale: melodic'
+topic: one-scale-three-ways
+order: 2
+kind: scale
+key: G
+moves: fixed
+scale: G major
+tempo: 80
+playtested: false
+about: The same eight notes, each on a different string. A is on the 4th string at fret 7, and C and E are on lower strings than you might expect. Let every note ring.
+tex: |
+  :8 0.3{lr} 7.4{lr} 0.2{lr} 5.3{lr} 0.1{lr} 5.2{lr} 4.1{lr} 0.5{lr} |
+  :1 (0.3 0.5)

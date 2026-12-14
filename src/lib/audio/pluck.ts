@@ -23,13 +23,18 @@ export function audioNow(): number {
   return context.currentTime;
 }
 
-/** Plucks one note at a time on the audio clock. */
-export function pluckAt(midi: number, when: number, volume = 0.2): void {
+/** Plucks one note at a time on the audio clock. With `length`, the note is stopped after that many seconds. */
+export function pluckAt(midi: number, when: number, volume = 0.2, length?: number): void {
   context ??= new AudioContext();
   const source = context.createBufferSource();
   source.buffer = stringBuffer(context, midi);
   const gain = context.createGain();
   gain.gain.value = volume;
+  if (length !== undefined) {
+    // A quick fade, like a finger stopping the string.
+    gain.gain.setValueAtTime(volume, when + length);
+    gain.gain.linearRampToValueAtTime(0, when + length + 0.03);
+  }
   source.connect(gain).connect(context.destination);
   source.start(when);
 }

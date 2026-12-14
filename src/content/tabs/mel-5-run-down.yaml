@@ -1,0 +1,13 @@
+title: A run down to G
+topic: melodic-phrases
+order: 1
+kind: lick
+key: G
+moves: fixed
+scale: G major
+tempo: 80
+playtested: false
+about: The melodic G scale from the top, straight down to G, then a held chord. Fiddle tunes end phrases with runs like this all the time.
+tex: |
+  :8 0.5{lr} 4.1{lr} 5.2{lr} 0.1{lr} 5.3{lr} 0.2{lr} 7.4{lr} 0.3{lr} |
+  :1 (0.3 0.2 0.1)

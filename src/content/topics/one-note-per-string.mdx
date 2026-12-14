@@ -1,0 +1,94 @@
+---
+title: One note per string
+summary: The idea behind melodic style. Every next note goes on a different string, so the notes ring into each other.
+module: 13
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import MelodicPath from '../../components/MelodicPath';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Melody inside the roll](../melody-inside-the-roll/): Scruggs style hides the melody inside a roll.
+[The major scale](../the-major-scale/).
+
+## The idea
+
+In Scruggs style, the melody sits inside a roll, with filler notes around it. That works well for
+songs, but fast fiddle tunes have a melody note on **every** eighth note. There is no room for
+filler.
+
+**Melodic style** plays every note of the melody, one after another, like a fiddle. Its trick is
+simple: **each next note goes on a different string.**
+
+Why it matters:
+
+- **The notes ring into each other.** On one string, each new note stops the last one. Across
+  strings, the last note keeps ringing as the next one starts. The scale sounds smooth, almost like
+  a harp.
+- **The right hand keeps rolling.** Thumb, index, and middle still take turns, just like in a roll.
+  You only change _which_ strings they pick.
+
+To make it work, you often **move a note to a lower string**, higher up its neck. A on the 4th
+string at fret 7, for example, instead of the 3rd string at fret 2. Open strings and fretted notes
+take turns.
+
+### Who played it
+
+Melodic style took off in the early 1960s. **Bill Keith** and **Bobby Thompson** worked it out
+separately, to play fiddle tunes note for note. Keith brought it to Bill Monroe's band in 1963, so
+some people call it Keith style.
+
+Later players pushed it much further. **Béla Fleck** grew up on both Scruggs and melodic banjo, and
+mixed melodic and single-string ideas into jazz, classical music, and music from Africa. If you want
+to hear how far the banjo can go, listen to him.
+
+## Next
+
+[One scale, three ways](../one-scale-three-ways/): the same G scale, Scruggs, melodic, and
+single-string, side by side.
+
+## More to study
+
+- [Keith style (Wikipedia)](https://en.wikipedia.org/wiki/Keith_style)
+- [Bill Keith (Wikipedia)](<https://en.wikipedia.org/wiki/Bill_Keith_(musician)>)
+- [Béla Fleck (Wikipedia)](https://en.wikipedia.org/wiki/B%C3%A9la_Fleck)
+- [Melodic Banjo, a book by Tony Trischka](https://www.halleonard.com/product/14021162/melodic-banjo)
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The G major scale. Melodic style uses these notes, spread across strings.
+
+<NeckExplorer client:load root="G" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="mel-1-compare" />
+
+</Part>
+
+<Part name="Drill">
+
+<MelodicPath client:load />
+
+</Part>
+
+</Practice>

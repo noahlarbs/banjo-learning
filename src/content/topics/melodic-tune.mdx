@@ -1,0 +1,71 @@
+---
+title: A tune, melodic style
+summary: '"Oh! Susanna" again, now melodic. Compare it with the Scruggs version.'
+module: 13
+order: 6
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import MelodicPath from '../../components/MelodicPath';
+import ScaleWays from '../../components/ScaleWays';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[A full break, step by step](../scruggs-full-break/): "Oh! Susanna" in Scruggs style. [The G scale,
+melodic](../melodic-g-scale/).
+
+## The idea
+
+Here is the same tune from module 12, now in melodic style. Compare the two:
+
+- **Scruggs:** each melody note has a filler note after it. The tune is inside a roll.
+- **Melodic:** **every note is the melody**. No filler at all. The tune is the whole tab.
+
+To arrange it, take the melody one note at a time, and put each note on a different string from the
+last. Where the tune repeats a note, like the two Ds in bar 1, play them on two different strings: open
+1st, then the 2nd string at fret 3. Both are D.
+
+This is how you arrange any tune melodic style:
+
+1. Learn the melody. Sing it.
+2. Find each note on the melodic scale.
+3. Where two notes in a row land on the same string, move one to another string.
+
+Play the Scruggs and melodic versions back to back. Same tune, very different sound.
+
+## Next
+
+This is the end of module 13. Module 14, single-string style, plays scales the third way: thumb and
+index, one string at a time.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<ScaleWays client:load start="melodic" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="mel-7-susanna" />
+
+</Part>
+
+<Part name="Drill">
+
+<MelodicPath client:load />
+
+</Part>
+
+</Practice>

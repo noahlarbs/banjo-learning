@@ -1,0 +1,13 @@
+title: 'G scale: near the nut'
+topic: one-scale-three-ways
+order: 1
+kind: scale
+key: G
+moves: fixed
+scale: G major
+tempo: 80
+playtested: false
+about: The first-position G scale, the notes Scruggs licks are made of. Several notes share a string, so each stops the last.
+tex: |
+  :8 0.3 2.3 0.2 1.2 0.1 2.1 4.1 5.1 |
+  :1 5.1

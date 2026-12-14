@@ -1,0 +1,13 @@
+title: Four notes, two ways
+topic: one-note-per-string
+order: 1
+kind: scale
+key: G
+moves: fixed
+scale: G major
+tempo: 70
+playtested: false
+about: G, A, B, C. Bar 1 plays them all on the 3rd string, so each note stops the one before. Bar 2 plays them melodic style, each on a different string, so they ring into each other. Listen for the difference.
+tex: |
+  :4 0.3 2.3 4.3 5.3 |
+  0.3{lr} 7.4{lr} 0.2{lr} 5.3{lr}

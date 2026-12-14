@@ -1,0 +1,13 @@
+title: The D scale, melodic
+topic: melodic-c-and-d
+order: 2
+kind: scale
+key: D
+moves: fixed
+scale: D major
+tempo: 70
+playtested: false
+about: D up to D, then back down. The top D is on the 5th string at fret 12. Remember, tab counts the 5th string from the main nut, so fret 12 is only 7 frets above where it starts.
+tex: |
+  :8 0.1{lr} 5.2{lr} 4.1{lr} 0.5{lr} 7.1{lr} 12.2{lr} 11.1{lr} 12.5{lr} |
+  11.1{lr} 12.2{lr} 7.1{lr} 0.5{lr} 4.1{lr} 5.2{lr} :4 0.1
