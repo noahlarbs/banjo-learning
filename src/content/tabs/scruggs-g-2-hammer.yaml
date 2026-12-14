@@ -1,0 +1,14 @@
+title: The hammer-on lick
+topic: scruggs-g-licks
+order: 2
+kind: lick
+key: G
+moves: capo
+scale: G major
+melody: true
+tempo: 80
+playtested: false
+about: Hammer from G to A on the 3rd string. A is the melody note. Then the melody climbs to D on the 1st string and comes down to B and G.
+tex: |
+  :8 0.3{h} 2.3{ac} 0.2 0.5 0.1{ac} 0.2 0.5 0.1 |
+  0.2{ac} 0.1 0.5 0.1 :2 (0.3{ac} 0.1)

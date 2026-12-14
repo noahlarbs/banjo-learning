@@ -1,0 +1,71 @@
+---
+title: A full break, step by step
+summary: '"Oh! Susanna" from plain melody, to melody in rolls, to a full Scruggs-style break with licks.'
+module: 12
+order: 5
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindMelody from '../../components/FindMelody.astro';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+Everything in this module so far: [melody inside the roll](../melody-inside-the-roll/), [G
+licks](../scruggs-g-licks/), and [C and D licks](../scruggs-c-d-and-fills/).
+
+## The idea
+
+A **break** is a solo: one time through the song on the banjo. Here is how to build one, in three
+steps, from a song you already know. "Oh! Susanna" is from 1848, and free for anyone to play.
+
+1. **The melody.** Play the tune one note per beat, and sing it. If you can't sing it, you can't
+   find it inside a roll.
+2. **The melody in rolls.** Each melody note starts a pair of eighth notes. A chord note fills the
+   gap. Choose the filler so no finger plays twice in a row.
+3. **The full break.** Swap in licks. A slide into a melody note, a hammer-on, and a fill-in lick at
+   the end. Some melody notes now land just after the beat. That push is the Scruggs feel.
+
+Use **Melody only** on steps 2 and 3. If you can hear the same tune as step 1, the break works.
+
+The same three steps work for any song. Start with songs you can sing.
+
+## Next
+
+[Earl Scruggs](../earl-scruggs/): the player who invented all of this.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<NeckExplorer client:load root="G" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="susanna-1-melody" />
+<TopicTab id="susanna-2-rolls" />
+<TopicTab id="susanna-3-break" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindMelody ids={['susanna-2-rolls', 'susanna-3-break']} />
+
+</Part>
+
+</Practice>

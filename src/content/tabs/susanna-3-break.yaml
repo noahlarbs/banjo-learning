@@ -1,0 +1,21 @@
+title: 'Step 3: the full break'
+topic: scruggs-full-break
+order: 3
+kind: solo
+key: G
+moves: capo
+scale: G major
+melody: true
+tempo: 90
+playtested: false
+about: Step 2 with licks. Bars 1 and 5 slide into the B. Bar 4 hammers into the A. Bar 8 ends with the fill-in lick. Some melody notes now land on the "&", just after the beat. That push is the Scruggs feel.
+tex: |
+  \ac :8 0.3{ac} 0.1 2.3{ac} 0.1 |
+  2.3{sl} 4.3{ac} 0.1{ac} 0.2 0.1{ac} 0.5 2.1{ac} 0.2 |
+  0.1{ac} 0.5 0.2{ac} 0.1 0.3{ac} 0.2 2.3{ac} 0.1 |
+  0.2{ac} 0.5 0.2{ac} 0.1 2.3{ac} 0.2 0.3{ac} 0.1 |
+  0.3{h} 2.3{ac} 3.2 4.1 0.3{ac} 0.2 2.3{ac} 0.1 |
+  2.3{sl} 4.3{ac} 0.1{ac} 0.2 0.1{ac} 0.5 2.1{ac} 0.2 |
+  0.1{ac} 0.5 0.2{ac} 0.1 0.3{ac} 0.2 2.3{ac} 0.1 |
+  0.2{ac} 0.4 0.2{ac} 4.1 2.3{ac} 3.2 2.3{ac} 4.1 |
+  2.1{h} 0.1 0.2 0.5 2.3 0.2 :4 0.3{ac}

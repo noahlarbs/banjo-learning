@@ -1,0 +1,14 @@
+title: Melody on top of the D shape
+topic: scruggs-up-the-neck
+order: 1
+kind: lick
+key: G
+moves: capo
+scale: G major
+melody: true
+tempo: 80
+playtested: false
+about: G as the D shape at fret 9. Up the neck, the melody usually sits on the 1st string, played by the middle finger, with the roll below it. B, then D at fret 12, then back to B.
+tex: |
+  :8 7.3 8.2 9.1{ac} 0.5 8.2 9.1 0.5 12.1{ac} |
+  7.3 8.2 9.1{ac} 0.5 :2 (8.2 9.1{ac})

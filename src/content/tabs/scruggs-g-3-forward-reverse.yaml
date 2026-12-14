@@ -1,0 +1,14 @@
+title: A forward-reverse lick
+topic: scruggs-g-licks
+order: 3
+kind: lick
+key: G
+moves: capo
+scale: G major
+melody: true
+tempo: 80
+playtested: false
+about: The thumb carries the melody on the 3rd string, G, A, B, then back to G, while the fingers roll forward and back above it. The melody is low, and the roll rings over it.
+tex: |
+  :8 0.3{ac} 0.2 0.1 0.5 0.1 0.2 2.3{ac} 0.1 |
+  4.3{ac} 0.2 0.1 0.5 0.1 0.2 0.3{ac} 0.1

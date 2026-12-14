@@ -1,0 +1,75 @@
+---
+title: C and D licks, and fill-ins
+summary: Licks for the 4 and 5 chords, and the fill-in lick that ends a solo.
+module: 12
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindMelody from '../../components/FindMelody.astro';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The classic G licks](../scruggs-g-licks/). [Backup licks for C](../backup-licks-c/) and [for
+D](../backup-licks-d/): the chord shapes near the nut.
+
+## The idea
+
+A song in G spends most of its time on G, but it always visits C and D. Each needs its own licks.
+
+- **C lick:** hammer from the open 2nd string (B) to fret 1 (C). The melody lands right on C, the
+  root. Then it rises to E, the 3rd of C.
+- **D lick:** hold the D chord near the nut. The melody walks from D to F# to A, the three notes of
+  the chord. The thumb stays on the 3rd and 4th strings, because the open 5th string clashes.
+
+### The fill-in lick
+
+A **fill-in lick** ends a solo and hands the song to the singer or the next player. It steps down
+the G scale and lands on G. The first two notes are a pull-off on the 1st string, so the middle
+finger is free for the next pick.
+
+Nearly every Scruggs solo ends with a lick like this. It is the same idea as the [end-of-line
+fills](../end-of-line-fills/) from module 18, now with a melody note on each step.
+
+## Next
+
+[Scruggs style up the neck](../scruggs-up-the-neck/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Pick the 4 and 5 chords in the menu to see C and D.
+
+<NeckExplorer client:load root="G" start="4" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="scruggs-c-1" />
+<TopicTab id="scruggs-d-1" />
+<TopicTab id="scruggs-fill-1" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindMelody ids={['scruggs-c-1', 'scruggs-d-1', 'scruggs-fill-1']} />
+
+</Part>
+
+</Practice>

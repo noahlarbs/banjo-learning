@@ -1,0 +1,20 @@
+title: 'Step 1: the melody'
+topic: scruggs-full-break
+order: 1
+kind: lick
+key: G
+moves: capo
+scale: G major
+tempo: 90
+playtested: false
+about: 'Two lines of "Oh! Susanna", one note per beat. Learn to play it and sing it. Everything else is built on this.'
+tex: |
+  \ac :4 0.3 2.3 |
+  0.2 0.1 0.1 2.1 |
+  0.1 0.2 0.3 2.3 |
+  0.2 0.2 2.3 0.3 |
+  :2 2.3 :4 0.3 2.3 |
+  0.2 0.1 0.1 2.1 |
+  0.1 0.2 0.3 2.3 |
+  0.2 0.2 2.3 2.3 |
+  :1 0.3

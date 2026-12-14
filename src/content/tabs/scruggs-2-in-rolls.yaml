@@ -1,0 +1,17 @@
+title: The same melody, inside rolls
+topic: melody-inside-the-roll
+order: 2
+kind: roll
+key: G
+moves: capo
+scale: G major
+melody: true
+tempo: 90
+playtested: false
+about: Each melody note from the last tab now starts a pair of eighth notes, and a filler note from the chord fills the gap. The melody notes are marked. Play "Melody only" to hear the tune, then "Everything" to hear it inside the roll.
+tex: |
+  \ac :8 0.3{ac} 0.1 2.3{ac} 0.1 |
+  0.2{ac} 0.5 0.1{ac} 0.2 0.1{ac} 0.5 2.1{ac} 0.2 |
+  0.1{ac} 0.5 0.2{ac} 0.1 0.3{ac} 0.2 2.3{ac} 0.1 |
+  0.2{ac} 0.5 0.2{ac} 0.1 2.3{ac} 0.2 0.3{ac} 0.1 |
+  2.3{ac} 3.2 4.1 3.2 :2 (0.4 4.1)

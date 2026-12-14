@@ -1,0 +1,80 @@
+---
+title: Melody inside the roll
+summary: The big idea of Scruggs style. The tune's notes sit inside the roll, and the other notes fill around them.
+module: 12
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindMelody from '../../components/FindMelody.astro';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The five rolls](../the-five-rolls/) and [accents](../roll-accents/): leaning on some notes of a
+roll. [The major scale](../the-major-scale/): the notes of G.
+
+## The idea
+
+A roll plays 8 notes in a bar. A melody might have only 4. **Scruggs style puts the melody notes
+inside the roll**, and fills the gaps with notes from the chord. Earl Scruggs worked this out in the
+1940s, and it became the sound of bluegrass banjo.
+
+How it works:
+
+1. **Find the melody notes** on the neck, near the nut if you can.
+2. **Pick each melody note with the finger that owns its string:** the thumb on the 3rd, 4th, or 5th
+   string, the index on the 2nd or 3rd, the middle on the 1st.
+3. **Fill the gaps** with chord notes, keeping the rule that no finger plays twice in a row.
+4. **Lean on the melody notes**, so the tune comes out of the roll.
+
+The hard part is hearing the tune when 8 notes are flying past. So on this site, **melody tabs mark
+the melody notes in red.** Under each one you can pick what to play:
+
+- **Melody only:** just the tune. Sing along.
+- **Everything:** the tune inside the roll.
+- **Roll only:** the roll with the tune taken out. Now you hear what the filler notes do.
+
+Try it with the two tabs. The first is the plain melody of "Oh! Susanna". The second puts the same
+melody inside a roll.
+
+## Next
+
+[The classic G licks](../scruggs-g-licks/): short phrases with a melody note built in.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The G major scale. The melody notes in this module all come from it.
+
+<NeckExplorer client:load root="G" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="scruggs-1-melody" />
+<TopicTab id="scruggs-2-in-rolls" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindMelody ids={['scruggs-2-in-rolls']} />
+
+</Part>
+
+</Practice>

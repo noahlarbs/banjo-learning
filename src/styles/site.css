@@ -463,6 +463,39 @@ td {
   font-size: 0.85rem;
   color: var(--muted);
 }
+/* Find the melody note: one button for each note of the bar. */
+.melody-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0;
+  list-style: none;
+}
+.melody-bar button {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 3.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.melody-bar button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.melody-bar button.is-melody {
+  outline: 3px solid #b3261e;
+  outline-offset: 1px;
+}
+.melody-bar button.wrong {
+  border-style: dashed;
+}
+.melody-bar span {
+  font-size: 0.8rem;
+}
 /* Follow the changes: one box for each bar of the chart. */
 .chart {
   display: grid;

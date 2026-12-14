@@ -1,6 +1,7 @@
 import { effect } from '@preact/signals';
-import { AlphaTabApi, NotationElement, PlayerMode, midi, synth } from '@coderline/alphatab';
+import { AlphaTabApi, NotationElement, PlayerMode, midi, model, synth } from '@coderline/alphatab';
 import { currentKey, startKey } from '../key';
+import { layerTex, type Layer } from '../tabs/melody';
 import { planMove } from '../tabs/move';
 import { banjoString, notes, readScore } from '../tabs/score';
 import type { Tab } from '../tabs/schema';
@@ -8,6 +9,8 @@ import { withBase } from '../url';
 import { fixFifthString } from './fifthString';
 
 const INK = '#0a1540';
+/** Melody notes, when "Show the melody" is on. Dark red stands out from the navy ink. */
+const MELODY = '#b3261e';
 
 /** Stops the one tab that can make sound, and frees its audio. Phones only allow a few. */
 let releaseActive: (() => void) | undefined;
@@ -20,6 +23,9 @@ export function setUpPlayer(root: HTMLElement): void {
   const moved = root.querySelector<HTMLElement>('[data-moved]')!;
   const speed = root.querySelector<HTMLSelectElement>('select')!;
   const toggle = (name: string) => root.querySelector<HTMLInputElement>(`[name="${name}"]`)!;
+  // Only melody tabs have these.
+  const layerPick = root.querySelector<HTMLSelectElement>('select[name="layer"]');
+  const showMelody = root.querySelector<HTMLInputElement>('[name="show-melody"]');
 
   fixFifthString();
   const api = new AlphaTabApi(sheet, {
@@ -91,10 +97,29 @@ export function setUpPlayer(root: HTMLElement): void {
     show('ready');
   };
 
-  /** Draws the tab as it should be played in `key`. */
+  let lastKey: Tab['key'] = tab.key;
+
+  /** Draws the tab as it should be played in `key`, with the melody layer picked. */
   const draw = (key: Tab['key']) => {
-    const score = readScore(tab);
+    lastKey = key;
+    const layer = (layerPick?.value ?? 'all') as Layer;
+    const score = readScore({ ...tab, tex: layerTex(tab.tex, layer) });
     const all = notes(score);
+    let colored = 0;
+    if (showMelody?.checked) {
+      for (const note of all) {
+        if (note.accentuated === model.AccentuationType.None) continue;
+        note.style = new model.NoteStyle();
+        note.style.colors.set(
+          model.NoteSubElement.GuitarTabFretNumber,
+          model.Color.fromJson(MELODY),
+        );
+        colored++;
+      }
+    }
+    // The browser tests read how many melody notes are shown in red.
+    if (layerPick) root.dataset.melodyShown = String(colored);
+    root.dataset.layer = layer;
     const move = planMove(
       tab,
       key,
@@ -142,7 +167,11 @@ export function setUpPlayer(root: HTMLElement): void {
     show('loading');
     setMode(PlayerMode.EnabledSynthesizer);
   });
-  root.addEventListener('change', () => live && applyControls());
+  root.addEventListener('change', (event) => {
+    // A new melody layer, or showing the melody, needs a fresh drawing and sound.
+    if (event.target === layerPick || event.target === showMelody) draw(lastKey);
+    else if (live) applyControls();
+  });
 
   if (root.hasAttribute('data-follow-key')) {
     startKey();

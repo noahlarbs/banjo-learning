@@ -1,0 +1,14 @@
+title: A fill-in lick to end a solo
+topic: scruggs-c-d-and-fills
+order: 3
+kind: fill
+key: G
+moves: capo
+scale: G major
+melody: true
+tempo: 80
+playtested: false
+about: The melody steps down the G scale, E, D, B, A, G, to end the solo. The first two notes are a pull-off on the 1st string, so the middle finger is free for the next pick.
+tex: |
+  :8 2.1{h ac} 0.1{ac} 0.2{ac} 0.5 2.3{ac} 0.2 :4 0.3{ac} |
+  :8 0.3 0.2 0.1 0.5 :2 (0.5 0.1)
