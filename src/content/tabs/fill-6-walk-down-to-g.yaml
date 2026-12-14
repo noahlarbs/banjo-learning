@@ -1,0 +1,15 @@
+title: Walk down from D to G
+topic: fills-g-to-d
+order: 2
+kind: fill
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: Going home, walk down instead. In the last bar of D, the thumb plays D, C, B, A on the 3rd string, one per beat. The next step down is G, home.
+tex: |
+  :8 0.4 3.2 4.1 2.3 3.2 4.1 0.4 4.1 |
+  :4 7.3 5.3 4.3 2.3 |
+  :8 0.3 0.2 0.1 0.5 0.2 0.1 0.5 0.1 |
+  0.3 0.2 0.1 0.5 :2 (0.5 0.1)

@@ -1,0 +1,15 @@
+title: Walk up to C
+topic: fills-g-to-c
+order: 1
+kind: fill
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: In the bar before C, the thumb walks up the 3rd string, G, A, B, one note per beat. Then the C chord lands on C, the next step up. The walk tells the band the change is coming.
+tex: |
+  :8 0.3 0.2 0.1 0.3 0.2 0.1 0.3 0.1 |
+  :4 0.3 2.3 4.3 :8 0.2 0.1 |
+  0.3 1.2 2.1 0.5 1.2 2.1 0.5 2.1 |
+  2.4 1.2 2.1 0.3 :2 (1.2 2.1)
