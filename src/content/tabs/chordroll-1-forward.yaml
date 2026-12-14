@@ -1,0 +1,15 @@
+title: Forward roll over G, C, and D
+topic: rolls-over-chords
+order: 1
+kind: roll
+key: G
+moves: capo
+chords: [G, C, D, G]
+tempo: 80
+playtested: false
+about: The same right hand over three chords. Only the left hand changes. Over D, the thumb moves from the 5th string to the 4th, because the open G clashes with D.
+tex: |
+  :8 0.3 0.2 0.1 0.5 0.2 0.1 0.5 0.1 |
+  0.3 1.2 2.1 0.5 1.2 2.1 0.5 2.1 |
+  2.3 3.2 4.1 0.4 3.2 4.1 0.4 4.1 |
+  0.3 0.2 0.1 0.5 :2 (0.5 0.1)

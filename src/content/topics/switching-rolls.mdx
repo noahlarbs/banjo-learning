@@ -1,0 +1,68 @@
+---
+title: Switching rolls
+summary: Change from one roll to another without losing the beat, at the bar line or in the middle of a bar.
+module: 10
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import NameRoll from '../../components/NameRoll';
+import RollTrainer from '../../components/RollTrainer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The five rolls](../the-five-rolls/) and [accents](../roll-accents/).
+
+## The idea
+
+Real songs don't use one roll the whole way. Players switch rolls to fit the melody, often every bar,
+sometimes in the middle of a bar.
+
+**At the bar line.** The hard part is the first note of the new roll. Say the new roll's first finger
+in your head on the last note of the old one: "...thumb, middle. **Middle**, index, thumb..."
+
+**In the middle of a bar.** A roll is really small groups of notes: T I M, or T I T M, or M I T.
+You can end a bar with any group, as long as the total is 8 eighth notes. Half a forward roll plus
+half a backward roll is still one bar.
+
+Watch one thing: **don't use the same finger twice in a row** where two rolls meet. If the old roll
+ends on the middle finger, start the new one with the thumb or index.
+
+Practice slowly with a metronome. The eighth notes should stay even right across the switch.
+
+## Next
+
+[Rolls over chords](../rolls-over-chords/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<RollTrainer client:load start="forward-reverse" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="switch-1-four-rolls" />
+<TopicTab id="switch-2-half-bars" />
+
+</Part>
+
+<Part name="Drill">
+
+<NameRoll client:load />
+
+</Part>
+
+</Practice>

@@ -1,0 +1,70 @@
+---
+title: Rolls over chords
+summary: Keep the right hand the same, and let the left hand change the chord.
+module: 10
+order: 4
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import NameRoll from '../../components/NameRoll';
+import RollTrainer from '../../components/RollTrainer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The five rolls](../the-five-rolls/). [Rolling backup in G](../rolling-backup-g/): the G, C, and D
+chords near the nut.
+
+## The idea
+
+A roll is a right-hand pattern. A chord is a left-hand shape. They are **independent**: any roll
+works over any chord. Hold C, play a forward roll, and you hear a C chord rolled.
+
+The one thing to watch is the **5th string**. It is always an open G, whatever chord you hold:
+
+- **Over G and C,** G is a chord note. Use it.
+- **Over D,** G clashes. Move the thumb to the 4th string instead.
+
+Try every roll over G, C, and D in the roll trainer. Then play the tabs, where the chord changes
+every bar and the right hand never changes.
+
+This is where rolls stop being exercises. Rolls over chords are [rolling
+backup](../rolling-backup-g/), and with a melody on top they become Scruggs style.
+
+## Next
+
+This is the end of module 10. Module 11 is the left hand: slides, hammer-ons, pull-offs, and chokes.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+Pick a roll and a chord.
+
+<RollTrainer client:load chords />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="chordroll-1-forward" />
+<TopicTab id="chordroll-2-foggy" />
+
+</Part>
+
+<Part name="Drill">
+
+<NameRoll client:load />
+
+</Part>
+
+</Practice>

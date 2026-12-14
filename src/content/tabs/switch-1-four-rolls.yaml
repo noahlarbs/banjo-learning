@@ -1,0 +1,15 @@
+title: Four rolls in a row
+topic: switching-rolls
+order: 1
+kind: roll
+key: G
+moves: capo
+chords: [G, G, G, G]
+tempo: 70
+playtested: false
+about: One bar each of the forward, backward, alternating thumb, and forward-reverse rolls. Keep the eighth notes even across each bar line. The first note of each bar is the hard part.
+tex: |
+  :8 0.3 0.2 0.1 0.5 0.2 0.1 0.5 0.1 |
+  0.1 0.2 0.5 0.1 0.2 0.5 0.1 0.2 |
+  0.3 0.2 0.5 0.1 0.4 0.2 0.5 0.1 |
+  0.3 0.2 0.1 0.5 0.1 0.2 0.3 0.1

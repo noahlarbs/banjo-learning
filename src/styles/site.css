@@ -433,6 +433,36 @@ td {
 .beats li:first-child {
   border-color: var(--ink);
 }
+/* Roll trainer: one box for each note of the roll. */
+.roll-strip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.25rem;
+  max-width: 28rem;
+  padding: 0;
+  list-style: none;
+}
+.roll-strip li {
+  display: grid;
+  place-items: center;
+  padding: 0.35rem 0;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+}
+.roll-strip li.beat {
+  border: 2px solid var(--ink);
+}
+.roll-strip li.lit {
+  background: var(--ink);
+  color: #fff;
+}
+.roll-strip span {
+  font-size: 0.85rem;
+}
+.roll-key {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
 /* Follow the changes: one box for each bar of the chart. */
 .chart {
   display: grid;

@@ -1,0 +1,15 @@
+title: Foggy Mountain roll over G and C
+topic: rolls-over-chords
+order: 2
+kind: roll
+key: G
+moves: capo
+chords: [G, C, G, C]
+tempo: 80
+playtested: false
+about: The Foggy Mountain roll uses the 2nd, 1st, and 5th strings. Over C, hold fret 1 on the 2nd string and fret 2 on the 1st. The open 5th string, G, fits both chords.
+tex: |
+  :8 0.2 0.1 0.2 0.1 0.5 0.2 0.1 0.5 |
+  1.2 2.1 1.2 2.1 0.5 1.2 2.1 0.5 |
+  0.2 0.1 0.2 0.1 0.5 0.2 0.1 0.5 |
+  1.2 2.1 1.2 2.1 0.5 1.2 2.1 0.5
