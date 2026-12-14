@@ -1,0 +1,13 @@
+title: Forward-reverse roll
+topic: the-five-rolls
+order: 4
+kind: roll
+key: G
+moves: capo
+chords: [G, G]
+tempo: 80
+playtested: false
+about: Forward for four notes, then back down. Thumb, index, middle, thumb, middle, index, thumb, middle. Many classic licks sit on this roll, so some players call it the lick roll.
+tex: |
+  :8 0.3 0.2 0.1 0.5 0.1 0.2 0.3 0.1 |
+  0.3 0.2 0.1 0.5 0.1 0.2 0.3 0.1

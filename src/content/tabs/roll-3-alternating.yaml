@@ -1,0 +1,13 @@
+title: Alternating thumb roll
+topic: the-five-rolls
+order: 3
+kind: roll
+key: G
+moves: capo
+chords: [G, G]
+tempo: 80
+playtested: false
+about: Thumb, index, thumb, middle. The thumb plays every beat, on the 3rd, 5th, 4th, and 5th strings. The fingers fill the "&"s.
+tex: |
+  :8 0.3 0.2 0.5 0.1 0.4 0.2 0.5 0.1 |
+  0.3 0.2 0.5 0.1 0.4 0.2 0.5 0.1

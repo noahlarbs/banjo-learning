@@ -1,0 +1,13 @@
+title: Forward roll
+topic: the-five-rolls
+order: 1
+kind: roll
+key: G
+moves: capo
+chords: [G, G]
+tempo: 80
+playtested: false
+about: Thumb, index, middle, then again, then thumb, middle. Each group moves toward the 1st string. The thumb lands on the 1, on the "&" of 2, and on 4.
+tex: |
+  :8 0.3 0.2 0.1 0.5 0.2 0.1 0.5 0.1 |
+  0.3 0.2 0.1 0.5 0.2 0.1 0.5 0.1

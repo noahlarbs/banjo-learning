@@ -1,0 +1,70 @@
+---
+title: Accents
+summary: Lean on some notes of the roll, and it stops sounding like a machine. The beat, the thumb, or the melody.
+module: 10
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import NameRoll from '../../components/NameRoll';
+import RollTrainer from '../../components/RollTrainer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The five rolls](../the-five-rolls/).
+
+## The idea
+
+An **accent** is a note played a little louder than the ones around it. In tab, it is often marked
+with a small **>**. A roll with no accents sounds flat and mechanical. Accents give it shape.
+
+Three kinds of accent to practice:
+
+1. **The beat.** Lean on the notes that fall on 1, 2, 3, and 4. The roll gets a steady pulse.
+2. **The thumb.** In a forward roll, the thumb lands on 1, the "&" of 2, and 4. Lean on those, and
+   you hear **3 + 3 + 2**, a push against the beat. That push is a big part of the Scruggs sound.
+3. **The melody.** Move the thumb to the notes of a tune and lean on them. The tune comes out of
+   the roll, and the other notes become background. That is the whole idea of Scruggs
+   style, which comes in module 12.
+
+Accent with your picking hand only. Dig in a little more on that note. Don't speed up or slow down.
+
+The roll trainer plays the beat notes a little louder, and marks them with bold boxes.
+
+## Next
+
+[Switching rolls](../switching-rolls/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<RollTrainer client:load />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="accent-1-beat" />
+<TopicTab id="accent-2-thumb" />
+<TopicTab id="accent-3-melody" />
+
+</Part>
+
+<Part name="Drill">
+
+<NameRoll client:load rolls={['forward', 'backward', 'alternating']} />
+
+</Part>
+
+</Practice>

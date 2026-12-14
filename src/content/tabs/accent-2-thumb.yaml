@@ -1,0 +1,13 @@
+title: Accent the thumb
+topic: roll-accents
+order: 2
+kind: roll
+key: G
+moves: capo
+chords: [G, G]
+tempo: 80
+playtested: false
+about: The same forward roll, but now lean on each thumb note. They fall on 1, the "&" of 2, and 4, so you hear 3 + 3 + 2. This off-beat push is a big part of the Scruggs sound.
+tex: |
+  :8 0.3{ac} 0.2 0.1 0.5{ac} 0.2 0.1 0.5{ac} 0.1 |
+  0.3{ac} 0.2 0.1 0.5{ac} 0.2 0.1 0.5{ac} 0.1

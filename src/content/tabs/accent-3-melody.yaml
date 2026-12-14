@@ -1,0 +1,13 @@
+title: Accent the melody
+topic: roll-accents
+order: 3
+kind: roll
+key: G
+moves: capo
+scale: G major
+tempo: 80
+playtested: false
+about: A forward roll where the thumb plays a short tune on the 3rd string, G, A, B, A. Accent those thumb notes, and the tune stands out from the roll. This is the idea behind Scruggs style.
+tex: |
+  :8 0.3{ac} 0.2 0.1 2.3{ac} 0.2 0.1 4.3{ac} 0.1 |
+  2.3{ac} 0.2 0.1 0.3{ac} 0.2 0.1 :4 (0.3 0.1)

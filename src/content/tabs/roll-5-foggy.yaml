@@ -1,0 +1,13 @@
+title: Foggy Mountain roll
+topic: the-five-rolls
+order: 5
+kind: roll
+key: G
+moves: capo
+chords: [G, G]
+tempo: 80
+playtested: false
+about: Index, middle, thumb, middle, thumb, index, middle, thumb. The key move is the thumb crossing to the 2nd string on the third note. It starts with the index finger, not the thumb.
+tex: |
+  :8 0.2 0.1 0.2 0.1 0.5 0.2 0.1 0.5 |
+  0.2 0.1 0.2 0.1 0.5 0.2 0.1 0.5

@@ -1,0 +1,13 @@
+title: Switch in the middle of a bar
+topic: switching-rolls
+order: 2
+kind: roll
+key: G
+moves: capo
+chords: [G, G]
+tempo: 70
+playtested: false
+about: Bar 1 is half a forward roll, then half a backward roll. Bar 2 is half an alternating thumb roll, then half a forward roll. Rolls are made of small groups, and you can mix the groups.
+tex: |
+  :8 0.3 0.2 0.1 0.5 0.1 0.2 0.5 0.1 |
+  0.3 0.2 0.5 0.1 0.3 0.2 0.1 0.5

@@ -1,0 +1,82 @@
+---
+title: The five rolls
+summary: Forward, backward, alternating thumb, forward-reverse, and Foggy Mountain. The right hand of three-finger banjo.
+module: 10
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import NameRoll from '../../components/NameRoll';
+import RollTrainer from '../../components/RollTrainer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Rolls in time](../rolls-in-time/): a roll is 8 eighth notes in a bar of 4/4, played by thumb (T),
+index (I), and middle (M).
+
+## The idea
+
+Almost everything in three-finger banjo is built from a few **rolls**. Learn these five until your
+hand plays them without thinking:
+
+| Roll            | Fingers         | What it does                                             |
+| --------------- | --------------- | -------------------------------------------------------- |
+| Forward         | T I M T I M T M | groups move toward the 1st string                        |
+| Backward        | M I T M I T M I | groups move away from the 1st string                     |
+| Alternating     | T I T M T I T M | the thumb plays every beat                               |
+| Forward-reverse | T I M T M I T M | goes out and comes back; the "lick roll"                 |
+| Foggy Mountain  | I M T M T I M T | starts on the index; the thumb crosses to the 2nd string |
+
+Three rules hold for every roll:
+
+- **No finger plays twice in a row.** That is what lets a roll go fast.
+- **The middle finger stays on the 1st string.** The index plays the 2nd or 3rd. The thumb plays the
+  3rd, 4th, and 5th, and sometimes the 2nd.
+- **Every note is the same length.** Even eighth notes, no matter which finger.
+
+Use the roll trainer to see each one. Each box lights up as its note plays. Start slow.
+
+## Next
+
+[Accents](../roll-accents/): which notes of the roll to lean on.
+
+## More to study
+
+- [Banjo roll (Wikipedia)](https://en.wikipedia.org/wiki/Banjo_roll)
+- [Bluegrass Banjo For Dummies: roll patterns](https://www.dummies.com/article/roll-patterns-on-the-banjo-155951)
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<RollTrainer client:load />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="roll-1-forward" />
+<TopicTab id="roll-2-backward" />
+<TopicTab id="roll-3-alternating" />
+<TopicTab id="roll-4-forward-reverse" />
+<TopicTab id="roll-5-foggy" />
+
+</Part>
+
+<Part name="Drill">
+
+<NameRoll client:load />
+
+</Part>
+
+</Practice>
