@@ -1,0 +1,14 @@
+title: A C lick
+topic: scruggs-c-d-and-fills
+order: 1
+kind: lick
+key: G
+moves: capo
+scale: G major
+melody: true
+tempo: 80
+playtested: false
+about: Hammer from B to C on the 2nd string. C, the root, is the melody note. The melody ends on E, the 3rd of C, in a pinch.
+tex: |
+  :8 0.3 0.2{h} 1.2{ac} 2.1 0.5 1.2 2.1 0.5 |
+  1.2{ac} 2.1 0.5 2.1 :2 (2.4 2.1{ac})

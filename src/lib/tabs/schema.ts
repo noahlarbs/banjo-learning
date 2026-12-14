@@ -20,6 +20,8 @@ export const tabSchema = z.strictObject({
   /** One chord for each bar, such as G or D7. If set, every note must belong to its bar's chord. */
   chords: z.array(z.string()).optional(),
   tempo: z.number().int().min(40).max(200),
+  /** If true, the accented notes ({ac}) are the melody, and the player can show or play them alone. */
+  melody: z.boolean().optional(),
   /** Only true after a person has played it on a banjo. */
   playtested: z.boolean(),
   /** A short line shown above the tab. */

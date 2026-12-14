@@ -1,0 +1,73 @@
+---
+title: Scruggs style up the neck
+summary: The same idea in the F and D shapes. The melody moves to the 1st string, and the roll rings below it.
+module: 12
+order: 4
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindMelody from '../../components/FindMelody.astro';
+import ShapeNeck from '../../components/ShapeNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Up-the-neck positions](../up-the-neck-positions/): the F and D shapes for G. [Melody inside the
+roll](../melody-inside-the-roll/).
+
+## The idea
+
+Near the nut, Scruggs melodies sit on all the strings. **Up the neck, the melody usually moves to
+the 1st string**, played by the middle finger. The rest of the shape rings underneath it, and the
+open 5th string adds a bright drone on top.
+
+So the plan up the neck is:
+
+1. **Hold the shape** for the chord: F shape at fret 5, or D shape at fret 9, for G.
+2. **Put the melody on the 1st string.** Reach up or down a fret or two from the shape for notes
+   the shape doesn't hold, like A at fret 7.
+3. **Roll the other strings** for filler. Forward rolls work well, because they end each group on
+   the middle finger, right on the melody.
+
+Up-the-neck breaks are often the second solo in a song. They sound higher and brighter, a nice
+change from the first break near the nut.
+
+## Next
+
+[A full break, step by step](../scruggs-full-break/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The shapes for G. The 1st string of each shape is where the melody goes.
+
+<ShapeNeck client:load only={['f', 'd']} />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="scruggs-neck-1-d-shape" />
+<TopicTab id="scruggs-neck-2-f-shape" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindMelody ids={['scruggs-neck-1-d-shape', 'scruggs-neck-2-f-shape']} />
+
+</Part>
+
+</Practice>

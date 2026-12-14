@@ -1,0 +1,14 @@
+title: A D lick
+topic: scruggs-c-d-and-fills
+order: 2
+kind: lick
+key: G
+moves: capo
+scale: G major
+melody: true
+tempo: 80
+playtested: false
+about: Hold the D chord near the nut. The melody walks from D on the 2nd string to F# on the 1st, then lands on A and a low D. The thumb stays off the 5th string.
+tex: |
+  :8 2.3 3.2{ac} 4.1 0.4 3.2 4.1{ac} 0.4 4.1 |
+  2.3{ac} 3.2 4.1 3.2 :2 (0.4{ac} 4.1)

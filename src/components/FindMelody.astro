@@ -1,0 +1,27 @@
+---
+import { getEntry } from 'astro:content';
+import { melodyBars } from '../lib/tabs/melody';
+import FindMelodyNote, { type Bar } from './FindMelodyNote';
+
+/** The Find the melody note drill, with bars taken from melody tabs, by file name. */
+const { ids } = Astro.props as { ids: string[] };
+
+const bars: Bar[] = [];
+for (const id of ids) {
+  const entry = await getEntry('tabs', id);
+  if (!entry?.data.melody) throw new Error(`${id}.yaml is not a melody tab`);
+  melodyBars(entry.data.tex).forEach((beats, i) => {
+    // Only full bars with a few melody notes make a good question.
+    const melodyCount = beats.filter((b) => b.some((n) => n.melody)).length;
+    if (beats.length >= 5 && melodyCount >= 2) {
+      bars.push({
+        label: `${entry.data.title}, bar ${i + 1}`,
+        beats: beats.map((notes) => ({ notes })),
+      });
+    }
+  });
+}
+if (bars.length === 0) throw new Error(`No usable bars in ${ids.join(', ')}`);
+---
+
+<FindMelodyNote client:load bars={bars} />

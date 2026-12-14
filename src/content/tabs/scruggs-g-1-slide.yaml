@@ -1,0 +1,14 @@
+title: The slide lick
+topic: scruggs-g-licks
+order: 1
+kind: lick
+key: G
+moves: capo
+scale: G major
+melody: true
+tempo: 80
+playtested: false
+about: The most common G lick. The slide on the 3rd string lands on B, the melody note, on the "&" of 1. That little delay is part of the Scruggs sound. Then a forward roll, and home to G.
+tex: |
+  :8 2.3{sl} 4.3{ac} 0.2 0.5 0.1{ac} 0.2 0.5 0.1 |
+  0.3{ac} 0.2 0.1 0.5 :2 (0.5 0.1)

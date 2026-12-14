@@ -1,0 +1,14 @@
+title: Melody on top of the F shape
+topic: scruggs-up-the-neck
+order: 2
+kind: lick
+key: G
+moves: capo
+scale: G major
+melody: true
+tempo: 80
+playtested: false
+about: G as the F shape at fret 5. The melody is on the 1st string again, G at fret 5, then A at fret 7, then back to G.
+tex: |
+  :8 4.3 3.2 5.1{ac} 0.5 3.2 5.1 0.5 7.1{ac} |
+  4.3 3.2 5.1{ac} 0.5 :2 (3.2 5.1{ac})

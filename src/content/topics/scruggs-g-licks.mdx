@@ -1,0 +1,77 @@
+---
+title: The classic G licks
+summary: Short G phrases that every Scruggs player knows, and where the melody note hides in each one.
+module: 12
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindMelody from '../../components/FindMelody.astro';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Melody inside the roll](../melody-inside-the-roll/). [Slides](../slides/) and
+[hammer-ons](../hammer-ons-and-pull-offs/).
+
+## The idea
+
+A **lick** is a short phrase that Scruggs players use again and again. Most solos are built from a
+handful of them, with the melody notes swapped in where they fit.
+
+Each G lick works the same way:
+
+- It is built on a **roll**: forward, forward-reverse, or another.
+- It has a **left-hand move**, a slide or a hammer-on, that leads into a melody note.
+- It lands on a **G chord note** at the end: G, B, or D.
+
+Look at where the melody note goes in each lick:
+
+- **The slide lick:** the slide arrives on B on the "&" of 1, just after the beat. That small delay
+  gives Scruggs style its push.
+- **The hammer-on lick:** the hammer-on arrives on A, then the melody climbs to D.
+- **The forward-reverse lick:** the thumb plays the melody low, on the 3rd string, while the fingers
+  roll above it.
+
+Learn each lick until you can play it without the tab. Then, when a song's melody sits on G, B, or
+D, you will have a lick ready.
+
+## Next
+
+[C and D licks, and fill-ins](../scruggs-c-d-and-fills/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<NeckExplorer client:load root="G" start="1" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="scruggs-g-1-slide" />
+<TopicTab id="scruggs-g-2-hammer" />
+<TopicTab id="scruggs-g-3-forward-reverse" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindMelody ids={['scruggs-g-1-slide', 'scruggs-g-2-hammer', 'scruggs-g-3-forward-reverse']} />
+
+</Part>
+
+</Practice>

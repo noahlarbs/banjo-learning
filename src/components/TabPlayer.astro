@@ -49,6 +49,23 @@ const { tab, followKey = false } = Astro.props;
       <input type="checkbox" name="count-in" /> Count-in
     </label>
   </div>
+  {tab.melody && (
+    <div class="melody-controls">
+      <label>
+        <input type="checkbox" name="show-melody" checked /> Show the melody
+      </label>
+      <label>
+        Play{' '}
+        <select name="layer">
+          <option value="all" selected>
+            Everything
+          </option>
+          <option value="melody">Melody only</option>
+          <option value="roll">Roll only</option>
+        </select>
+      </label>
+    </div>
+  )}
   <div class="sheet" data-sheet></div>
 </section>
 
@@ -80,6 +97,12 @@ const { tab, followKey = false } = Astro.props;
   }
   .moved:empty {
     display: none;
+  }
+  .tab .melody-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-block: 0.5rem;
   }
   /* alphaTab draws black ink, so the sheet stays light. */
   .sheet {

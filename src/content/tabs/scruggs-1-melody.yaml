@@ -1,0 +1,16 @@
+title: The melody alone
+topic: melody-inside-the-roll
+order: 1
+kind: lick
+key: G
+moves: capo
+scale: G major
+tempo: 90
+playtested: false
+about: 'The first line of "Oh! Susanna", one note per beat. Sing it as you play: "I come from Alabama with my banjo on my knee." Every note here is on the 3rd, 2nd, or 1st string, near the nut.'
+tex: |
+  \ac :4 0.3 2.3 |
+  0.2 0.1 0.1 2.1 |
+  0.1 0.2 0.3 2.3 |
+  0.2 0.2 2.3 0.3 |
+  :1 2.3
