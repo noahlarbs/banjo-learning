@@ -1,0 +1,13 @@
+title: Slide on the 3rd string
+topic: slides
+order: 1
+kind: lick
+key: G
+moves: capo
+scale: G major
+tempo: 70
+playtested: false
+about: Pick fret 2 with the thumb, then slide the same finger up to fret 4 without picking again. The slide takes one eighth note. Keep pressing down the whole way, or the note dies.
+tex: |
+  :8 2.3{sl} 4.3 0.2 0.1 2.3{sl} 4.3 0.2 0.1 |
+  2.3{sl} 4.3 0.2 0.5 0.1 0.2 :4 0.3

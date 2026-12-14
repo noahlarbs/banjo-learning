@@ -1,0 +1,76 @@
+---
+title: Slides
+summary: Pick once, then glide to a new fret. The smoothest way to change a note.
+module: 11
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import HearMove from '../../components/HearMove';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Reading tab](../reading-tab/). [The five rolls](../the-five-rolls/): the right hand keeps rolling
+while the left hand moves.
+
+## The idea
+
+The right hand plays the notes. The **left hand** adds the moves between them, and these moves are a
+big part of what makes banjo sound like banjo. There are four: slides, hammer-ons, pull-offs, and
+chokes.
+
+A **slide** is the smoothest. Pick a fretted note, then keep pressing and glide the same finger to a
+new fret. The new note sounds without a new pick. In tab, it is shown with a line or an "s" between
+the two notes.
+
+Tips:
+
+- **Keep pressing** the whole way. If you ease off, the note dies.
+- **Time it.** The slide usually takes one eighth note. The second note lands on the next eighth,
+  in time with the roll.
+- **Slide into chord notes.** The classic G slide goes from A to B on the 3rd string, frets 2 to 4.
+  The slide passes through a non-chord note and lands on a chord note.
+
+Slides can go down, too, but slides up are far more common in bluegrass.
+
+## Next
+
+[Hammer-ons and pull-offs](../hammer-ons-and-pull-offs/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The G major scale. Most slides start on one scale note and land on the next.
+
+<NeckExplorer client:load root="G" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="lh-slide-1-third-string" />
+<TopicTab id="lh-slide-2-fourth-string" />
+
+</Part>
+
+<Part name="Drill">
+
+<HearMove client:load moves={['slide', 'hammer']} />
+
+</Part>
+
+</Practice>

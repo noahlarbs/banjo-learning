@@ -1,0 +1,13 @@
+title: Slide on the 4th string
+topic: slides
+order: 2
+kind: lick
+key: G
+moves: capo
+scale: G major
+tempo: 70
+playtested: false
+about: The same move, lower. Slide from fret 2 to fret 4 on the 4th string, E to F#. F# leads up to the open 3rd string, G, the next note.
+tex: |
+  :8 2.4{sl} 4.4 0.3 0.2 0.1 0.3 0.2 0.1 |
+  2.4{sl} 4.4 0.3 0.2 :2 (0.3 0.1)

@@ -1,0 +1,13 @@
+title: Pull-offs to open strings
+topic: hammer-ons-and-pull-offs
+order: 3
+kind: lick
+key: G
+moves: capo
+scale: G major
+tempo: 70
+playtested: false
+about: The reverse of a hammer-on. Pick the fretted note, then pull the finger off sideways, so it plucks the string as it leaves. Bar 1 pulls off on the 1st string (E to D). Bar 2 on the 3rd string (A to G).
+tex: |
+  :8 2.1{h} 0.1 0.2 0.5 2.1{h} 0.1 0.2 0.5 |
+  2.3{h} 0.3 0.2 0.1 2.3{h} 0.3 :4 (0.5 0.1)
