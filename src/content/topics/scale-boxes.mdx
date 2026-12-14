@@ -1,0 +1,84 @@
+---
+title: Scale boxes
+summary: The G scale inside a small area of the neck, with no open strings. The hand stays put.
+module: 14
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindNote from '../../components/FindNote';
+import ScaleWays from '../../components/ScaleWays';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Thumb and index](../thumb-and-index/). [The major scale](../the-major-scale/).
+
+## The idea
+
+Single-string players think in **boxes**: a small area of the neck, about five frets wide, that holds
+a whole scale. Your hand sits in the box and doesn't move.
+
+The G box on this page runs from **fret 4 to fret 8**:
+
+| String | Frets   | Notes    |
+| ------ | ------- | -------- |
+| 4th    | 5, 7    | G, A     |
+| 3rd    | 4, 5, 7 | B, C, D  |
+| 2nd    | 5, 7, 8 | E, F#, G |
+
+Give each finger of your fretting hand a fret: index on 4, middle on 5, ring on 7, and pinky on 8.
+Then every note is under a finger.
+
+Two things make a box useful:
+
+- **No open strings.** Every note is fretted, so you control how long it rings.
+- **It moves.** Slide the whole box up 2 frets, and it plays A. More on that on the [last
+  page](../moving-the-box/).
+
+The box overlaps with the chord shapes you know. It sits around the F shape for G at fret 5.
+
+## Next
+
+[Picking patterns](../single-string-patterns/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<ScaleWays client:load start="single" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="ss-3-g-box" />
+<TopicTab id="ss-4-box-run" />
+
+</Part>
+
+<Part name="Drill">
+
+Find each note inside the box: strings 4, 3, and 2, frets 4 to 8.
+
+<FindNote
+  client:load
+  strings={[2, 3, 4]}
+  firstFret={4}
+  lastFret={8}
+  names={['G', 'A', 'B', 'C', 'D', 'E', 'F#']}
+  start="C"
+/>
+
+</Part>
+
+</Practice>

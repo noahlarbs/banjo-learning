@@ -1,0 +1,13 @@
+title: Same note, two fingers
+topic: single-string-patterns
+order: 2
+kind: exercise
+key: G
+moves: shift
+scale: G major
+tempo: 80
+playtested: false
+about: Repeated notes, picked thumb then index, the way a fiddle bows one note twice. Each pair is the same note. This is something rolls cannot do, and single-string does easily.
+tex: |
+  :8 7.3 7.3 5.3 5.3 4.3 4.3 5.3 5.3 |
+  7.3 7.3 5.2 5.2 :2 7.3

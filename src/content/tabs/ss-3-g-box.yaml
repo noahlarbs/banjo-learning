@@ -1,0 +1,13 @@
+title: The G box, up and down
+topic: scale-boxes
+order: 1
+kind: scale
+key: G
+moves: shift
+scale: G major
+tempo: 70
+playtested: false
+about: G to G inside frets 4 to 8, then back down. Three notes on the 3rd string and three on the 2nd. The hand never moves. Thumb and index take turns.
+tex: |
+  :8 5.4 7.4 4.3 5.3 7.3 5.2 7.2 8.2 |
+  7.2 5.2 7.3 5.3 4.3 7.4 :4 5.4

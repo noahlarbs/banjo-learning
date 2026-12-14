@@ -1,0 +1,86 @@
+---
+title: Moving the box
+summary: Slide the whole box to play in A, C, or D. Same fingers, same shape, new key.
+module: 14
+order: 4
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindNote from '../../components/FindNote';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Scale boxes](../scale-boxes/): the G box has no open strings. [Keys and their
+sharps](../keys-and-signatures/).
+
+## The idea
+
+Because the box has **no open strings**, you can slide it anywhere. Every note moves by the same
+number of frets, so the scale stays a major scale. Only the key changes.
+
+| Key | Move the box | Box frets |
+| --- | ------------ | --------- |
+| G   | stay         | 4 to 8    |
+| A   | up 2         | 6 to 10   |
+| C   | up 5         | 9 to 13   |
+| D   | up 7         | 11 to 15  |
+| F   | down 2       | 2 to 6    |
+
+So a lick you learn in G works in every key, with no capo. That is a big part of why single-string
+players love boxes, and why bands that play in many keys use single-string licks.
+
+Pick a key above, and the tabs on this page slide to it.
+
+Compare this with the other two styles. Scruggs and melodic lean on open strings, so they need a
+capo to change key. Single-string boxes don't.
+
+## Next
+
+This is the end of module 14, and of the three right-hand styles. Module 9, modes, is the last
+part of Technique and style.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The major scale in the key you picked. The box is one group of these notes.
+
+<NeckExplorer client:load start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="ss-7-box-any-key" />
+<TopicTab id="ss-8-lick-any-key" />
+
+</Part>
+
+<Part name="Drill">
+
+Find each note of the A major scale in the A box: frets 6 to 10.
+
+<FindNote
+  client:load
+  strings={[2, 3, 4]}
+  firstFret={6}
+  lastFret={10}
+  names={['A', 'B', 'C#', 'D', 'E', 'F#', 'G#']}
+  start="A"
+/>
+
+</Part>
+
+</Practice>

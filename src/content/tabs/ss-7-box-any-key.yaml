@@ -1,0 +1,13 @@
+title: The box in any key
+topic: moving-the-box
+order: 1
+kind: scale
+key: G
+moves: shift
+scale: G major
+tempo: 70
+playtested: false
+about: The G box from the last pages. Pick another key above, and the whole box slides to it. A is 2 frets up, C is 5, and D is 7. Same fingers, same shape.
+tex: |
+  :8 5.4 7.4 4.3 5.3 7.3 5.2 7.2 8.2 |
+  7.2 5.2 7.3 5.3 4.3 7.4 :4 5.4

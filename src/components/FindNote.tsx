@@ -12,6 +12,8 @@ interface Props {
   /** The strings you may tap. */
   strings?: StringNumber[];
   lastFret?: number;
+  /** The lowest fret you may tap. Above 0, open strings are left out, as in a closed box. */
+  firstFret?: number;
   /** The names it asks for. */
   names?: readonly string[];
   /** The first name it asks. The server and the browser must draw the same page. */
@@ -22,6 +24,7 @@ interface Props {
 export default function FindNote({
   strings = [1, 2, 3, 4, 5],
   lastFret = 12,
+  firstFret = 0,
   names = ALL_NAMES,
   start = 'G',
 }: Props) {
@@ -71,7 +74,9 @@ export default function FindNote({
         }
         labels="notes"
         lastFret={lastFret}
-        targets={positions(lastFret).filter((p) => strings.includes(p.string))}
+        targets={positions(lastFret).filter(
+          (p) => strings.includes(p.string) && p.fret >= firstFret,
+        )}
         onPick={pick}
       />
       <p>

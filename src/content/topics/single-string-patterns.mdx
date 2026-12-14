@@ -1,0 +1,74 @@
+---
+title: Picking patterns
+summary: When to add the middle finger, and how to pick the same note twice.
+module: 14
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindNote from '../../components/FindNote';
+import ScaleWays from '../../components/ScaleWays';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Scale boxes](../scale-boxes/).
+
+## The idea
+
+Thumb and index can play anything, but two more tools make single-string lines easier and fuller.
+
+**Add the middle finger.** After a thumb-index pair, let the middle finger pick a note on the 1st
+string. It gives the index finger a rest on fast lines, and it adds a higher note above the melody.
+Thumb, index, middle is a roll again, so this is where single-string and Scruggs style meet.
+
+**Pick the same note twice.** Fiddlers often bow one note twice. With thumb then index on the same
+note, you can do that too. Rolls can't, because a roll always changes string.
+
+**When the string changes,** keep the thumb-index order going. Don't restart with the thumb just
+because the string changed. The steady down-up is what keeps the line even.
+
+A good habit: when you learn a new line, write T and I under each note before you play it.
+
+## Next
+
+[Moving the box](../moving-the-box/) to other keys.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<ScaleWays client:load start="single" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="ss-5-middle-finger" />
+<TopicTab id="ss-6-same-note" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindNote
+  client:load
+  strings={[1, 2, 3, 4]}
+  firstFret={4}
+  lastFret={8}
+  names={['G', 'A', 'B', 'C', 'D', 'E', 'F#']}
+  start="E"
+/>
+
+</Part>
+
+</Practice>
