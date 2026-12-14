@@ -1,0 +1,71 @@
+---
+title: Reading guitar chords
+summary: Name the guitar's chord shapes, and turn them into numbers and banjo shapes.
+module: 20
+order: 4
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import NameChord from '../../components/NameChord';
+import NeckExplorer from '../../components/NeckExplorer';
+
+<Read>
+
+## You need
+
+[Finding the key](../finding-the-key/): capos and shapes. [Chords in a key](../chords-in-a-key/):
+chord numbers.
+
+## The idea
+
+The guitar player is often the easiest person in a jam to read. Their chord shapes are big, and most
+of them are near the nut.
+
+The shapes worth knowing by sight:
+
+| Guitar shape | How it looks                                     |
+| ------------ | ------------------------------------------------ |
+| G            | fingers spread wide, on the low and high strings |
+| C            | fingers stepping down across three strings       |
+| D            | a small triangle on the three thinnest strings   |
+| A            | three fingers in a row, on one fret              |
+| E and Em     | two or three fingers bunched near the nut        |
+
+**With a capo, read the shape, not the sound.** A guitarist with a capo on fret 2 playing a G shape
+is playing an A chord. They will still call it "G". Put your capo on fret 2 too, and play your G
+shape. The names line up.
+
+**Turn shapes into numbers.** If the song is in G shapes, then a C shape is the 4, and a D shape is
+the 5. That works with any capo. Once you hear "1, 4, 5", you can play along in any key.
+
+When the guitar plays in shapes you don't use on banjo, like E, use the [capo
+helper](../finding-the-key/) to find your shapes.
+
+## Next
+
+This is the end of module 20, and of Playing with others.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The same chords on banjo. Pick a chord number in the menu.
+
+<NeckExplorer client:load root="G" start="1" />
+
+</Part>
+
+<Part name="Drill">
+
+<NameChord client:load keys={['G', 'C', 'D', 'A', 'E']} numbers={[1, 4, 5, 6]} />
+
+</Part>
+
+</Practice>

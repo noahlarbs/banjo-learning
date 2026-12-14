@@ -1,0 +1,69 @@
+---
+title: Finding the key
+summary: Ask, watch the guitar, or listen for home. Then set your capo and 5th string.
+module: 20
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import CapoHelper from '../../components/CapoHelper';
+import FindKey from '../../components/FindKey';
+
+<Read>
+
+## You need
+
+[Keys and their sharps](../keys-and-signatures/): a key is a home note. [Rolling backup in
+G](../rolling-backup-g/): A and B with a capo.
+
+## The idea
+
+Before a song starts, you need its **key**. Three ways to find it, easiest first:
+
+1. **Ask.** "What key?" is the most common question at any jam. Nobody minds.
+2. **Watch the guitar.** Look at the capo and the first chord shape. A capo on fret 2 with a G shape
+   means the song is in **A**. Guitar and banjo both name chords by the shape, so "G shapes, capo 2"
+   means the same on both.
+3. **Listen for home.** Every song rests on one note, the root of the key. Hunt for it on your neck:
+   play notes until one sounds settled. Start with the open strings and frets 2 to 5.
+
+### Then set up
+
+Bluegrass jams mostly play in **G, C, D, A, and B**. On banjo, you play most of them with **G
+shapes** and a capo:
+
+| Song key | Shapes | Capo   | 5th string |
+| -------- | ------ | ------ | ---------- |
+| G        | G      | none   | open       |
+| C        | C      | none   | open       |
+| D        | D      | none   | fret 7     |
+| A        | G      | fret 2 | fret 7     |
+| B        | G      | fret 4 | fret 9     |
+
+The 5th string has to go up too, or its G will clash. Many banjos have small **spikes** at frets 7,
+9, and 10 to hook it under. The capo helper below works out any key.
+
+## Next
+
+[Hearing the changes](../hearing-the-changes/): following the chords once the song starts.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<CapoHelper client:load />
+
+</Part>
+
+<Part name="Drill">
+
+<FindKey client:load />
+
+</Part>
+
+</Practice>

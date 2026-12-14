@@ -1,0 +1,77 @@
+---
+title: Hearing the changes
+summary: Follow a song you don't know. Listen to the bass, watch the guitar, and think in numbers.
+module: 20
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import HearChange from '../../components/HearChange';
+import NeckExplorer from '../../components/NeckExplorer';
+
+<Read>
+
+## You need
+
+[Chords in a key](../chords-in-a-key/): 1, 4, and 5. [Fills and transitions](../where-fills-go/):
+the Hear the change drill, G to C and G to D.
+
+## The idea
+
+In a jam, nobody hands you a chord chart. You have to **hear** when the chord changes, and what to.
+
+**Listen to the bass.** The bass player usually plays the root of each chord on beat 1. When the
+bass note moves, the chord changed. Its new note is the new root.
+
+**Know how each chord feels.** In a major key:
+
+- **The 4** feels like lifting away from home. Bright, a little open.
+- **The 5** feels like tension. It wants to go home.
+- **The 1** feels like rest.
+
+**Watch the guitar's left hand.** Even if you can't name the shape, you can see it move. A big
+change of shape is a new chord.
+
+**Think in numbers.** Most songs start on 1, go to 4 or 5, and hit 5 right before coming home.
+Remember a song as "1, 1, 4, 1, 1, 5, 1", and you can play it in any key.
+
+When you lose your place, don't stop. Vamp quietly on the 1 chord and listen until you hear home
+again.
+
+## Next
+
+[Reading guitar chords](../reading-guitar-chords/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Pick the 1, 4, and 5 chords in the menu. Their roots are the notes the bass plays.
+
+<NeckExplorer client:load root="G" start="1" />
+
+</Part>
+
+<Part name="Drill">
+
+<HearChange
+  client:load
+  changes={[
+    ['G', 'C'],
+    ['G', 'D'],
+    ['G', 'Em'],
+    ['C', 'D'],
+    ['D', 'G'],
+  ]}
+/>
+
+</Part>
+
+</Practice>
