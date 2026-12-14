@@ -1,0 +1,13 @@
+title: The G scale, melodic, up and down
+topic: melodic-g-scale
+order: 1
+kind: scale
+key: G
+moves: fixed
+scale: G major
+tempo: 70
+playtested: false
+about: Up from the open 3rd string to the open 5th string, then back down. Fingers, going up, are index, thumb, index, thumb, middle, index, middle, thumb. Let every note ring.
+tex: |
+  :8 0.3{lr} 7.4{lr} 0.2{lr} 5.3{lr} 0.1{lr} 5.2{lr} 4.1{lr} 0.5{lr} |
+  4.1{lr} 5.2{lr} 0.1{lr} 5.3{lr} 0.2{lr} 7.4{lr} :4 0.3

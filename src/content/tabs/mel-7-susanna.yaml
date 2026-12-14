@@ -1,0 +1,20 @@
+title: '"Oh! Susanna", melodic style'
+topic: melodic-tune
+order: 1
+kind: solo
+key: G
+moves: fixed
+scale: G major
+tempo: 90
+playtested: false
+about: The same two lines as the Scruggs page, now melodic. Every note is a melody note, with no filler. No two notes in a row share a string. The two Ds in bar 1 are on different strings, and so are the two Bs in bar 3.
+tex: |
+  \ac :4 0.3 7.4 |
+  0.2 0.1 3.2 2.1 |
+  3.2 4.3 5.4 2.3 |
+  0.2 4.3 7.4 0.3 |
+  :2 7.4 :4 0.3 7.4 |
+  0.2 0.1 3.2 2.1 |
+  3.2 4.3 5.4 2.3 |
+  0.2 4.3 7.4 2.3 |
+  :1 5.4

@@ -1,0 +1,68 @@
+---
+title: Fiddle-style phrases
+summary: Runs and turns made from the melodic G scale, the building blocks of fiddle tunes.
+module: 13
+order: 5
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import MelodicPath from '../../components/MelodicPath';
+import ScaleWays from '../../components/ScaleWays';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The G scale, melodic](../melodic-g-scale/).
+
+## The idea
+
+Fiddle tunes are built from a few kinds of phrases, over and over:
+
+- **Runs:** straight up or down the scale. Very often down to the root at the end of a phrase.
+- **Turns:** up a few notes, then back down, or the reverse.
+- **Arpeggios:** the chord's notes one at a time, like G, B, D, G.
+
+On banjo, every one of these comes from the melodic scale you already know. You don't need new
+fingerings, only new orders.
+
+Learn the two phrases here until they are smooth. Then try your own: start anywhere in the scale,
+change direction, and end on G. Keep the melodic rule, and they will ring.
+
+A good next step is a real fiddle tune in G that you can hum. Find its melody notes on the melodic
+scale first, then play them in order.
+
+## Next
+
+[A tune, melodic style](../melodic-tune/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<ScaleWays client:load start="melodic" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="mel-5-run-down" />
+<TopicTab id="mel-6-turn" />
+
+</Part>
+
+<Part name="Drill">
+
+<MelodicPath client:load />
+
+</Part>
+
+</Practice>

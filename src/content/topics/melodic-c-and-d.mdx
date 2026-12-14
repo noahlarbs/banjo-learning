@@ -1,0 +1,73 @@
+---
+title: C and D scales, melodic
+summary: The same rule in two more keys, reaching higher up the neck.
+module: 13
+order: 4
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import MelodicPath from '../../components/MelodicPath';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The G scale, melodic](../melodic-g-scale/). [Keys and their sharps](../keys-and-signatures/): C has
+no sharps, and D has F# and C#.
+
+## The idea
+
+Fiddle tunes come in G, C, D, and A. The melodic rule is the same in every key, but the notes
+change, so the places change too.
+
+**The C scale** starts on the 3rd string at fret 5, and climbs to C at fret 10 on the 1st string.
+The open 1st and 5th strings, D and G, are both in C major, so they still ring.
+
+**The D scale** starts on the open 1st string. It needs F# and C#, and it reaches up to fret 12 on
+the 5th string for the top D. Remember, tab counts the 5th string from the main nut. Fret 12 is only
+7 frets above where the 5th string starts.
+
+Up the neck, the frets get closer together, so the stretches are easier than they look.
+
+The open 5th string (G) is in C major and D major, but it is not in every key. In A, for example,
+you would raise it with a capo or a spike.
+
+## Next
+
+[Fiddle-style phrases](../melodic-phrases/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The C major scale. Every note on it is a place the melodic C scale can use.
+
+<NeckExplorer client:load root="C" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="mel-3-c-scale" />
+<TopicTab id="mel-4-d-scale" />
+
+</Part>
+
+<Part name="Drill">
+
+<MelodicPath client:load />
+
+</Part>
+
+</Practice>

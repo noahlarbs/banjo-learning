@@ -1,0 +1,13 @@
+title: 'G scale: single-string'
+topic: one-scale-three-ways
+order: 3
+kind: scale
+key: G
+moves: shift
+scale: G major
+tempo: 80
+playtested: false
+about: The same eight notes in a closed box from fret 4 to fret 8. Thumb and index take turns. No open strings, so this box slides to any key.
+tex: |
+  :8 5.4 7.4 4.3 5.3 7.3 5.2 7.2 8.2 |
+  :1 8.2

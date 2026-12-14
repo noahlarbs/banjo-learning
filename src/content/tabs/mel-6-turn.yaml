@@ -1,0 +1,13 @@
+title: Up, turn, and back
+topic: melodic-phrases
+order: 2
+kind: lick
+key: G
+moves: fixed
+scale: G major
+tempo: 80
+playtested: false
+about: Up five notes, turn around at D, and come back down to G. Then a short climb that lands on G. A fiddle-style phrase made only from the melodic G scale.
+tex: |
+  :8 0.3{lr} 7.4{lr} 0.2{lr} 5.3{lr} 0.1{lr} 5.3{lr} 0.2{lr} 7.4{lr} |
+  0.3{lr} 7.4{lr} 0.2{lr} 0.1{lr} :2 0.3

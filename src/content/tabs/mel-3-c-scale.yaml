@@ -1,0 +1,13 @@
+title: The C scale, melodic
+topic: melodic-c-and-d
+order: 1
+kind: scale
+key: C
+moves: fixed
+scale: C major
+tempo: 70
+playtested: false
+about: C up to C, then back down. It starts on the 3rd string at fret 5 and reaches up to fret 12 on the 2nd string for B. The open 1st and 5th strings, D and G, are in the C scale, so they fit.
+tex: |
+  :8 5.3{lr} 0.1{lr} 5.2{lr} 3.1{lr} 0.5{lr} 7.1{lr} 12.2{lr} 10.1{lr} |
+  12.2{lr} 7.1{lr} 0.5{lr} 3.1{lr} 5.2{lr} 0.1{lr} :4 5.3

@@ -1,0 +1,75 @@
+---
+title: One scale, three ways
+summary: The same G scale near the nut, melodic, and single-string. See the paths on the neck, and hear why they sound different.
+module: 13
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import MelodicPath from '../../components/MelodicPath';
+import ScaleWays from '../../components/ScaleWays';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[One note per string](../one-note-per-string/). [Melody inside the roll](../melody-inside-the-roll/).
+
+## The idea
+
+The three right-hand styles of bluegrass banjo are three answers to one question: **how do you play
+a melody?** The clearest way to see the difference is to play one G scale all three ways.
+
+| Style         | Where the notes go                          | How it sounds                  |
+| ------------- | ------------------------------------------- | ------------------------------ |
+| Near the nut  | open strings and low frets, inside rolls    | bright, full, bouncy           |
+| Melodic       | every next note on a new string             | smooth, ringing                |
+| Single-string | a closed box, often two notes on one string | clean, like a fiddle or guitar |
+
+Open the neck view. It draws each scale as a **numbered path**, 1 to 8.
+
+- **Near the nut,** the path climbs the strings in order, staying near fret 0.
+- **Melodic,** the path **zigzags**: it jumps between strings on every note, and reaches up to fret 7
+  for some notes.
+- **Single-string,** the path stays inside one small box, frets 4 to 8.
+
+Then press **Play it**, with **Let it ring** on and off. Melodic sounds smooth because each note
+keeps ringing under the next. Single-string sounds clean because each note stops the last.
+
+None of these is better. Most players mix all three, even in one solo.
+
+## Next
+
+[The G scale, melodic](../melodic-g-scale/), in detail.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<ScaleWays client:load />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="ways-1-near-the-nut" />
+<TopicTab id="ways-2-melodic" />
+<TopicTab id="ways-3-single-string" />
+
+</Part>
+
+<Part name="Drill">
+
+<MelodicPath client:load />
+
+</Part>
+
+</Practice>

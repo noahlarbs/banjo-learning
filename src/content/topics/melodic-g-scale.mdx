@@ -1,0 +1,74 @@
+---
+title: The G scale, melodic
+summary: The eight notes, where each one goes, and which finger picks it.
+module: 13
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import MelodicPath from '../../components/MelodicPath';
+import ScaleWays from '../../components/ScaleWays';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[One scale, three ways](../one-scale-three-ways/).
+
+## The idea
+
+Here is the melodic G scale, note by note. The trick on each line is the same: put the note on a
+string that is **not** the one you just played.
+
+| Note | Where           | Finger | Why there                |
+| ---- | --------------- | ------ | ------------------------ |
+| G    | 3rd string open | I      | start                    |
+| A    | 4th string, 7   | T      | not the 3rd string again |
+| B    | 2nd string open | I      | an open string, it rings |
+| C    | 3rd string, 5   | T      | not the 2nd string again |
+| D    | 1st string open | M      | an open string, it rings |
+| E    | 2nd string, 5   | I      | not the 1st string again |
+| F#   | 1st string, 4   | M      | back to the 1st string   |
+| G    | 5th string open | T      | the short string, high G |
+
+Notice how the fingers fall: **index, thumb, index, thumb, middle, index, middle, thumb.** No finger
+plays twice in a row, just like a roll.
+
+The hardest part is the left hand. A, C, and E need you to reach up the neck while open strings
+ring. Hold each fretted note down until the next fretted note, so it keeps ringing.
+
+Practice slowly, and let everything ring. If the scale sounds choppy, a finger is lifting too soon.
+
+## Next
+
+[C and D scales, melodic](../melodic-c-and-d/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<ScaleWays client:load start="melodic" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="mel-2-g-scale" />
+
+</Part>
+
+<Part name="Drill">
+
+<MelodicPath client:load />
+
+</Part>
+
+</Practice>
