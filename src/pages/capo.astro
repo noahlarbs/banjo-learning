@@ -1,0 +1,15 @@
+---
+import CapoHelper from '../components/CapoHelper';
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/url';
+---
+
+<Base title="Capo helper · Banjo catalog">
+  <h1>Capo helper</h1>
+  <p>
+    Pick the key of the song. It tells you which chord shapes to play, where the capo goes, and
+    where to put the 5th string. See <a href={withBase('finding-the-key/')}>Finding the key</a> for
+    why.
+  </p>
+  <CapoHelper client:load />
+</Base>

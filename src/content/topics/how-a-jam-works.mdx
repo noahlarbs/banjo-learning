@@ -1,0 +1,82 @@
+---
+title: How a jam works
+summary: Who starts the song, how solos get passed, and how to fit in without getting in the way.
+module: 20
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FollowChanges from '../../components/FollowChanges';
+import NeckExplorer from '../../components/NeckExplorer';
+
+<Read>
+
+## You need
+
+Some backup: a [vamp](../the-vamp/) or [rolling backup](../rolling-backup-g/). [Kickoffs](../kickoffs/)
+and [endings](../tags-and-endings/).
+
+## The idea
+
+A **jam** is a group of players, often in a circle, taking turns choosing songs. Most bluegrass jams
+follow the same unwritten rules.
+
+### One song, start to finish
+
+1. **Someone calls the song and the key.** Often it goes around the circle, so everyone gets a turn.
+2. **The caller kicks it off,** or nods to someone else to do it.
+3. **Verses are sung. Between them, solos.** The caller passes each solo with a nod or a look. Each
+   soloist plays the verse or chorus once.
+4. **Everyone else backs up,** quietly, under the singer and under each solo.
+5. **The caller ends it.** Watch them for the "last time" signal: a raised foot, a lifted neck, or
+   just "last time!"
+
+### Fitting in
+
+- **Play quieter than the lead.** The banjo is loud, and its sound goes straight out the front. Under
+  someone else's solo, a [vamp](../the-vamp/) is often best.
+- **Don't fill every gap.** One player filling is plenty. Take turns.
+- **If you don't know the song,** vamp along quietly, or sit it out and listen. That is normal.
+- **If you get a solo you can't play,** shake your head or say "pass". Nobody minds.
+- **Tune before the song,** not during someone else's turn.
+- **Watch the caller.** They set the speed, pass the solos, and end the song.
+
+Jams differ. Some are slow and friendly to beginners, others are fast. Listen for a song or two
+before you join in.
+
+## Next
+
+[Finding the key](../finding-the-key/): what to do when someone calls a song in A.
+
+## More to study
+
+- [Jam etiquette (NC State Wolfpack Pickers)](https://wolfpackpickers.wordpress.ncsu.edu/jam-etiquette)
+- [Bluegrass jamming pointers (Kansas Prairie Pickers)](https://www.kansas.gov/kppa/p6d_bluegrass_jamming_pointers.htm)
+- [Bluegrass jamming protocol and etiquette (ArtistWorks)](https://my.artistworks.com/blog/bluegrass-jamming-protocol-etiquette)
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+Most jam songs use the 1, 4, and 5 chords. Pick each one in the menu.
+
+<NeckExplorer client:load root="G" start="1" />
+
+</Part>
+
+<Part name="Drill">
+
+Practice following a song you don't know. Listen, and tap the chord in each bar.
+
+<FollowChanges client:load chords={['G', 'C', 'D']} />
+
+</Part>
+
+</Practice>
