@@ -1,0 +1,70 @@
+---
+title: A second break, up the neck
+summary: Play the same melody an octave higher, inside the movable chord shapes. Now you have two breaks for one tune.
+module: 22
+order: 5
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindMelody from '../../components/FindMelody.astro';
+import ShapeNeck from '../../components/ShapeNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[A break of your own](../your-own-break/). [Three movable shapes](../three-movable-shapes/).
+[Scruggs style up the neck](../scruggs-up-the-neck/).
+
+## The idea
+
+In a jam, you may take two breaks on the same tune. The second one sounds fresh if you move it up
+the neck. The steps are the same. Only the place changes.
+
+1. **Move the melody up an octave.** An **octave** is the same note, 12 frets higher. The open 4th
+   string D becomes the 3rd string, fret 7. The open 3rd string G becomes the 2nd string, fret 8.
+2. **Find a shape for each chord near those notes.** Here, G is the D shape around fret 8. C is the
+   F shape at fret 10. D is the F shape at fret 12.
+3. **Roll inside the shape.** The fillers come from the shape you are holding. The open 5th string
+   is G, so it fits the G and C chords anywhere on the neck.
+
+The melody now sits on the top strings, and the roll rings below it. It is the same tune, but
+brighter.
+
+## Next
+
+This is the end of module 22. Module 23, Improvising, makes up new lines over the chords.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The F and D shapes. Slide them to fret 10 and fret 8 to find C and G.
+
+<ShapeNeck client:load only={['f', 'd']} />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="grace-5-up-the-neck" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindMelody ids={['grace-5-up-the-neck']} />
+
+</Part>
+
+</Practice>

@@ -1,0 +1,21 @@
+title: 'Step 4: the full break'
+topic: plugging-in-licks
+order: 1
+kind: solo
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, G, G, C, G, G, G, D]
+tempo: 80
+playtested: false
+about: Step 3 with licks plugged in. Bars 2 and 6 slide into the B, so it lands just after the beat. The last bar ends with a pinch instead of a full roll, to finish the line.
+tex: |
+  \ts 3 4 \ac :8 0.4{ac} 0.1 |
+  0.3{ac} 0.2 0.1 0.5 0.2{ac} 0.3{ac} |
+  2.3{sl} 4.3{ac} 0.1 0.2 2.3{ac} 0.1 |
+  0.3{ac} 1.2 2.1 1.2 2.4{ac} 2.1 |
+  0.4{ac} 0.2 0.1 0.2 0.4{ac} 0.1 |
+  0.3{ac} 0.2 0.1 0.5 0.2{ac} 0.3{ac} |
+  2.3{sl} 4.3{ac} 0.1 0.2 2.3{ac} 0.1 |
+  3.2{ac} 4.1 2.3 4.1 :4 (0.4 4.1)

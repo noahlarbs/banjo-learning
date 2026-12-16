@@ -1,0 +1,71 @@
+---
+title: The skeleton of a solo
+summary: Before any rolls, find the melody notes that matter most. They are the frame a break hangs on.
+module: 22
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Finding a tune by ear](../finding-a-tune-by-ear/). [Chord notes and passing notes](../chord-notes-and-passing-notes/).
+
+## The idea
+
+A **break** is a solo: your turn to play the tune. On banjo, a break is the melody with rolls
+around it. This module builds one from scratch, in four steps, on "Amazing Grace".
+
+Step 1 is the plain melody, with the chord for each bar. "Amazing Grace" is in **3/4 time**: three
+beats in a bar, counted 1 2 3. The first note, D, is a **pickup**: it comes before bar 1.
+
+Step 2 is the **skeleton**. Keep only the melody note on beat 1 of each bar, and hold it. These are
+the notes the listener hangs on. If your break hits them on time, it sounds like the tune, even if
+everything between them changes.
+
+Look at the colors. Every skeleton note is red: a chord note. That is common. Strong beats tend to
+land on chord notes, and passing notes fill the weak beats. It is good news for the next step,
+because a roll over the chord already holds the chord notes.
+
+How to find a skeleton for any tune:
+
+1. Learn the melody, and write the chord over each bar.
+2. Circle the note on beat 1 of each bar.
+3. If a bar has a long note, it is part of the skeleton too.
+
+## Next
+
+[Choosing rolls for a melody](../choosing-rolls/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The G chord. Its notes are the chord notes for most of this tune. Pick the 4 chord to see C, and
+the 5 chord to see D.
+
+<NeckExplorer client:load root="G" start="1" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="grace-1-melody" />
+<TopicTab id="grace-2-skeleton" />
+
+</Part>
+
+</Practice>

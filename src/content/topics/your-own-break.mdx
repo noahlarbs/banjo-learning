@@ -1,0 +1,63 @@
+---
+title: A break of your own
+summary: The four steps as a checklist. Use it to build a break for any tune you can hum.
+module: 22
+order: 4
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindMelody from '../../components/FindMelody.astro';
+import MelodyHunter from '../../components/MelodyHunter';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Plugging in licks](../plugging-in-licks/).
+
+## The idea
+
+Here are the four steps from this module, as a list you can use on any tune:
+
+1. **Melody.** Find it by ear, one note at a time. Write the chord over each bar.
+2. **Skeleton.** Mark the note on beat 1 of each bar, and any long notes.
+3. **Rolls.** Put each melody note on a string, with the finger that owns it. Fill the rest of each
+   bar with chord notes. Don't use one finger twice in a row.
+4. **Licks.** Swap in slides, hammer-ons, and known licks. Keep the skeleton notes on their beats.
+
+The tab is "Twinkle, Twinkle" built this way, in 4/4. A bar of 4/4 holds eight eighth notes. Here,
+each melody note takes the first of a pair, and a filler takes the second. Over C, the filler is
+often the open 5th string or the 2nd string, fret 1. Both fit.
+
+Now try it on your own tune. Use the drill to find the melody first. Then go step by step. Write it
+down as you go. A break you built yourself is easier to remember than one you read.
+
+## Next
+
+[A second break, up the neck](../second-break/).
+
+</Read>
+
+<Practice>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="twinkle-break" />
+
+</Part>
+
+<Part name="Drill">
+
+<MelodyHunter client:load phrase="twinkle" />
+
+<FindMelody ids={['twinkle-break']} />
+
+</Part>
+
+</Practice>

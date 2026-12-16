@@ -1,0 +1,68 @@
+---
+title: Plugging in licks
+summary: Swap a plain roll for a lick that holds the same melody note. This is what makes a break sound like banjo.
+module: 22
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindMelody from '../../components/FindMelody.astro';
+import HearMove from '../../components/HearMove';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Choosing rolls for a melody](../choosing-rolls/). [The classic G licks](../scruggs-g-licks/).
+[Slides](../slides/).
+
+## The idea
+
+Step 4 is the full break. A **lick** is a short phrase you know by heart. Many licks hold a melody
+note in a known spot. So you can trade a plain roll for a lick, as long as the melody note still
+lands where it should.
+
+What can change, and what cannot:
+
+- **Keep:** the skeleton notes, on their beats. They make it the tune.
+- **Change:** the fillers, the rolls, and small moves like slides and hammer-ons.
+
+In this break, bars 2 and 6 start with a **slide** from fret 2 to fret 4 on the 3rd string. That is
+A sliding up to B. The B still comes, just one eighth note late. A melody note a little after the
+beat is a classic bluegrass sound.
+
+The last bar ends with a **pinch**: two strings picked at once. A pinch is the usual way to end a
+line.
+
+Try your own swaps. Each time, play the melody alone first, then check it is still there in the
+break. If you cannot hear it, the lick hid it.
+
+## Next
+
+[A break of your own](../your-own-break/).
+
+</Read>
+
+<Practice>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="grace-4-break" />
+
+</Part>
+
+<Part name="Drill">
+
+<HearMove client:load moves={['slide', 'hammer']} />
+
+<FindMelody ids={['grace-4-break']} />
+
+</Part>
+
+</Practice>

@@ -1,0 +1,21 @@
+title: '"Amazing Grace", up the neck'
+topic: second-break
+order: 1
+kind: solo
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, G, G, C, G, G, G, D]
+tempo: 80
+playtested: false
+about: The same melody an octave higher. G is the D shape around fret 8. C is the F shape at fret 10. The last D is the F shape at fret 12. The open 5th string rings over the top.
+tex: |
+  \ts 3 4 \ac :8 7.3{ac} 9.1 |
+  8.2{ac} 0.5 9.1 7.3 9.1{ac} 8.2{ac} |
+  9.1{ac} 0.5 8.2 0.5 10.2{ac} 9.1 |
+  8.2{ac} 10.1 0.5 10.1 9.3{ac} 10.1 |
+  7.3{ac} 8.2 9.1 8.2 7.3{ac} 9.1 |
+  8.2{ac} 0.5 9.1 7.3 9.1{ac} 8.2{ac} |
+  9.1{ac} 0.5 8.2 0.5 10.2{ac} 0.5 |
+  12.1{ac} 10.2 11.3 10.2 :4 (11.3 12.1)
