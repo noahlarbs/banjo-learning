@@ -1,0 +1,16 @@
+title: '"Twinkle, Twinkle", with fills in the long notes'
+topic: melody-and-rhythm
+order: 2
+kind: fill
+key: G
+moves: fixed
+scale: G major
+melody: true
+tempo: 90
+playtested: false
+about: Bars 2 and 4 end on a long note. Here the melody note is short, and two fill notes take the rest of its time. The first fill leads on to the next line. The last one comes down to rest on G.
+tex: |
+  :4 0.3{ac} 0.3{ac} 0.1{ac} 0.1{ac} |
+  2.1{ac} 2.1{ac} 0.1{ac} :8 0.2 0.3 |
+  :4 1.2{ac} 1.2{ac} 0.2{ac} 0.2{ac} |
+  2.3{ac} 2.3{ac} 0.3{ac} :8 0.2 0.3

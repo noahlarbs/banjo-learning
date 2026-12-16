@@ -1,0 +1,75 @@
+---
+title: Chord notes and passing notes
+summary: Most melody notes are in the chord under them. The others pass between chord notes.
+module: 21
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import MelodyHunter from '../../components/MelodyHunter';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Finding a tune by ear](../finding-a-tune-by-ear/). [Building triads](../building-triads/): a chord's
+notes are its 1, 3, and 5.
+
+## The idea
+
+Sing a melody over its chords, and you will notice something: **most melody notes are in the chord
+of their bar.** Over G, the melody leans on G, B, and D. Over D, it leans on D, F#, and A.
+
+Those are **chord notes**. The others are **passing notes**: they pass between chord notes, usually
+by a single step. In G, the passing notes over a G chord are A, C, E, and F#.
+
+The tabs on this page color each melody note:
+
+- **Red:** a chord note. It fits the chord under it.
+- **Blue:** a passing note. It leads from one chord note to the next.
+
+This matters for everything that comes later:
+
+- **Finding a melody** is faster: try the chord notes first.
+- **Building a solo** starts from the chord notes, because a roll over the chord already holds them.
+- **Improvising** works when you land on chord notes, and use passing notes to get between them.
+
+## Next
+
+[The shape of a melody](../shape-of-a-melody/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The G chord. Its notes are the chord notes over G. Pick the 4 and 5 chords to see C and D.
+
+<NeckExplorer client:load root="G" start="1" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="chordnotes-1-susanna" />
+<TopicTab id="chordnotes-2-twinkle" />
+
+</Part>
+
+<Part name="Drill">
+
+<MelodyHunter client:load phrase="susanna" />
+
+</Part>
+
+</Practice>

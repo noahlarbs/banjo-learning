@@ -1,0 +1,80 @@
+---
+title: Finding a tune by ear
+summary: Sing it, find the first note, then each next note. One finger, no rolls.
+module: 21
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import MelodyHunter from '../../components/MelodyHunter';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The major scale](../the-major-scale/): the notes of G. [Note names](../note-names/).
+
+## The idea
+
+Every solo starts with the **melody**: the tune you could sing or hum. If you can't find the melody,
+you can only play licks. So the first skill of making music is finding a tune by ear.
+
+How to do it, one note at a time:
+
+1. **Sing the tune** until you know it well. Slowly.
+2. **Find the first note.** Many songs in G start on G, B, or D. Try those first.
+3. **For each next note, ask two questions.** Does it go **up or down**? Is it a **step** (the next
+   note in the scale) or a **jump**?
+4. **Use one finger and no rolls.** Just pick each note and listen. When a note is wrong, you will
+   hear it. Move up or down a fret until it is right.
+
+Stay near the nut, in the G scale. Most melodies in G use only its seven notes.
+
+This is slow at first, and that's fine. The more tunes you find, the faster your ear guesses the
+next note. Many great players say this is how they learned to play anything.
+
+## Next
+
+[Chord notes and passing notes](../chord-notes-and-passing-notes/): why the melody often sits right
+on the chord.
+
+## More to study
+
+- [Getting away from memorizing, by Pete Wernick (Deering)](https://blog.deeringbanjos.com/getting-away-from-memorization)
+- [Learning to play what you hear (Deering)](https://blog.deeringbanjos.com/making-the-leap-learning-to-play-what-you-hear-on-banjo)
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The G major scale. Melodies in G use these notes.
+
+<NeckExplorer client:load root="G" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="ear-1-twinkle" />
+<TopicTab id="ear-2-grace" />
+
+</Part>
+
+<Part name="Drill">
+
+<MelodyHunter client:load phrase="twinkle" />
+
+</Part>
+
+</Practice>

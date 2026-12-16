@@ -1,0 +1,20 @@
+title: '"Amazing Grace", with fills in the long notes'
+topic: melody-and-rhythm
+order: 1
+kind: fill
+key: G
+moves: fixed
+scale: G major
+melody: true
+tempo: 80
+playtested: false
+about: The melody notes are marked. Where the melody holds a long note, at the end of each line, short fills take the extra beats. Play "Melody only" to hear the long notes, then "Everything" to hear the fills.
+tex: |
+  \ts 3 4 \ac :4 0.4{ac} |
+  :2 0.3{ac} :8 0.2{ac} 0.3{ac} |
+  :2 0.2{ac} :4 2.3{ac} |
+  :2 0.3{ac} :4 2.4{ac} |
+  :4 0.4{ac} :8 0.3 0.2 :4 0.4{ac} |
+  :2 0.3{ac} :8 0.2{ac} 0.3{ac} |
+  :2 0.2{ac} :4 2.3{ac} |
+  :4 0.1{ac} :8 0.2 0.3 2.3 0.3

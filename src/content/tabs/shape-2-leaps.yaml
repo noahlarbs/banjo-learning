@@ -1,0 +1,19 @@
+title: 'Leaps: "Amazing Grace"'
+topic: shape-of-a-melody
+order: 2
+kind: lick
+key: G
+moves: fixed
+scale: G major
+tempo: 80
+playtested: false
+about: Two lines. This melody leaps. D up to G is a 4th, and the second line climbs to a high D at the end, the high point of the phrase. The first line comes to rest on D. The second line ends up high, so the song keeps going.
+tex: |
+  \ts 3 4 \ac :4 0.4 |
+  :2 0.3 :8 0.2 0.3 |
+  :2 0.2 :4 2.3 |
+  :2 0.3 :4 2.4 |
+  :2 0.4 :4 0.4 |
+  :2 0.3 :8 0.2 0.3 |
+  :2 0.2 :4 2.3 |
+  :2 0.1 :4 r

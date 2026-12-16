@@ -1,0 +1,16 @@
+title: '"Amazing Grace", the first line'
+topic: finding-a-tune-by-ear
+order: 2
+kind: lick
+key: G
+moves: fixed
+scale: G major
+tempo: 80
+playtested: false
+about: '"A-ma-zing grace, how sweet the sound." A waltz, three beats in a bar, with a one-note pickup on the low D. The melody jumps up from D to G, then comes back down.'
+tex: |
+  \ts 3 4 \ac :4 0.4 |
+  :2 0.3 :8 0.2 0.3 |
+  :2 0.2 :4 2.3 |
+  :2 0.3 :4 2.4 |
+  :2 0.4 :4 r

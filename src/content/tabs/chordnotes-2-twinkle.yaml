@@ -1,0 +1,17 @@
+title: '"Twinkle, Twinkle", chord notes and passing notes'
+topic: chord-notes-and-passing-notes
+order: 2
+kind: lick
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, C, G, D]
+tempo: 90
+playtested: false
+about: One chord per bar, G, C, G, D. Bar 1 is all chord notes. In the other bars, the melody leans on a chord note and steps off it to a passing note, or the other way around.
+tex: |
+  :4 0.3{ac} 0.3{ac} 0.1{ac} 0.1{ac} |
+  2.1{ac} 2.1{ac} :2 0.1{ac} |
+  :4 1.2{ac} 1.2{ac} 0.2{ac} 0.2{ac} |
+  2.3{ac} 2.3{ac} :2 0.3{ac}

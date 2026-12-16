@@ -20,6 +20,13 @@ const { tab, followKey = false } = Astro.props;
   {!tab.playtested && <p class="untested">Not played yet</p>}
   <p>{tab.about}</p>
   {tab.chords && <p>Chord shapes, one for each bar: {tab.chords.join(', ')}</p>}
+  {tab.chart && (
+    <p class="chart-key">
+      Chords, one for each bar: {tab.chart.join(', ')}. Melody notes in{' '}
+      <span class="chord-note">red</span> are in the chord. Notes in{' '}
+      <span class="passing-note">blue</span> are passing notes.
+    </p>
+  )}
   <p class="moved" data-moved aria-live="polite"></p>
   <div class="controls">
     <button type="button" disabled>
@@ -97,6 +104,14 @@ const { tab, followKey = false } = Astro.props;
   }
   .moved:empty {
     display: none;
+  }
+  .chart-key .chord-note {
+    color: #b3261e;
+    font-weight: 700;
+  }
+  .chart-key .passing-note {
+    color: #1d5fa8;
+    font-weight: 700;
   }
   .tab .melody-controls {
     display: flex;

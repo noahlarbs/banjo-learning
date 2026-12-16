@@ -1,7 +1,7 @@
 import { effect } from '@preact/signals';
 import { AlphaTabApi, NotationElement, PlayerMode, midi, model, synth } from '@coderline/alphatab';
 import { currentKey, startKey } from '../key';
-import { layerTex, type Layer } from '../tabs/melody';
+import { isChordNote, layerTex, type Layer } from '../tabs/melody';
 import { planMove } from '../tabs/move';
 import { banjoString, notes, readScore } from '../tabs/score';
 import type { Tab } from '../tabs/schema';
@@ -11,6 +11,8 @@ import { fixFifthString } from './fifthString';
 const INK = '#0a1540';
 /** Melody notes, when "Show the melody" is on. Dark red stands out from the navy ink. */
 const MELODY = '#b3261e';
+/** Melody notes outside their bar's chord, in tabs with a chord chart. */
+const PASSING = '#1d5fa8';
 
 /** Stops the one tab that can make sound, and frees its audio. Phones only allow a few. */
 let releaseActive: (() => void) | undefined;
@@ -106,19 +108,25 @@ export function setUpPlayer(root: HTMLElement): void {
     const score = readScore({ ...tab, tex: layerTex(tab.tex, layer) });
     const all = notes(score);
     let colored = 0;
+    let passing = 0;
     if (showMelody?.checked) {
       for (const note of all) {
         if (note.accentuated === model.AccentuationType.None) continue;
+        // With a chord chart, notes outside their bar's chord are passing notes, in blue.
+        const chord = tab.chart?.[note.beat.voice.bar.index];
+        const isPassing = chord !== undefined && !isChordNote(chord, banjoString(note), note.fret);
         note.style = new model.NoteStyle();
         note.style.colors.set(
           model.NoteSubElement.GuitarTabFretNumber,
-          model.Color.fromJson(MELODY),
+          model.Color.fromJson(isPassing ? PASSING : MELODY),
         );
         colored++;
+        if (isPassing) passing++;
       }
     }
-    // The browser tests read how many melody notes are shown in red.
+    // The browser tests read how many melody notes are colored, and how many are passing notes.
     if (layerPick) root.dataset.melodyShown = String(colored);
+    if (tab.chart) root.dataset.passingShown = String(passing);
     root.dataset.layer = layer;
     const move = planMove(
       tab,

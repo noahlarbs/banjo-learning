@@ -1,0 +1,73 @@
+---
+title: Melody and rhythm
+summary: Long notes and short notes. The long ones are where your fills go.
+module: 21
+order: 4
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import MelodyHunter from '../../components/MelodyHunter';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The shape of a melody](../shape-of-a-melody/). [Where fills go](../where-fills-go/). [The beat and
+counting](../beat-and-counting/).
+
+## The idea
+
+A melody is not only which notes, but **how long** each one lasts. Sing "Amazing Grace", and you
+hold "grace" and "sound" much longer than "a-ma-zing".
+
+On a banjo, a long note has a problem: the sound dies away fast. Singers and fiddlers can hold a
+note. A banjo can't. So banjo players **fill long notes**:
+
+- **Keep the roll going** under the long note, as in [Scruggs style](../melody-inside-the-roll/).
+- **Play a short fill** in the extra beats, as in [where fills go](../where-fills-go/).
+
+Either way, the melody note comes first, on the beat. The filler notes come after it.
+
+So when you learn a melody, notice the **long notes**. They usually come at the end of a line. Those
+are the gaps where your rolls and fills will go when you build a solo in the next module.
+
+Try the tabs with **Melody only**, then **Everything**. In "Melody only", you hear the long notes.
+In "Everything", you hear the fills take their place.
+
+## Next
+
+This is the end of module 21. Module 22, Building solos, turns a melody into a full banjo break.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<NeckExplorer client:load root="G" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="rhythm-melody-1-grace" />
+<TopicTab id="rhythm-melody-2-twinkle" />
+
+</Part>
+
+<Part name="Drill">
+
+<MelodyHunter client:load phrase="twinkle" />
+
+</Part>
+
+</Practice>
