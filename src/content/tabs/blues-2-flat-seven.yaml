@@ -1,0 +1,12 @@
+title: The b7 pull-off
+topic: blues-notes
+order: 2
+kind: lick
+key: G
+moves: fixed
+tempo: 80
+playtested: false
+about: The 1st string, fret 3, is F, the b7 of G. Pull off from it to the open D. Bar 2 ends with the same move an octave lower, on the 4th string.
+tex: |
+  :8 3.1{h} 0.1 0.2 0.3 3.1{h} 0.1 0.2 0.3 |
+  3.3{sl} 4.3 0.3 3.4{h} 0.4 r :4 r

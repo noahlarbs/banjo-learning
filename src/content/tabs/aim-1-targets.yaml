@@ -1,0 +1,17 @@
+title: Chord notes only
+topic: aim-for-chord-notes
+order: 1
+kind: exercise
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, C, G, D]
+tempo: 80
+playtested: false
+about: One note a beat, and every note is in the chord of its bar. All red. It sounds plain, but it never sounds wrong.
+tex: |
+  :4 0.3{ac} 0.2{ac} 3.2{ac} 0.2{ac} |
+  1.2{ac} 2.1{ac} 1.2{ac} 0.3{ac} |
+  0.2{ac} 0.3{ac} 0.2{ac} 3.2{ac} |
+  4.1{ac} 0.1{ac} 2.3{ac} 0.1{ac}

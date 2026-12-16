@@ -1,0 +1,17 @@
+title: The 6 over G and D
+topic: the-six
+order: 1
+kind: lick
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, G, D, G]
+tempo: 80
+playtested: false
+about: Over G, the 6 is E (1st string, fret 2). Over D, the 6 is B (open 2nd string). The player shows the 6 in blue, because it is not in the triad. But it is not passing here. It is a color you can lean on, and it ends the lick.
+tex: |
+  :8 0.3{ac} 0.2{ac} 2.1{ac} 0.1{ac} 0.2{ac} 2.1{ac} 0.1{ac} 0.2{ac} |
+  0.1{ac} 2.1{ac} 0.1{ac} 0.2{ac} :2 0.3{ac} |
+  :8 4.1{ac} 0.2{ac} 2.3{ac} 0.2{ac} 4.1{ac} 0.2{ac} 0.1{ac} 0.2{ac} |
+  :2 0.3{ac} :4 (0.2{ac} 2.1{ac}) r

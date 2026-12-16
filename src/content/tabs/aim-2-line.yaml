@@ -1,0 +1,17 @@
+title: Chord notes on the beat, passing notes between
+topic: aim-for-chord-notes
+order: 2
+kind: lick
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, C, G, D]
+tempo: 80
+playtested: false
+about: Eighth notes now. Each bar starts on a chord note, and the blue passing notes walk between them. Bar 4 lands on F#, the 3 of D, right when the chord changes.
+tex: |
+  :8 0.3{ac} 2.3{ac} 0.2{ac} 1.2{ac} 3.2{ac} 1.2{ac} 0.2{ac} 2.3{ac} |
+  2.1{ac} 1.2{ac} 0.3{ac} 1.2{ac} 2.1{ac} 3.2{ac} 1.2{ac} 0.2{ac} |
+  0.2{ac} 0.3{ac} 0.2{ac} 3.2{ac} 2.1{ac} 0.1{ac} 0.2{ac} 2.3{ac} |
+  4.1{ac} 0.1{ac} 2.3{ac} 4.4{ac} :4 0.4{ac} r

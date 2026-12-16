@@ -1,0 +1,13 @@
+title: The b3 slide
+topic: blues-notes
+order: 1
+kind: lick
+key: G
+moves: fixed
+scale: G major blues
+tempo: 80
+playtested: false
+about: The 3rd string, fret 3, is Bb, the b3 of G. Slide it up one fret to B, the 3. In bar 2, the Bb pulls off to A instead. Both moves bend the b3 toward a note of the key.
+tex: |
+  :8 3.3{sl} 4.3 0.2 0.3 3.3{sl} 4.3 0.1 0.2 |
+  0.1 0.2 3.3{h} 2.3 0.3 2.4 :4 0.3
