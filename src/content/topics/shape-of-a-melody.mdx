@@ -1,0 +1,72 @@
+---
+title: The shape of a melody
+summary: Steps and leaps, high and low points, and where a phrase starts and ends.
+module: 21
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import MelodyHunter from '../../components/MelodyHunter';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Chord notes and passing notes](../chord-notes-and-passing-notes/). [Counting
+frets](../counting-frets/): intervals.
+
+## The idea
+
+Every melody has a shape. Seeing it helps you find, remember, and play it.
+
+**Steps and leaps.** A **step** moves to the next note in the scale. A **leap** jumps over notes, a
+3rd or more. Most melodies are mostly steps, with a few leaps for drama. Leaps usually land on chord
+notes.
+
+**High and low points.** Most phrases have one high point, often near the middle or the end. That is
+where the singer pushes. Find it, and you know where the phrase is going.
+
+**Where phrases start and end.** A **phrase** is one line of the song, about one breath long. Phrases
+often start on a chord note. The last phrase of a verse usually ends on the **root note** (G, in G).
+Phrases in the middle often end somewhere else, like A or D, which leaves you waiting for more.
+
+Compare the two tabs. "Oh! Susanna" moves mostly by steps. "Amazing Grace" leaps, and climbs to a
+high D at the end of its second line.
+
+## Next
+
+[Melody and rhythm](../melody-and-rhythm/): long notes, short notes, and where the gaps are.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+<NeckExplorer client:load root="G" start="major" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="shape-1-steps" />
+<TopicTab id="shape-2-leaps" />
+
+</Part>
+
+<Part name="Drill">
+
+<MelodyHunter client:load phrase="grace" />
+
+</Part>
+
+</Practice>

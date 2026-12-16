@@ -1,9 +1,19 @@
+import { Chord, Note } from 'tonal';
+import { pitchAt, type StringNumber } from '../music/tuning';
+
 /**
  * Melody tabs mark their melody notes with an accent: {ac} in alphaTex.
  * These helpers make the other two versions of such a tab: the melody alone, and the roll alone.
  */
 
 export type Layer = 'all' | 'melody' | 'roll';
+
+/** True when the note at this string and fret is in the chord, such as G or D7, in any octave. */
+export function isChordNote(chord: string, string: StringNumber, fret: number): boolean {
+  const chromas = Chord.get(chord).notes.map((n) => Note.chroma(n));
+  if (chromas.length === 0) throw new RangeError(`Unknown chord: ${chord}`);
+  return chromas.includes(pitchAt(string, fret) % 12);
+}
 
 /** Splits alphaTex into tokens, keeping a chord in brackets, and a note's {effects}, together. */
 export function tokens(tex: string): string[] {

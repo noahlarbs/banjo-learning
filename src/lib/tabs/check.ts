@@ -51,6 +51,15 @@ export function checkTab(tab: Tab): string[] {
     }
   }
   if (tab.chords) problems.push(...checkChords(tab.chords, bars(score)));
+  if (tab.chart) {
+    if (!tab.melody) problems.push('A chart is only for melody tabs.');
+    if (tab.chart.length !== bars(score).length) {
+      problems.push(`There are ${tab.chart.length} chart chords for ${bars(score).length} bars.`);
+    }
+    for (const name of tab.chart) {
+      if (Chord.get(name).empty) problems.push(`Unknown chord: ${name}`);
+    }
+  }
   return problems;
 }
 

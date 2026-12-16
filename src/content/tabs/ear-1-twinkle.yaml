@@ -1,0 +1,15 @@
+title: '"Twinkle, Twinkle", one note at a time'
+topic: finding-a-tune-by-ear
+order: 1
+kind: lick
+key: G
+moves: fixed
+scale: G major
+tempo: 90
+playtested: false
+about: 'The first two lines, one finger, no rolls. "Twin-kle, twin-kle, lit-tle star, how I won-der what you are." Every note is near the nut: G, D, and E on the 3rd and 1st strings, then C, B, and A on the 2nd and 3rd.'
+tex: |
+  :4 0.3 0.3 0.1 0.1 |
+  2.1 2.1 :2 0.1 |
+  :4 1.2 1.2 0.2 0.2 |
+  2.3 2.3 :2 0.3

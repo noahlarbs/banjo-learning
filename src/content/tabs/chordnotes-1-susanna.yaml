@@ -1,0 +1,18 @@
+title: '"Oh! Susanna", chord notes and passing notes'
+topic: chord-notes-and-passing-notes
+order: 1
+kind: lick
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, G, G, G, D]
+tempo: 90
+playtested: false
+about: The first line, with the chord under each bar. Red notes are in that bar's chord. Blue notes are not. They pass between chord notes, and each one is a single step from a red note.
+tex: |
+  \ac :4 0.3{ac} 2.3{ac} |
+  0.2{ac} 0.1{ac} 0.1{ac} 2.1{ac} |
+  0.1{ac} 0.2{ac} 0.3{ac} 2.3{ac} |
+  0.2{ac} 0.2{ac} 2.3{ac} 0.3{ac} |
+  :1 2.3{ac}

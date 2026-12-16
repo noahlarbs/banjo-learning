@@ -1,0 +1,16 @@
+title: 'Mostly steps: "Oh! Susanna"'
+topic: shape-of-a-melody
+order: 1
+kind: lick
+key: G
+moves: fixed
+scale: G major
+tempo: 90
+playtested: false
+about: This melody moves mostly by steps, to the next note in the scale. Its jumps are small, a 3rd at most, like B up to D in bar 1. It ends on A, which leaves you waiting for the next line.
+tex: |
+  \ac :4 0.3 2.3 |
+  0.2 0.1 0.1 2.1 |
+  0.1 0.2 0.3 2.3 |
+  0.2 0.2 2.3 0.3 |
+  :1 2.3

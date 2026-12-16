@@ -19,11 +19,11 @@ test('the home page lists playing with others by module, not by page', async ({ 
   });
   await expect(vampingRow).toContainText('4 pages');
   await expect(group.getByRole('link', { name: 'The vamp', exact: true })).toHaveCount(0);
-  // Modules with no pages yet are listed, but not linked.
+  // Modules with no pages yet are listed, but not linked. Ear training is the last one planned.
   const making = page.locator('.cards > li', {
     has: page.getByRole('heading', { name: 'Making music' }),
   });
-  await expect(making.locator('.coming', { hasText: '21. Melody' })).toBeVisible();
+  await expect(making.locator('.coming', { hasText: '25. Ear training' })).toBeVisible();
 });
 
 test('the module list opens only the module you are in', async ({ page }) => {
