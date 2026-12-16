@@ -1,0 +1,61 @@
+---
+title: Intervals by ear
+summary: Hear two notes and name the distance. Start with four, and link each one to a tune you know.
+module: 25
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import EarDrill from '../../components/EarDrill';
+
+<Read>
+
+## You need
+
+[Counting frets](../counting-frets/). [Major and minor thirds](../major-and-minor-thirds/).
+
+## The idea
+
+This module is optional. It trains your ear in short drills, a few minutes a day.
+
+An **interval** is the distance between two notes. To hear one, it helps to tie it to the start of
+a tune you know. Hum the tune, and match it to what you heard:
+
+- **Major 3rd** (4 half steps): bright. In "Amazing Grace", on "-ma-zing", the melody goes up from
+  G to B.
+- **Minor 3rd** (3 half steps): a bit sad. In "Amazing Grace", on "sweet the", the melody drops
+  from G to E. That is a minor 3rd, going down.
+- **Perfect 5th** (7 half steps): open and strong. "Twinkle, Twinkle": G G, then D D. G up to D is
+  a 5th.
+- **Octave** (12 half steps): the same note, higher. Both notes blend into one.
+
+On banjo, you can check every answer. Open 3rd string G, then open 2nd string B, is a major 3rd.
+Open 3rd string G, then open 1st string D, is a 5th.
+
+Start with notes one after the other. When that is easy, turn on "Play both notes at once". That is
+harder, and closer to hearing chords.
+
+## Next
+
+[Chord quality by ear](../chord-quality-by-ear/).
+
+</Read>
+
+<Practice>
+
+<Part name="Drill">
+
+<EarDrill client:load kind="interval" />
+
+## More intervals
+
+The same drill with the 4th and the 6th added.
+
+<EarDrill client:load kind="interval" steps={[3, 4, 5, 7, 9, 12]} />
+
+</Part>
+
+</Practice>

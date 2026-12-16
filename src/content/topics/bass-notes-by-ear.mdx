@@ -1,0 +1,57 @@
+---
+title: Bass notes by ear
+summary: The bass plays the root of each chord. Learn to hear which degree it is, and you know the chord.
+module: 25
+order: 4
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import EarDrill from '../../components/EarDrill';
+
+<Read>
+
+## You need
+
+[Progressions by ear](../progressions-by-ear/). [Degrees and interval names](../degrees-and-interval-names/).
+
+## The idea
+
+The bass is the lowest part of the band. On beat 1 of each bar, it usually plays the **root note**
+of the chord. So if you can name the bass note, you can name the chord.
+
+Think of the bass note as a degree of the key:
+
+- **The 1** (G): the root note of the key. It sounds like rest.
+- **The 4** (C): a lift up.
+- **The 5** (D): tension. It pulls back to the 1.
+- **The 6** (E): the root of the 6 minor chord. It sounds like the 1, but darker.
+
+The drill plays a G chord to set the key, then one bass note. Sing up the G scale from the root
+note until you reach the bass note. Count the steps, and that is its degree. After a while you
+will not need to count.
+
+Then try it in real music. Put on a bluegrass record, and follow only the bass. Hum each note as
+it moves.
+
+## Next
+
+This is the end of module 25, and of Making music.
+
+</Read>
+
+<Practice>
+
+<Part name="Drill">
+
+<EarDrill client:load kind="bass" />
+
+## All seven degrees
+
+<EarDrill client:load kind="bass" degrees={[1, 2, 3, 4, 5, 6, 7]} />
+
+</Part>
+
+</Practice>
