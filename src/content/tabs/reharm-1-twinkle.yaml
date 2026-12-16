@@ -1,0 +1,17 @@
+title: '"Twinkle, Twinkle" with new chords'
+topic: new-chords
+order: 1
+kind: solo
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, Em, C, D]
+tempo: 90
+playtested: false
+about: The same melody as the Twinkle break, but bar 2 is now E minor and bar 3 is C. The fillers change to fit. In bar 3, the colors flip. Over G, the Bs were the red chord notes. Over C, the Cs are red and the Bs are blue.
+tex: |
+  :8 0.3{ac} 0.2 0.3{ac} 0.2 0.1{ac} 0.5 0.1{ac} 0.2 |
+  2.1{ac} 0.5 2.1{ac} 0.2 0.1{ac} 0.5 0.2 0.5 |
+  1.2{ac} 0.5 1.2{ac} 2.1 0.2{ac} 0.5 0.2{ac} 2.1 |
+  2.3{ac} 3.2 2.3{ac} 4.1 0.3{ac} 0.2 :4 (0.5 0.1)

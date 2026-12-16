@@ -1,0 +1,70 @@
+---
+title: New chords for a tune
+summary: Keep the melody, change the chords under it. Any chord that holds the strong melody notes can work.
+module: 24
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Chords in a key](../chords-in-a-key/). [Relative minor](../relative-minor/).
+[A break of your own](../your-own-break/).
+
+## The idea
+
+To **reharmonize** is to put new chords under a melody you already know. The melody stays the
+same. The mood changes.
+
+The rule is simple: **a chord works if it holds the strong melody notes of its bar.**
+
+Take bar 2 of "Twinkle, Twinkle". The melody is E E D. The usual chord is C, which holds E. But E
+minor holds E too. So does A minor. Any of them can go there.
+
+The easiest swaps use chords from the same key that share two notes:
+
+- **G and E minor** share G and B. E minor is G's relative minor.
+- **C and A minor** share C and E.
+- **D and B minor** share D and F#.
+
+Swap one, and play it. Your ear decides. A minor chord in the middle of a happy tune adds a moment
+of shade.
+
+The tab is the Twinkle break from module 22 with two new chords. Compare the fillers in bars 2 and
+3 with the old ones. They changed to fit the new chords.
+
+## Next
+
+[Arranging a tune](../arranging-a-tune/).
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+The 6 chord in G is E minor. Pick the 1 chord to see which notes they share.
+
+<NeckExplorer client:load root="G" start="6" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="reharm-1-twinkle" />
+
+</Part>
+
+</Practice>

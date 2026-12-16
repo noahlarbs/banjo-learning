@@ -1,0 +1,21 @@
+title: A question and two answers
+topic: writing-a-tune
+order: 1
+kind: lick
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, D, G, G, G, D, G, G]
+tempo: 80
+playtested: false
+about: Bars 1 and 2 are the question. It stops on A, over D, and sounds unfinished. Bars 3 and 4 answer it, landing on G. Bars 5 to 8 ask the same question, with a different answer.
+tex: |
+  :4 0.3{ac} 0.2{ac} 3.2{ac} 0.2{ac} |
+  4.1{ac} 3.2{ac} :2 2.3{ac} |
+  :4 0.3{ac} 0.2{ac} 3.2{ac} 2.1{ac} |
+  3.2{ac} 0.2{ac} :2 0.3{ac} |
+  :4 0.3{ac} 0.2{ac} 3.2{ac} 0.2{ac} |
+  4.1{ac} 3.2{ac} :2 2.3{ac} |
+  :4 0.2{ac} 3.2{ac} 2.1{ac} 3.2{ac} |
+  0.2{ac} 2.3{ac} :2 0.3{ac}

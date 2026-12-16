@@ -1,0 +1,63 @@
+---
+title: Harmony in thirds
+summary: A second line that follows the melody, a third above it. The sound of two voices singing together.
+module: 24
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import HarmonyMaker from '../../components/HarmonyMaker';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Major and minor thirds](../major-and-minor-thirds/). [The major scale](../the-major-scale/).
+
+## The idea
+
+**Harmony** is two or more notes at once that sound good together. A **harmony line** is a second
+melody that moves along with the first one.
+
+The easiest harmony line is a **third above**. For each melody note, count up two notes in the
+scale:
+
+- G goes up to B.
+- A goes up to C.
+- D goes up to F#.
+
+Stay inside the key. That means some thirds are major (4 half steps) and some are minor (3 half
+steps). In G, G up to B is a major 3rd, but A up to C is a minor 3rd. You don't have to think about
+it. Just use the scale, and it works out.
+
+Bluegrass singers do something like this: the tenor singer sings above the lead, often a third up. On banjo,
+you play the melody and the harmony together as a **pinch**, two strings at once.
+
+## Next
+
+[Harmony in sixths](../sixths-below/).
+
+</Read>
+
+<Practice>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="thirds-1-scale" />
+<TopicTab id="thirds-2-twinkle" />
+
+</Part>
+
+<Part name="Drill">
+
+<HarmonyMaker client:load start="third above" />
+
+</Part>
+
+</Practice>

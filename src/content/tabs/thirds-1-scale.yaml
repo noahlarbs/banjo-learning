@@ -1,0 +1,14 @@
+title: The G scale in thirds
+topic: harmony-lines
+order: 1
+kind: exercise
+key: G
+moves: fixed
+scale: G major
+melody: true
+tempo: 70
+playtested: false
+about: The G scale, with a note a third above each one, picked as a pinch. The low note is the melody. Some pairs are 4 half steps apart (a major 3rd), and some are 3 (a minor 3rd). The key decides.
+tex: |
+  :4 (0.3{ac} 0.2) (2.3{ac} 1.2) (0.2{ac} 0.1) (1.2{ac} 2.1) |
+  (3.2{ac} 4.1) (5.2{ac} 5.1) (7.2{ac} 7.1) (8.2{ac} 9.1)

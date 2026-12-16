@@ -1,0 +1,59 @@
+---
+title: Harmony in sixths
+summary: Flip a third upside down and it becomes a sixth. Put the harmony under the melody, and it moves up the neck as one shape.
+module: 24
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import HarmonyMaker from '../../components/HarmonyMaker';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Harmony in thirds](../harmony-lines/).
+
+## The idea
+
+Take a third, G up to B. Now move the B down an octave, so it sits under the G. The gap from B up
+to G is a **sixth**.
+
+So a harmony a **sixth below** uses the same note names as a third above. Only the order flips: the
+melody goes on top, and the harmony under it. A major 3rd flips into a minor 6th, and a minor 3rd
+into a major 6th.
+
+Why bother? Sixths are easy on banjo. Put the melody on the 1st string and the harmony on the 3rd
+string. Skip the 2nd string between them. Now the two fingers hold almost the same shape all the
+way up the neck. Players use this sound in slow songs and fiddle tunes alike.
+
+Use the harmony maker. Pick "a sixth below", and compare the note names with the third above.
+
+## Next
+
+[New chords for a tune](../new-chords/).
+
+</Read>
+
+<Practice>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="sixths-1-scale" />
+<TopicTab id="sixths-2-twinkle" />
+
+</Part>
+
+<Part name="Drill">
+
+<HarmonyMaker client:load start="sixth below" />
+
+</Part>
+
+</Practice>
