@@ -1,0 +1,17 @@
+title: '"Twinkle, Twinkle", a break you could build'
+topic: your-own-break
+order: 1
+kind: solo
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, C, G, D]
+tempo: 90
+playtested: false
+about: The steps from this module, done on a new tune. Each melody note from the plain tune now starts a pair of eighth notes. The fillers are picked so no finger plays twice in a row. It ends with a pinch of G and D.
+tex: |
+  :8 0.3{ac} 0.2 0.3{ac} 0.2 0.1{ac} 0.5 0.1{ac} 0.2 |
+  2.1{ac} 0.5 2.1{ac} 1.2 0.1{ac} 0.5 1.2 0.5 |
+  1.2{ac} 0.5 1.2{ac} 0.1 0.2{ac} 0.5 0.2{ac} 0.1 |
+  2.3{ac} 3.2 2.3{ac} 4.1 0.3{ac} 0.2 :4 (0.5 0.1)

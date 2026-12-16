@@ -1,0 +1,75 @@
+---
+title: Choosing rolls for a melody
+summary: Put each melody note on the right string at the right time, and let a roll fill in around it.
+module: 22
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindMelody from '../../components/FindMelody.astro';
+import RollTrainer from '../../components/RollTrainer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The skeleton of a solo](../solo-skeleton/). [The five rolls](../the-five-rolls/).
+
+## The idea
+
+Step 3 turns the melody into rolls. In 3/4, a bar holds six eighth notes. Each melody note takes
+one of them, and the roll fills the rest.
+
+Ask three questions for each bar:
+
+1. **Where is the melody note?** Pick a string and fret for it. The open strings are easiest.
+2. **Which finger owns that string?** The thumb plays strings 5, 4, and 3. The index plays 3 and 2. The middle plays the 1st string.
+3. **What roll puts that finger there on time?** Fill the other eighth notes with chord notes.
+
+Two rules keep it smooth:
+
+- **Don't use one finger twice in a row.** If two notes in a row need the same finger, move one of
+  them to another string. In the tab's last bar, the high D moves from the open 1st string to the
+  2nd string, fret 3. It is the same pitch.
+- **Fill with chord notes.** Over C, the fillers are C and E. Over D, they are D, F#, and A.
+
+Turn on "Show the melody" in the tab. The red and blue notes are the melody. The rest is the roll.
+Use the Play menu to hear only the melody, then only the roll, then both.
+
+## Next
+
+[Plugging in licks](../plugging-in-licks/).
+
+</Read>
+
+<Practice>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="grace-3-rolls" />
+
+</Part>
+
+<Part name="Roll">
+
+## Roll trainer
+
+Get the rolls under your fingers on their own first.
+
+<RollTrainer client:load chords />
+
+</Part>
+
+<Part name="Drill">
+
+<FindMelody ids={['grace-3-rolls']} />
+
+</Part>
+
+</Practice>

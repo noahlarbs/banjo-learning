@@ -1,0 +1,21 @@
+title: 'Step 2: the skeleton'
+topic: solo-skeleton
+order: 2
+kind: lick
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, G, G, C, G, G, G, D]
+tempo: 80
+playtested: false
+about: Only the melody note on beat 1 of each bar, held. G, B, G, D, G, B, high D. Every one is a chord note. This is the frame the whole solo hangs on.
+tex: |
+  \ts 3 4 \ac :4 0.4{ac} |
+  :2 0.3{ac} :4 r |
+  :2 0.2{ac} :4 r |
+  :2 0.3{ac} :4 r |
+  :2 0.4{ac} :4 r |
+  :2 0.3{ac} :4 r |
+  :2 0.2{ac} :4 r |
+  :2 0.1{ac} :4 r

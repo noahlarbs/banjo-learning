@@ -1,0 +1,21 @@
+title: 'Step 1: the melody, with its chords'
+topic: solo-skeleton
+order: 1
+kind: lick
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, G, G, C, G, G, G, D]
+tempo: 80
+playtested: false
+about: 'The first line of "Amazing Grace", one note at a time. The chords are G, except C in bar 3 and D at the end. Red notes are chord notes. Only the two As are passing notes, in blue.'
+tex: |
+  \ts 3 4 \ac :4 0.4{ac} |
+  :2 0.3{ac} :8 0.2{ac} 0.3{ac} |
+  :2 0.2{ac} :4 2.3{ac} |
+  :2 0.3{ac} :4 2.4{ac} |
+  :2 0.4{ac} :4 0.4{ac} |
+  :2 0.3{ac} :8 0.2{ac} 0.3{ac} |
+  :2 0.2{ac} :4 2.3{ac} |
+  :2 0.1{ac} :4 r

@@ -1,0 +1,21 @@
+title: 'Step 3: the melody in rolls'
+topic: choosing-rolls
+order: 1
+kind: roll
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, G, G, C, G, G, G, D]
+tempo: 80
+playtested: false
+about: Six eighth notes in each bar of 3/4. Each melody note is picked by the finger that owns its string, and chord notes fill the gaps. In the last bar, the high D moves to the 2nd string, fret 3, so the middle finger doesn't play twice in a row.
+tex: |
+  \ts 3 4 \ac :8 0.4{ac} 0.1 |
+  0.3{ac} 0.2 0.1 0.5 0.2{ac} 0.3{ac} |
+  0.2{ac} 0.5 0.1 0.2 2.3{ac} 0.1 |
+  0.3{ac} 1.2 2.1 1.2 2.4{ac} 2.1 |
+  0.4{ac} 0.2 0.1 0.2 0.4{ac} 0.1 |
+  0.3{ac} 0.2 0.1 0.5 0.2{ac} 0.3{ac} |
+  0.2{ac} 0.5 0.1 0.2 2.3{ac} 0.1 |
+  3.2{ac} 4.1 2.3 4.1 0.4 4.1
