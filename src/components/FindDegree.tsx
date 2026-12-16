@@ -3,7 +3,7 @@ import { degreesToAsk, pickNext } from '../lib/drills';
 import { currentKey, startKey } from '../lib/key';
 import type { Key } from '../lib/music/keys';
 import { positions, type Position } from '../lib/music/neck';
-import { parentScale, scaleTones, toneAt, type ScaleName } from '../lib/music/theory';
+import { parentScale, scaleLabel, scaleTones, toneAt, type ScaleName } from '../lib/music/theory';
 import { pitchAt } from '../lib/music/tuning';
 import Neck from './Neck';
 
@@ -41,7 +41,7 @@ function Drill({ musicKey, scale }: { musicKey: Key; scale: ScaleName }) {
     <>
       <p>
         Tap a place where you find the <strong data-testid="ask">{degree}</strong> in {musicKey}
-        {parentScale(scale) === 'minor' ? ' minor' : ''}.
+        {parentScale(scale) === 'major' ? '' : ` ${scaleLabel(parentScale(scale))}`}.
       </p>
       <p aria-live="polite" data-testid="answer">
         {!picked

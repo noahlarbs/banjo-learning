@@ -21,11 +21,28 @@ export function degreeLabel(interval: string): string {
 const tones = (notes: string[], intervals: string[]): Tone[] =>
   notes.map((note, i) => ({ note, degree: degreeLabel(intervals[i]!) }));
 
-export type ScaleName = 'major pentatonic' | 'major' | 'minor' | 'minor pentatonic';
+/** The seven modes, in order: the major scale started on each of its degrees. */
+export const MODES = [
+  'ionian',
+  'dorian',
+  'phrygian',
+  'lydian',
+  'mixolydian',
+  'aeolian',
+  'locrian',
+] as const;
 
-/** The full seven-note scale a smaller scale comes from. */
-export const parentScale = (name: ScaleName): 'major' | 'minor' =>
-  name.startsWith('minor') ? 'minor' : 'major';
+export type Mode = (typeof MODES)[number];
+
+export type ScaleName = 'major pentatonic' | 'major' | 'minor' | 'minor pentatonic' | Mode;
+
+/** A scale's name as a reader sees it: "Mixolydian", "minor pentatonic". */
+export const scaleLabel = (name: ScaleName): string =>
+  (MODES as readonly string[]).includes(name) ? name[0]!.toUpperCase() + name.slice(1) : name;
+
+/** The full seven-note scale a smaller scale comes from. Seven-note scales are their own. */
+export const parentScale = (name: ScaleName): Exclude<ScaleName, `${string}pentatonic`> =>
+  name === 'major pentatonic' ? 'major' : name === 'minor pentatonic' ? 'minor' : name;
 
 export function scaleTones(key: Key, name: ScaleName): Tone[] {
   const scale = Scale.get(`${key} ${name}`);

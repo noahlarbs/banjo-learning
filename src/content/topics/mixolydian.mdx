@@ -1,0 +1,77 @@
+---
+title: Mixolydian
+summary: Major with a flat 7. The old-time, bluesy sound of the F chord in a song in G.
+module: 9
+order: 2
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindDegree from '../../components/FindDegree';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Modes in plain words](../modes-in-plain-words/). [F and E minor](../backup-f-and-e-minor/): the F
+chord in a song in G.
+
+## The idea
+
+**Mixolydian** is the major scale with the 7th note lowered one half step: **1 2 3 4 5 6 b7**.
+
+In G, that turns F# into **F**: G A B C D E **F**.
+
+You have heard this sound already:
+
+- **The F chord in G.** On the [F and E minor](../backup-f-and-e-minor/) page, F is the b7 chord.
+  Its root, F, is the b7 of G. A song that uses G and F is often in G Mixolydian.
+- **Old fiddle tunes.** "Old Joe Clark" is a well-known Mixolydian tune, usually played in A. Its
+  melody uses the flat 7 again and again.
+- **Blues.** The b7 is one of the blue notes, so Mixolydian sits halfway between major and blues.
+
+On banjo in G, the change is one fret. Play F at fret 3 on the 1st string instead of F# at fret 4,
+or fret 3 on the 4th string for a low F.
+
+## Next
+
+[Dorian](../dorian/): minor with a natural 6.
+
+## More to study
+
+- [Mixolydian mode (Wikipedia)](https://en.wikipedia.org/wiki/Mixolydian_mode)
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+G Mixolydian. Switch to "Degrees" to see the b7.
+
+<NeckExplorer client:load root="G" start="mixolydian" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="mix-1-g-scale" />
+<TopicTab id="mix-2-lick" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindDegree client:load root="G" scale="mixolydian" />
+
+</Part>
+
+</Practice>
