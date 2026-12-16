@@ -1,0 +1,56 @@
+---
+title: Progressions by ear
+summary: Hear the chords of a song go by, and name each one as a number. The 1, 4, 5, and the 6 minor.
+module: 25
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FollowChanges from '../../components/FollowChanges';
+import HearChord from '../../components/HearChord';
+
+<Read>
+
+## You need
+
+[Chord quality by ear](../chord-quality-by-ear/). [Hearing the changes](../hearing-the-changes/).
+
+## The idea
+
+A **progression** is the order of chords in a song. In bluegrass, most progressions use just the
+1, 4, and 5 chords. In G, that is G, C, and D. Some add the 6 minor, E minor.
+
+You learned how each one feels in [Hearing the changes](../hearing-the-changes/). Here is the
+order to drill them in:
+
+1. **One chord at a time.** Hear the 1, then a second chord. Is it the 1, 4, or 5?
+2. **A whole chart.** A band plays 8 bars. Tap the chord in each bar, as it plays.
+3. **Add the 6 minor.** It is the only minor chord here, so its darker sound gives it away.
+
+Say the numbers out loud as you go. Thinking "1, 4, 1, 5" is what lets you play a song in any
+key.
+
+## Next
+
+[Bass notes](../bass-notes-by-ear/).
+
+</Read>
+
+<Practice>
+
+<Part name="Drill">
+
+<HearChord client:load />
+
+<FollowChanges client:load chords={['G', 'C', 'D']} />
+
+## With the 6 minor
+
+<FollowChanges client:load chords={['G', 'C', 'D', 'Em']} />
+
+</Part>
+
+</Practice>
