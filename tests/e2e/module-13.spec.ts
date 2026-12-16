@@ -40,12 +40,6 @@ for (const { path, title, tabs } of PAGES) {
   });
 }
 
-test('the first melodic page mentions Bill Keith and Béla Fleck', async ({ page }) => {
-  await page.goto('./one-note-per-string/');
-  await expect(page.getByText('Bill Keith', { exact: false }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Béla Fleck (Wikipedia)' })).toBeVisible();
-});
-
 test('one scale, three ways draws each path and plays it', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

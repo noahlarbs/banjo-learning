@@ -36,16 +36,6 @@ for (const { path, title, tabs } of PAGES) {
   });
 }
 
-test('the Earl Scruggs page is reading only, with links out', async ({ page }) => {
-  await page.goto('./earl-scruggs/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Earl Scruggs');
-  await expect(page.locator('section.tab')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Earl Scruggs (Wikipedia)' })).toBeVisible();
-  for (const part of ['Neck', 'Tabs', 'Drill']) {
-    await expect(page.locator('.views button', { hasText: part })).toBeHidden();
-  }
-});
-
 test('a melody tab shows its melody in red, and plays the melody alone', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

@@ -23,10 +23,21 @@ export const test = process.env.BROWSER_SINGLE_PROCESS
     })
   : base;
 
-export { expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+
+export { expect };
+
+/**
+ * Waits until every interactive part has loaded. Astro removes the `ssr` mark from each part once
+ * it is ready. Taps before that do nothing, which made tests fail now and then.
+ */
+export async function ready(page: import('@playwright/test').Page): Promise<void> {
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+}
 
 /** Narrow screens show one part of a topic page at a time. This picks it, where there is a choice. */
 export async function show(page: import('@playwright/test').Page, part: string): Promise<void> {
+  await ready(page);
   const button = page.locator('.views button', { hasText: part });
   if (await button.isVisible()) await button.click();
 }

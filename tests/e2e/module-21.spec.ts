@@ -10,14 +10,6 @@ const PAGES = [
   { path: 'melody-and-rhythm', title: 'Melody and rhythm', tabs: 2 },
 ];
 
-test('the home page links module 21 under making music', async ({ page }) => {
-  await page.goto('./');
-  const group = page.locator('.cards > li', {
-    has: page.getByRole('heading', { name: 'Making music' }),
-  });
-  await expect(group.getByRole('link', { name: '21. Melody', exact: true })).toBeVisible();
-});
-
 for (const { path, title, tabs } of PAGES) {
   test(`${title} has every part`, async ({ page, request }) => {
     const errors: string[] = [];

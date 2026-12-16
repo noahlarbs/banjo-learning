@@ -1,10 +1,11 @@
 import type { Locator } from '@playwright/test';
-import { expect, show, test } from './test';
+import { expect, ready, show, test } from './test';
 
 const spot = (drill: Locator, name: string) => drill.getByRole('button', { name, exact: true });
 
 test('find the degree works by tap and by keyboard', async ({ page }) => {
   await page.goto('./drills/?key=G');
+  await ready(page);
   const drill = page.getByRole('region', { name: 'Find the degree' });
   await expect(drill.getByTestId('ask')).toHaveText('1');
 

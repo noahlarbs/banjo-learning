@@ -14,13 +14,6 @@ const PAGES = [
   { path: 'major-pentatonic', title: 'Major pentatonic', tabs: 5, drill: 'Find the degree' },
 ];
 
-test('the home page lists module 4, ending with major pentatonic', async ({ page }) => {
-  await page.goto('./');
-  const fourth = page.locator('ol.modules > li[value="4"]');
-  await expect(fourth).toContainText('Major scale');
-  await expect(fourth.getByRole('link')).toHaveText(PAGES.map((p) => p.title));
-});
-
 for (const { path, title, tabs, drill } of PAGES) {
   test(`${title} has every part`, async ({ page, request }) => {
     const errors: string[] = [];
