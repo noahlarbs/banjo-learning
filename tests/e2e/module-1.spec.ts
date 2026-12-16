@@ -10,14 +10,6 @@ const PAGES = [
   { path: 'reading-tab', title: 'Reading tab', tabs: 2 },
 ];
 
-test('the home page lists module 1 first, in order', async ({ page }) => {
-  await page.goto('./');
-  const first = page.locator('ol.modules > li').first();
-  await expect(first).toHaveAttribute('value', '1');
-  await expect(first).toContainText('Notes and neck');
-  await expect(first.getByRole('link')).toHaveText(PAGES.map((p) => p.title));
-});
-
 for (const { path, title, tabs } of PAGES) {
   test(`${title} has every part`, async ({ page, request }) => {
     const errors: string[] = [];

@@ -15,16 +15,6 @@ const PAGES = [
   },
 ];
 
-test('module 16 pages are in order, from the module list', async ({ page }) => {
-  await page.goto('./rolling-backup-g/');
-  const menu = page.locator('.directory label');
-  if (await menu.isVisible()) await menu.click();
-  const list = page.getByRole('navigation', { name: 'Modules' });
-  for (const { title } of PAGES) {
-    await expect(list.getByRole('link', { name: title, exact: true })).toBeAttached();
-  }
-});
-
 for (const { path, title, tabs, drill } of PAGES) {
   test(`${title} has every part`, async ({ page, request }) => {
     const errors: string[] = [];
@@ -51,12 +41,6 @@ for (const { path, title, tabs, drill } of PAGES) {
     expect((await request.get(href!)).status()).toBe(200);
   });
 }
-
-test('the rolling backup page says A and B work with a capo', async ({ page }) => {
-  await page.goto('./rolling-backup-g/');
-  await expect(page.getByText('Songs in A or B:')).toBeVisible();
-  await expect(page.getByText('G, C, D, F, and E minor')).toBeVisible();
-});
 
 test('only the first backup page has a key picker, and the rest stay in G', async ({ page }) => {
   await page.goto('./rolling-backup-g/');

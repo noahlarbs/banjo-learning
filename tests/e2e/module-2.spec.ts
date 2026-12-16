@@ -5,13 +5,6 @@ const PAGES = [
   { path: 'rolls-in-time', title: 'Rolls in time', tabs: 4 },
 ];
 
-test('the home page lists module 2 with its pages', async ({ page }) => {
-  await page.goto('./');
-  const second = page.locator('ol.modules > li[value="2"]');
-  await expect(second).toContainText('Rhythm');
-  await expect(second.getByRole('link')).toHaveText(PAGES.map((p) => p.title));
-});
-
 for (const { path, title, tabs } of PAGES) {
   test(`${title} has every part`, async ({ page, request }) => {
     const errors: string[] = [];

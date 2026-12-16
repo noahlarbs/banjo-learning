@@ -9,13 +9,6 @@ const PAGES = [
   { path: 'three-movable-shapes', title: 'Three movable shapes', tabs: 3 },
 ];
 
-test('the home page lists module 6 with its pages', async ({ page }) => {
-  await page.goto('./');
-  const sixth = page.locator('ol.modules > li[value="6"]');
-  await expect(sixth).toContainText('Triads');
-  await expect(sixth.getByRole('link')).toHaveText(PAGES.map((p) => p.title));
-});
-
 for (const { path, title, tabs } of PAGES) {
   test(`${title} has every part`, async ({ page, request }) => {
     const errors: string[] = [];

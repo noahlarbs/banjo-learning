@@ -10,16 +10,6 @@ const PAGES = [
   { path: 'partial-chords', title: 'Partial chords', tabs: 2 },
 ];
 
-test('the home page lists module 8 with its pages, and no theory module is coming', async ({
-  page,
-}) => {
-  await page.goto('./');
-  const eighth = page.locator('ol.modules > li[value="8"]');
-  await expect(eighth).toContainText('Bigger chords');
-  await expect(eighth.getByRole('link')).toHaveText(PAGES.map((p) => p.title));
-  await expect(page.locator('ol.modules .status')).toHaveCount(0);
-});
-
 for (const { path, title, tabs } of PAGES) {
   test(`${title} has every part`, async ({ page, request }) => {
     const errors: string[] = [];

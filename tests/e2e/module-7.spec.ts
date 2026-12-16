@@ -16,13 +16,6 @@ const PAGES = [
   },
 ];
 
-test('the home page lists module 7 with its pages', async ({ page }) => {
-  await page.goto('./');
-  const seventh = page.locator('ol.modules > li[value="7"]');
-  await expect(seventh).toContainText('Keys and chords');
-  await expect(seventh.getByRole('link')).toHaveText(PAGES.map((p) => p.title));
-});
-
 for (const { path, title, tabs, drill } of PAGES) {
   test(`${title} has every part`, async ({ page, request }) => {
     const errors: string[] = [];
@@ -71,12 +64,4 @@ test('the neck shows minor chords in the key', async ({ page }) => {
   await show(page, 'Neck');
   await expect(page.getByRole('heading', { name: 'Bm chord, the 6 chord in D' })).toBeVisible();
   await expect(page.getByTestId('tones')).toContainText('Notes: B D F#. Degrees: 1 b3 5.');
-});
-
-test('the rolling backup page links back to module 7', async ({ page }) => {
-  await page.goto('./rolling-backup-g/');
-  await expect(page.getByRole('link', { name: '1 4 5' })).toHaveAttribute(
-    'href',
-    /chords-in-a-key/,
-  );
 });

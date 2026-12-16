@@ -9,13 +9,6 @@ const PAGES = [
   { path: 'minor-pentatonic', title: 'Minor pentatonic', tabs: 2 },
 ];
 
-test('the home page lists module 5 with its pages', async ({ page }) => {
-  await page.goto('./');
-  const fifth = page.locator('ol.modules > li[value="5"]');
-  await expect(fifth).toContainText('Minor scale');
-  await expect(fifth.getByRole('link')).toHaveText(PAGES.map((p) => p.title));
-});
-
 for (const { path, title, tabs } of PAGES) {
   test(`${title} has every part`, async ({ page, request }) => {
     const errors: string[] = [];

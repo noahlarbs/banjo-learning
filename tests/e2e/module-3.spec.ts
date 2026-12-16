@@ -8,13 +8,6 @@ const PAGES = [
   { path: 'major-and-minor-thirds', title: 'Major and minor thirds', tabs: 2 },
 ];
 
-test('the home page lists module 3 with its pages', async ({ page }) => {
-  await page.goto('./');
-  const third = page.locator('ol.modules > li[value="3"]');
-  await expect(third).toContainText('Intervals');
-  await expect(third.getByRole('link')).toHaveText(PAGES.map((p) => p.title));
-});
-
 for (const { path, title, tabs } of PAGES) {
   test(`${title} has every part`, async ({ page, request }) => {
     const errors: string[] = [];

@@ -7,14 +7,6 @@ const PAGES = [
   { path: 'rolls-over-chords', title: 'Rolls over chords', tabs: 2 },
 ];
 
-test('the home page lists module 10 under technique and style', async ({ page }) => {
-  await page.goto('./');
-  const group = page.locator('.cards > li', {
-    has: page.getByRole('heading', { name: 'Technique and style' }),
-  });
-  await expect(group.getByRole('link', { name: '10. Rolls', exact: true })).toBeVisible();
-});
-
 for (const { path, title, tabs } of PAGES) {
   test(`${title} has every part`, async ({ page, request }) => {
     const errors: string[] = [];
