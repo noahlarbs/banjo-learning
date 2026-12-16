@@ -1,0 +1,15 @@
+title: The G scale in sixths
+topic: sixths-below
+order: 1
+kind: exercise
+key: G
+moves: fixed
+scale: G major
+melody: true
+tempo: 70
+playtested: false
+about: The melody is on the 1st string, and the harmony a sixth below it on the 3rd string. The 2nd string sits between them, unpicked. The shape moves up the neck as one pair of fingers.
+tex: |
+  :4 (4.3 5.1{ac}) (5.3 7.1{ac}) (7.3 9.1{ac}) (9.3 10.1{ac}) |
+  (11.3 12.1{ac}) (12.3 14.1{ac}) (11.3 12.1{ac}) (9.3 10.1{ac}) |
+  :2 (7.3 9.1{ac}) (4.3 5.1{ac})

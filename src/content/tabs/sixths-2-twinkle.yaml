@@ -1,0 +1,17 @@
+title: '"Twinkle, Twinkle" in sixths'
+topic: sixths-below
+order: 2
+kind: lick
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, C, G, D]
+tempo: 80
+playtested: false
+about: The melody an octave up, on the 1st string. The harmony is a sixth below, on the 3rd string. These are the same note names as the thirds tab, with the harmony flipped under the melody.
+tex: |
+  :4 (4.3 5.1{ac}) (4.3 5.1{ac}) (11.3 12.1{ac}) (11.3 12.1{ac}) |
+  (12.3 14.1{ac}) (12.3 14.1{ac}) :2 (11.3 12.1{ac}) |
+  :4 (9.3 10.1{ac}) (9.3 10.1{ac}) (7.3 9.1{ac}) (7.3 9.1{ac}) |
+  (5.3 7.1{ac}) (5.3 7.1{ac}) :2 (4.3 5.1{ac})

@@ -1,0 +1,22 @@
+title: '"Twinkle, Twinkle", an arrangement'
+topic: arranging-a-tune
+order: 1
+kind: solo
+key: G
+moves: fixed
+scale: G major
+melody: true
+chart: [G, C, G, D, G, C, G, D, G]
+tempo: 90
+playtested: false
+about: Once through as a rolling break, low on the neck. Then once in sixths, up high. Then an ending pinch. Same melody, two colors, and a clear finish.
+tex: |
+  :8 0.3{ac} 0.2 0.3{ac} 0.2 0.1{ac} 0.5 0.1{ac} 0.2 |
+  2.1{ac} 0.5 2.1{ac} 1.2 0.1{ac} 0.5 1.2 0.5 |
+  1.2{ac} 0.5 1.2{ac} 0.1 0.2{ac} 0.5 0.2{ac} 0.1 |
+  2.3{ac} 3.2 2.3{ac} 4.1 0.3{ac} 0.2 0.1 0.2 |
+  :4 (4.3 5.1{ac}) (4.3 5.1{ac}) (11.3 12.1{ac}) (11.3 12.1{ac}) |
+  (12.3 14.1{ac}) (12.3 14.1{ac}) :2 (11.3 12.1{ac}) |
+  :4 (9.3 10.1{ac}) (9.3 10.1{ac}) (7.3 9.1{ac}) (7.3 9.1{ac}) |
+  (5.3 7.1{ac}) (5.3 7.1{ac}) :2 (4.3 5.1{ac}) |
+  :1 (0.3 0.2 0.1)
