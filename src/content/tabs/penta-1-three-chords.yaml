@@ -1,0 +1,16 @@
+title: A pentatonic for each chord
+topic: pentatonics-over-chords
+order: 1
+kind: lick
+key: G
+moves: fixed
+melody: true
+chart: [G, C, D, G]
+tempo: 80
+playtested: false
+about: Bar 1 is the G major pentatonic, bar 2 the C major pentatonic, and bar 3 the D major pentatonic. Bar 3 has F#, which is not in the G or C pentatonic. That note says "D chord" loud and clear.
+tex: |
+  :8 0.3{ac} 2.3{ac} 0.2{ac} 3.2{ac} 2.1{ac} 3.2{ac} 0.2{ac} 2.3{ac} |
+  1.2{ac} 3.2{ac} 2.1{ac} 5.1{ac} 2.1{ac} 3.2{ac} 1.2{ac} 2.3{ac} |
+  3.2{ac} 2.1{ac} 4.1{ac} 7.1{ac} 4.1{ac} 2.1{ac} 3.2{ac} 0.2{ac} |
+  0.3{ac} 0.2{ac} 3.2{ac} 0.2{ac} :2 0.3{ac}
