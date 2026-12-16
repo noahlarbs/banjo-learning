@@ -1,0 +1,13 @@
+title: A Dorian, up and down
+topic: dorian
+order: 1
+kind: scale
+key: A
+moves: fixed
+scale: A dorian
+tempo: 70
+playtested: false
+about: A to A, from the 3rd string at fret 2 up to the 1st string at fret 7. These are the notes of G major, with A as the root note.
+tex: |
+  :8 2.3 0.2 1.2 0.1 2.1 4.1 5.1 7.1 |
+  5.1 4.1 2.1 0.1 1.2 0.2 :4 2.3

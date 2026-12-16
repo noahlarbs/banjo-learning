@@ -2,7 +2,13 @@ import { useEffect, useState } from 'preact/hooks';
 import { currentKey, startKey } from '../lib/key';
 import type { Key } from '../lib/music/keys';
 import { markNeck } from '../lib/music/neck';
-import { chordOfDegree, scaleTones, type DegreeNumber, type ScaleName } from '../lib/music/theory';
+import {
+  chordOfDegree,
+  scaleLabel,
+  scaleTones,
+  type DegreeNumber,
+  type ScaleName,
+} from '../lib/music/theory';
 import Neck, { type Labels } from './Neck';
 
 const VIEWS = {
@@ -10,6 +16,8 @@ const VIEWS = {
   major: 'Major scale',
   minor: 'Minor scale',
   'minor pentatonic': 'Minor pentatonic',
+  mixolydian: 'Mixolydian mode',
+  dorian: 'Dorian mode',
   '1': '1 chord',
   '2': '2 chord (minor)',
   '3': '3 chord (minor)',
@@ -40,7 +48,7 @@ export default function NeckExplorer({ start = 'major pentatonic', root }: Props
     : { name: key, tones: scaleTones(key, view as ScaleName) };
   const title = chord
     ? `${shown.name} chord, the ${view} chord in ${key}`
-    : `${key} ${view === 'major' ? 'major scale' : view === 'minor' ? 'minor scale' : view}`;
+    : `${key} ${view === 'major' ? 'major scale' : view === 'minor' ? 'minor scale' : scaleLabel(view as ScaleName)}`;
 
   return (
     <div>

@@ -1,0 +1,12 @@
+title: A minor, then A Dorian
+topic: dorian
+order: 2
+kind: scale
+key: A
+moves: fixed
+tempo: 70
+playtested: false
+about: Bar 1 is the A natural minor scale, with F (fret 3 on the 1st string). Bar 2 is A Dorian, with F# (fret 4). Only the 6th note changes. Listen for how bar 2 sounds a little brighter.
+tex: |
+  :8 2.3 0.2 1.2 0.1 2.1 3.1 5.1 7.1 |
+  2.3 0.2 1.2 0.1 2.1 4.1 5.1 7.1

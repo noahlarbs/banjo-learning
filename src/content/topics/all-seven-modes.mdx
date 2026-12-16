@@ -1,0 +1,76 @@
+---
+title: All seven modes
+summary: Every mode as G major started on a different note, with its degrees. For reference.
+module: 9
+order: 4
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindDegree from '../../components/FindDegree';
+import ModeNeck from '../../components/ModeNeck';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[Mixolydian](../mixolydian/) and [Dorian](../dorian/).
+
+## The idea
+
+Here are all seven modes. Each one uses the notes of G major, starting on a different note. That
+note is the mode's root note.
+
+| Root | Mode       | Degrees            | Think of it as          |
+| ---- | ---------- | ------------------ | ----------------------- |
+| G    | Ionian     | 1 2 3 4 5 6 7      | the major scale         |
+| A    | Dorian     | 1 2 b3 4 5 6 b7    | minor, with a natural 6 |
+| B    | Phrygian   | 1 b2 b3 4 5 b6 b7  | minor, with a b2        |
+| C    | Lydian     | 1 2 3 #4 5 6 7     | major, with a #4        |
+| D    | Mixolydian | 1 2 3 4 5 6 b7     | major, with a b7        |
+| E    | Aeolian    | 1 2 b3 4 5 b6 b7   | the natural minor scale |
+| F#   | Locrian    | 1 b2 b3 4 b5 b6 b7 | rare; very unstable     |
+
+Two ways to read the table:
+
+- **Same notes, new root.** Every row uses G A B C D E F#. Only the root note changes, so the steps
+  from the root change.
+- **Major or minor, one note changed.** Compare each row with the major scale or the natural minor
+  scale. Most modes differ by just one degree.
+
+For bluegrass, Mixolydian and Dorian are the ones to know. The others are good to recognize when you
+read about music, or hear jazz and rock players use them.
+
+## Next
+
+This is the end of module 9, and of Technique and style. The next part of the site is Making music:
+melody, solos, and improvising.
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<ModeNeck client:load start="dorian" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="modes-1-d-mixolydian" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindDegree client:load root="D" scale="mixolydian" />
+
+</Part>
+
+</Practice>

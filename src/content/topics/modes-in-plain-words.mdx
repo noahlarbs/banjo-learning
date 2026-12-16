@@ -1,0 +1,68 @@
+---
+title: Modes in plain words
+summary: A mode is the major scale with a different root note. Two of them matter most in bluegrass.
+module: 9
+order: 1
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindDegree from '../../components/FindDegree';
+import ModeNeck from '../../components/ModeNeck';
+
+<Read>
+
+## You need
+
+[The major scale](../the-major-scale/): W W H W W W H, degrees 1 to 7. [The natural minor
+scale](../natural-minor/): the same idea with a different pattern.
+
+## The idea
+
+Take the notes of G major: **G A B C D E F#**. Now play the same seven notes, but treat **A** as the
+root note. A B C D E F# G. Same notes, but the pattern of steps from the root is different, so it
+sounds different. That is a **mode**.
+
+There are seven modes, one starting on each note of the major scale. Two of them you already know:
+
+- Start on the 1st note, and you get the **major scale**. Its mode name is Ionian.
+- Start on the 6th note, and you get the **natural minor scale**. Its mode name is Aeolian.
+
+The easiest way to think of the others is as **major or minor with one note changed**. In bluegrass
+and old-time music, two come up all the time:
+
+| Mode       | Think of it as          | Degrees         |
+| ---------- | ----------------------- | --------------- |
+| Mixolydian | major, with a b7        | 1 2 3 4 5 6 b7  |
+| Dorian     | minor, with a natural 6 | 1 2 b3 4 5 6 b7 |
+
+You don't need the Greek names to play these. Many players just say "major with a flat 7". But the
+names help when you read about tunes, and when someone at a jam says a tune is "modal".
+
+## Next
+
+[Mixolydian](../mixolydian/): major with a b7.
+
+## More to study
+
+- [Mode (music), Wikipedia](<https://en.wikipedia.org/wiki/Mode_(music)>)
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+<ModeNeck client:load />
+
+</Part>
+
+<Part name="Drill">
+
+<FindDegree client:load root="G" scale="mixolydian" />
+
+</Part>
+
+</Practice>

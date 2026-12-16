@@ -1,0 +1,13 @@
+title: D Mixolydian on one string
+topic: all-seven-modes
+order: 1
+kind: scale
+key: D
+moves: fixed
+scale: D mixolydian
+tempo: 70
+playtested: false
+about: The notes of G major, played from D to D on the 1st string. Because D is the root note now, this is D Mixolydian, not G major. Play it over an open 4th string (D) to hear D as the root.
+tex: |
+  :8 0.1 2.1 4.1 5.1 7.1 9.1 10.1 12.1 |
+  10.1 9.1 7.1 5.1 4.1 2.1 :4 0.1

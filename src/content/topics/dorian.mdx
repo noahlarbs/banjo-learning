@@ -1,0 +1,76 @@
+---
+title: Dorian
+summary: Minor with a natural 6. Dark, but not as dark as plain minor. A common sound for modal tunes.
+module: 9
+order: 3
+usesKey: false
+---
+
+import Part from '../../components/Part.astro';
+import Practice from '../../components/Practice.astro';
+import Read from '../../components/Read.astro';
+import FindDegree from '../../components/FindDegree';
+import NeckExplorer from '../../components/NeckExplorer';
+import TopicTab from '../../components/TopicTab.astro';
+
+<Read>
+
+## You need
+
+[The natural minor scale](../natural-minor/): 1 2 b3 4 5 b6 b7. [Modes in plain
+words](../modes-in-plain-words/).
+
+## The idea
+
+**Dorian** is the natural minor scale with the 6th note raised one half step: **1 2 b3 4 5 6 b7**.
+
+In A, natural minor is A B C D E **F** G. A Dorian raises F to **F#**: A B C D E **F#** G.
+
+Look at those notes. They are exactly the notes of **G major**, with A as the root note. That is why
+Dorian is easy on a banjo in open G: you already know where every note is.
+
+How it sounds: still minor, because of the b3, but brighter than natural minor, because of the
+raised 6. Many old modal tunes use it. "Shady Grove" is often played in Dorian. Players at a jam may
+call these tunes "modal" instead of naming the mode.
+
+So in open G, A Dorian needs no capo. Play the notes of G major, and treat A as the root note: start
+and end your phrases on A.
+
+## Next
+
+[All seven modes](../all-seven-modes/), briefly, for reference.
+
+## More to study
+
+- [Dorian mode (Wikipedia)](https://en.wikipedia.org/wiki/Dorian_mode)
+
+</Read>
+
+<Practice>
+
+<Part name="Neck">
+
+## On the neck
+
+A Dorian. Compare it with the minor scale in the menu.
+
+<NeckExplorer client:load root="A" start="dorian" />
+
+</Part>
+
+<Part name="Tabs">
+
+## Tabs
+
+<TopicTab id="dor-1-a-scale" />
+<TopicTab id="dor-2-minor-then-dorian" />
+
+</Part>
+
+<Part name="Drill">
+
+<FindDegree client:load root="A" scale="dorian" />
+
+</Part>
+
+</Practice>
