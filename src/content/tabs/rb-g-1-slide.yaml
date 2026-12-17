@@ -1,13 +1,13 @@
-title: G with a 3rd-string slide
+title: G with a bluesy slide
 topic: backup-licks-g
 order: 1
 kind: backup
 key: G
 moves: capo
-scale: G major
+scale: G major blues
 tempo: 80
 playtested: false
-about: Slide the thumb from fret 2 to fret 4 on the 3rd string, then roll. Bar 2 ends on a pinch of the open 5th and 1st strings. Fingers in bar 1 are thumb (slide), index, thumb, middle, index, thumb, middle.
+about: Slide the thumb from fret 2 to fret 3 on the 3rd string. Fret 3 is Bb, the b3 of G. Then the index plays the open 2nd string, B. The Bb and the B are a half step apart, and the rub sounds bluesy. Then roll. Bar 2 ends on a pinch of the open 5th and 1st strings. Fingers in bar 1 are thumb (slide), index, thumb, middle, index, thumb, middle.
 tex: |
-  :8 2.3{sl} 4.3 0.2 0.5 0.1 0.2 0.5 0.1 |
+  :8 2.3{sl} 3.3 0.2 0.5 0.1 0.2 0.5 0.1 |
   0.3 0.2 0.1 0.5 :2 (0.5 0.1)

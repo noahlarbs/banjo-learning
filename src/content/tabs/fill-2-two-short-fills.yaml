@@ -4,10 +4,10 @@ order: 2
 kind: fill
 key: G
 moves: capo
-scale: G major
+scale: G major blues
 tempo: 80
 playtested: false
 about: A fill does not need a whole bar. Bar 1 is backup with a two-beat fill at the end. Bar 2 does the same with a slide. Keep the fill short when the singer comes right back in.
 tex: |
   :8 0.3 0.2 0.1 0.3 :8 2.1 0.1 0.2 0.3 |
-  0.3 0.2 0.1 0.3 2.3{sl} 4.3 0.2 0.1
+  0.3 0.2 0.1 0.3 2.3{sl} 3.3 0.2 0.1

@@ -4,10 +4,10 @@ order: 1
 kind: lick
 key: G
 moves: capo
-scale: G major
+scale: G major blues
 tempo: 70
 playtested: false
-about: Pick fret 2 with the thumb, then slide the same finger up to fret 4 without picking again. The slide takes one eighth note. Keep pressing down the whole way, or the note dies.
+about: Pick fret 2 with the thumb, then slide the same finger up one fret to fret 3 without picking again. That is A sliding to Bb. The slide takes one eighth note, and the open 2nd string, B, comes right after. Keep pressing down the whole way, or the note dies.
 tex: |
-  :8 2.3{sl} 4.3 0.2 0.1 2.3{sl} 4.3 0.2 0.1 |
-  2.3{sl} 4.3 0.2 0.5 0.1 0.2 :4 0.3
+  :8 2.3{sl} 3.3 0.2 0.1 2.3{sl} 3.3 0.2 0.1 |
+  2.3{sl} 3.3 0.2 0.5 0.1 0.2 :4 0.3
