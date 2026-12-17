@@ -2,7 +2,7 @@ import { expect, show, test } from './test';
 
 const PAGES = [
   { path: 'rolling-backup-g', title: 'Rolling backup in G', tabs: 4, drill: 'Hear the chord' },
-  { path: 'backup-licks-g', title: 'Backup licks for G', tabs: 4, drill: 'Follow the changes' },
+  { path: 'backup-licks-g', title: 'Backup licks for G', tabs: 3, drill: 'Follow the changes' },
   { path: 'backup-licks-c', title: 'Backup licks for C', tabs: 3, drill: 'Follow the changes' },
   { path: 'backup-licks-d', title: 'Backup licks for D', tabs: 3, drill: 'Follow the changes' },
   { path: 'backup-f-and-e-minor', title: 'F and E minor', tabs: 4, drill: 'Follow the changes' },

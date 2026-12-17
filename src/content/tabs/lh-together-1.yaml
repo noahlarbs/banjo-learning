@@ -4,10 +4,10 @@ order: 1
 kind: lick
 key: G
 moves: capo
-scale: G major
+scale: G major blues
 tempo: 70
 playtested: false
 about: One two-bar G lick with three left-hand moves. A slide on the 3rd string, a pull-off on the 1st, then a hammer-on on the 4th. The right hand only plays a forward roll shape.
 tex: |
-  :8 2.3{sl} 4.3 0.2 0.1 2.1{h} 0.1 0.2 0.5 |
+  :8 2.3{sl} 3.3 0.2 0.1 2.1{h} 0.1 0.2 0.5 |
   0.4{h} 2.4 0.3 0.2 :2 (0.5 0.1)

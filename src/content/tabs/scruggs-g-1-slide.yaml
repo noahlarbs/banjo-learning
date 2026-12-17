@@ -4,11 +4,11 @@ order: 1
 kind: lick
 key: G
 moves: capo
-scale: G major
+scale: G major blues
 melody: true
 tempo: 80
 playtested: false
-about: The most common G lick. The slide on the 3rd string lands on B, the melody note, on the "&" of 1. That little delay is part of the Scruggs sound. Then a forward roll, and home to G.
+about: The most common G lick. The slide on the 3rd string goes from A up to Bb, and the open 2nd string plays B, the melody note, on beat 2. The Bb rubs against the B, which sounds bluesy. Then a forward roll, and home to G.
 tex: |
-  :8 2.3{sl} 4.3{ac} 0.2 0.5 0.1{ac} 0.2 0.5 0.1 |
+  :8 2.3{sl} 3.3 0.2{ac} 0.5 0.1{ac} 0.2 0.5 0.1 |
   0.3{ac} 0.2 0.1 0.5 :2 (0.5 0.1)
