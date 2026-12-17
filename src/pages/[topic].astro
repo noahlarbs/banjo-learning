@@ -24,7 +24,7 @@ const { entry, hasTabs, previous, next } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<Base title={`${entry.data.title} · Banjo catalog`} current={entry.id}>
+<Base title={`${entry.data.title} · Theoretically Banjo`} current={entry.id}>
   <p class="kicker" data-testid="module">
     Module {entry.data.module}: {MODULES[entry.data.module as ModuleNumber]}
   </p>

@@ -1,10 +1,11 @@
-/* Dark navy ink, and a navy frame around the page. */
+/* Very dark navy text, and a Dartmouth green frame and accents. */
 :root {
   --ink: #0a1540;
   --muted: #35416b;
   --line: #8b93ad;
-  --soft: #f1f3f9;
-  --frame: #142a6b;
+  --soft: #eef5f1;
+  --accent: #00693e;
+  --frame: var(--accent);
   --edge: 6px;
   color: var(--ink);
 }
@@ -31,6 +32,12 @@ select {
   max-width: 76rem;
   margin: 0 auto;
 }
+.shell.with-directory {
+  max-width: none;
+}
+.with-directory main {
+  max-width: 70rem;
+}
 main {
   min-width: 0;
   padding: 1rem 1.25rem;
@@ -55,9 +62,24 @@ h3 {
   font-size: 0.875rem;
 }
 .directory .brand {
-  font-weight: 700;
-  font-size: 1rem;
-  text-decoration: none;
+  display: block;
+  margin: -1rem -1rem 0.5rem;
+  padding: 0;
+  border-radius: 0;
+}
+.brand-roots {
+  display: block;
+  height: 96px;
+  background: var(--roots) 0 0 / 490px auto no-repeat;
+  image-rendering: pixelated;
+}
+.brand-title {
+  display: block;
+  width: 233px;
+  max-width: none;
+  height: auto;
+  margin: -14px 0 0 -10px;
+  image-rendering: pixelated;
 }
 .directory ul {
   margin: 0;
@@ -79,7 +101,7 @@ h3 {
 }
 .directory a.here,
 .directory a[aria-current='page'] {
-  background: var(--ink);
+  background: var(--accent);
   color: #fff;
 }
 .directory a.here + ul a[aria-current='page'] {
@@ -96,18 +118,115 @@ h3 {
 }
 
 /* Home */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.home {
+  --px: 4;
+  --tp: 3;
+  position: relative;
+}
+@media (max-width: 1199px) {
+  .home {
+    --px: 3;
+    --tp: 2;
+  }
+}
+/* The roots grow out of the top left corner, as pixel art. */
+.roots-big {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  width: calc(245px * var(--px));
+  height: calc(212px * var(--px));
+  background: var(--roots) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.home .shell {
+  max-width: none;
+}
+.home main {
+  box-sizing: border-box;
+  max-width: calc(var(--px) * 40px + 70rem);
+  padding: 1rem 1.5rem 2rem calc(var(--px) * 40px + 1.5rem);
+}
+.hero {
+  padding-top: calc(var(--px) * 33px - 1.5rem);
+}
+.hero h1 {
+  margin: 0;
+  line-height: 0;
+}
+.hero h1 img {
+  image-rendering: pixelated;
+}
+.hero h1 .wide {
+  width: calc(233px * var(--tp));
+  height: auto;
+  margin-left: calc(var(--px) * 15px);
+}
+.hero h1 .stacked {
+  display: none;
+}
+.hero p {
+  margin: -1.5rem 0 2rem;
+  font-size: 1.1rem;
+}
+@media (max-width: 899px) {
+  .home {
+    --px: 2;
+  }
+  .roots-big {
+    width: calc(100% - 2 * var(--edge));
+    height: 92px;
+    background: var(--roots-top) 0 0 / 490px 92px no-repeat;
+  }
+  .home main {
+    padding-left: 1.25rem;
+  }
+  .hero {
+    padding-top: 84px;
+  }
+  .hero p {
+    margin-top: 0.75rem;
+  }
+  .hero h1 .wide {
+    display: none;
+  }
+  .hero h1 .stacked {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero h1 .stacked img {
+    margin-block: -18px;
+  }
+  .hero h1 .stacked img:first-child {
+    width: 330px;
+  }
+  .hero h1 .stacked img:last-child {
+    width: 156px;
+  }
+}
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .cards > li {
-  border: 1px solid var(--line);
+  border: 2px solid var(--accent);
   border-radius: 0.5rem;
   padding: 1rem;
+  background: var(--soft);
 }
 .cards h3 {
   margin: 0;
@@ -120,29 +239,54 @@ h3 {
   margin: 0.4rem 0 0;
   padding-left: 1.1rem;
 }
-.cards .status {
-  float: right;
-  color: var(--muted);
-  font-size: 0.75rem;
+/* Every module, by name. Theory on the left, playing on the right. */
+.module-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3.5rem;
+  margin-top: 2rem;
+  align-items: start;
 }
-.tools > li {
-  background: var(--soft);
-}
-/* After the theory: one line per module, not per page. */
-.cards .module-list {
-  padding-left: 0;
+.module-columns ol {
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
-.cards .module-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.15rem 0;
+.module-columns li {
+  border-top: 1px solid var(--line);
 }
-.cards .count,
-.cards .coming {
+.module-columns a,
+.module-columns .coming {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.4rem 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.module-columns a:hover {
+  background: var(--soft);
+}
+.module-columns .num {
+  flex: none;
+  width: 1.75rem;
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.module-columns .coming {
   color: var(--muted);
-  font-size: 0.85rem;
+}
+.module-columns small {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+@media (max-width: 699px) {
+  .module-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* A topic page */
@@ -183,8 +327,8 @@ h3 {
 }
 .views button[aria-pressed='true'],
 .chooser button[aria-pressed='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 .part {
@@ -209,7 +353,7 @@ h3 {
   bottom: var(--edge);
   z-index: 1500;
   padding: 0.5rem 1rem;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--accent);
   background: #fff;
 }
 .lesson.enhanced:has(.tab) {
@@ -226,7 +370,7 @@ h3 {
 @media (min-width: 900px) {
   .shell.with-directory {
     display: grid;
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: 15rem minmax(0, 1fr);
     align-items: start;
   }
   .directory {
@@ -240,6 +384,7 @@ h3 {
 }
 @media (max-width: 899px) {
   .directory {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -249,7 +394,20 @@ h3 {
   .directory nav {
     flex-basis: 100%;
   }
+  .directory .brand {
+    flex-basis: calc(100% + 2rem);
+  }
+  .brand-roots {
+    height: 92px;
+    background: var(--roots-top) 0 0 / 490px 92px no-repeat;
+  }
+  .brand-title {
+    margin-left: 0.5rem;
+  }
   .directory label {
+    position: absolute;
+    right: 1rem;
+    top: calc(92px + 0.75rem);
     display: inline-block;
     border: 1px solid var(--line);
     border-radius: 0.4rem;
@@ -257,7 +415,7 @@ h3 {
     cursor: pointer;
   }
   .directory input:focus-visible + label {
-    outline: 3px solid #0060d0;
+    outline: 3px solid var(--accent);
   }
   .directory input:not(:checked) ~ nav {
     display: none;
@@ -338,12 +496,12 @@ td {
   cursor: pointer;
 }
 .choices input:checked + span {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 .choices input:focus-visible + span {
-  outline: 3px solid #0060d0;
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 .neck {
@@ -390,11 +548,11 @@ td {
   cursor: pointer;
 }
 .neck .target:hover {
-  fill: rgb(0 96 208 / 15%);
+  fill: rgb(0 105 62 / 15%);
 }
 .neck .target:focus-visible {
   outline: none;
-  stroke: #0060d0;
+  stroke: var(--accent);
   stroke-width: 3;
 }
 .drill {
@@ -426,8 +584,8 @@ td {
   font-weight: 700;
 }
 .beats li.lit {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 .beats li:first-child {
@@ -453,7 +611,7 @@ td {
   border: 2px solid var(--ink);
 }
 .roll-strip li.lit {
-  background: var(--ink);
+  background: var(--accent);
   color: #fff;
 }
 .roll-strip span {
@@ -483,7 +641,7 @@ td {
   font: inherit;
 }
 .melody-bar button[aria-pressed='true'] {
-  background: var(--ink);
+  background: var(--accent);
   color: #fff;
 }
 .melody-bar button.is-melody {
