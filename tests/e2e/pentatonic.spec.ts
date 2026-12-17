@@ -3,8 +3,7 @@ import { choose, expect, show, test } from './test';
 test('the major pentatonic page has every part, in any key', async ({ page, request }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('./');
-  await page.getByRole('link', { name: 'Major pentatonic' }).click();
+  await page.goto('./major-pentatonic/');
 
   await expect(page.locator('section.tab')).toHaveCount(5);
   await expect(page.locator('section.tab[data-rendered]')).toHaveCount(5);

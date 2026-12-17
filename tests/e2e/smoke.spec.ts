@@ -9,14 +9,18 @@ test('home page opens under the GitHub Pages path, with no errors', async ({ pag
   expect(errors).toEqual([]);
 });
 
-test('home page links modules after the theory, not each page', async ({ page }) => {
+test('home page lists every module by name, in two columns', async ({ page }) => {
   await page.goto('./');
-  const group = page.locator('.cards > li', {
-    has: page.getByRole('heading', { name: 'Playing with others' }),
+  const theory = page.locator('section', { has: page.getByRole('heading', { name: 'Theory' }) });
+  const playing = page.locator('section', {
+    has: page.getByRole('heading', { name: 'Playing the Banjo' }),
   });
-  await expect(group.getByRole('link', { name: '15. Vamping', exact: true })).toHaveAttribute(
+  await expect(theory.getByRole('listitem')).toHaveCount(9);
+  await expect(playing.getByRole('listitem')).toHaveCount(16);
+  await expect(playing.getByRole('link', { name: '15 Vamping', exact: true })).toHaveAttribute(
     'href',
     /the-vamp\/$/,
   );
-  await expect(group.getByRole('link', { name: 'The vamp', exact: true })).toHaveCount(0);
+  // One link for each module, not for each page.
+  await expect(playing.getByRole('link', { name: 'The vamp', exact: true })).toHaveCount(0);
 });

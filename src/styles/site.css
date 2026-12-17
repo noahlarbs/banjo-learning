@@ -32,6 +32,12 @@ select {
   max-width: 76rem;
   margin: 0 auto;
 }
+.shell.with-directory {
+  max-width: none;
+}
+.with-directory main {
+  max-width: 70rem;
+}
 main {
   min-width: 0;
   padding: 1rem 1.25rem;
@@ -169,7 +175,7 @@ h3 {
   display: none;
 }
 .hero p {
-  margin: 0.25rem 0 2rem;
+  margin: -1.5rem 0 2rem;
   font-size: 1.1rem;
 }
 @media (max-width: 899px) {
@@ -178,15 +184,17 @@ h3 {
   }
   .roots-big {
     width: calc(100% - 2 * var(--edge));
-    height: 80px;
-    background-size: 490px auto;
-    background-repeat: no-repeat;
+    height: 92px;
+    background: var(--roots-top) 0 0 / 490px 92px no-repeat;
   }
   .home main {
     padding-left: 1.25rem;
   }
   .hero {
-    padding-top: 64px;
+    padding-top: 84px;
+  }
+  .hero p {
+    margin-top: 0.75rem;
   }
   .hero h1 .wide {
     display: none;
@@ -389,10 +397,17 @@ h3 {
   .directory .brand {
     flex-basis: calc(100% + 2rem);
   }
+  .brand-roots {
+    height: 92px;
+    background: var(--roots-top) 0 0 / 490px 92px no-repeat;
+  }
+  .brand-title {
+    margin-left: 0.5rem;
+  }
   .directory label {
     position: absolute;
     right: 1rem;
-    top: calc(96px + 0.75rem);
+    top: calc(92px + 0.75rem);
     display: inline-block;
     border: 1px solid var(--line);
     border-radius: 0.4rem;
