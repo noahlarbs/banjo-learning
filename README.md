@@ -1,4 +1,4 @@
-# Banjo catalog
+# Theoretically Banjo
 
 A library of banjo music theory, with tabs, exercises, and drills.
 

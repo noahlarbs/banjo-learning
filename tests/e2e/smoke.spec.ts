@@ -5,7 +5,7 @@ test('home page opens under the GitHub Pages path, with no errors', async ({ pag
   page.on('pageerror', (e) => errors.push(e.message));
   const response = await page.goto('./');
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Banjo catalog');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Theoretically Banjo');
   expect(errors).toEqual([]);
 });
 

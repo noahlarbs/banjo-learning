@@ -31,36 +31,12 @@ export type ModuleNumber = keyof typeof MODULES;
 
 export const isModule = (value: number): value is ModuleNumber => value in MODULES;
 
-/** What each theory module is about, in a line or two. */
-export const THEORY: Partial<Record<ModuleNumber, string>> = {
-  1: 'There are 12 notes, and one fret is one half step. Learn their names and where they sit.',
-  2: 'Notes happen on a steady beat. Count it, split it, and fill it with rolls.',
-  3: 'An interval is the distance between two notes. On banjo, you can count it in frets.',
-  4: 'Start on a root note and climb in a set pattern. The numbers 1 to 7 are degrees.',
-  5: 'Change the pattern from the root note, and the sound turns darker.',
-  6: 'Play degrees 1, 3, and 5 together and you have a chord.',
-  7: 'Which chords belong together, and why each key has its sharps or flats.',
-  8: 'Add one more note to a triad for a new color.',
-};
+/** Modules 1 to 9 are theory. The rest are about playing the banjo. */
+export const THEORY_MODULES: ModuleNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
-/** The modules after the theory. */
-export const GROUPS: { name: string; from: ModuleNumber; to: ModuleNumber; about: string }[] = [
-  {
-    name: 'Technique and style',
-    from: 9,
-    to: 14,
-    about: 'Modes, rolls, left hand, Scruggs, melodic, and single-string playing.',
-  },
-  {
-    name: 'Playing with others',
-    from: 15,
-    to: 20,
-    about: 'Vamping, backup, fills, kickoffs, endings, and jam skills.',
-  },
-  {
-    name: 'Making music',
-    from: 21,
-    to: 25,
-    about: 'Find a melody, build a solo, improvise, and write harmony.',
-  },
+/** The modules about playing, in the order they are shown. */
+export const GROUPS: { name: string; from: ModuleNumber; to: ModuleNumber }[] = [
+  { name: 'Technique and style', from: 10, to: 14 },
+  { name: 'Playing with others', from: 15, to: 20 },
+  { name: 'Making music', from: 21, to: 25 },
 ];

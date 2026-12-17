@@ -8,9 +8,12 @@ interface Props {
   directory?: boolean;
   /** The id of the topic page being shown. */
   current?: string;
+  /** Draw the roots in the corner, for the home page. */
+  roots?: boolean;
 }
 
-const { title, directory = true, current } = Astro.props;
+const { title, directory = true, current, roots = false } = Astro.props;
+import { withBase } from '../lib/url';
 ---
 
 <!doctype html>
@@ -20,7 +23,14 @@ const { title, directory = true, current } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
   </head>
-  <body>
+  <body class:list={{ home: roots }}>
+    {roots && (
+      <div
+        class="roots-big"
+        aria-hidden="true"
+        style={`--roots: url(${withBase('img/roots.png')})`}
+      />
+    )}
     <div class:list={['shell', { 'with-directory': directory }]}>
       {directory && <Directory current={current} />}
       <main>

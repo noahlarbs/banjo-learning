@@ -1,5 +1,5 @@
 ---
-import { GROUPS, MODULES, THEORY, type ModuleNumber } from '../lib/modules';
+import { GROUPS, MODULES, THEORY_MODULES, type ModuleNumber } from '../lib/modules';
 import { allPages } from '../lib/pages';
 import { withBase } from '../lib/url';
 
@@ -7,20 +7,32 @@ import { withBase } from '../lib/url';
 const { current } = Astro.props as { current?: string };
 const pages = await allPages();
 const here = pages.find((p) => p.id === current)?.data.module;
-const theory = (Object.keys(THEORY) as `${ModuleNumber}`[]).map(Number) as ModuleNumber[];
 const pagesOf = (number: number) => pages.filter((p) => p.data.module === number);
+const range = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => (from + i) as ModuleNumber);
 ---
 
 <div class="directory">
   <a class="brand" href={withBase()}>
-    Banjo catalog
+    <span
+      class="brand-roots"
+      aria-hidden="true"
+      style={`--roots: url(${withBase('img/roots.png')})`}
+    ></span>
+    <img
+      class="brand-title"
+      src={withBase('img/title.png')}
+      alt="Theoretically Banjo"
+      width="233"
+      height="68"
+    />
   </a>
   <input type="checkbox" id="menu" />
   <label for="menu">Modules</label>
   <nav aria-label="Modules">
     <p class="kicker">Theory</p>
     <ul>
-      {theory.map((number) => {
+      {THEORY_MODULES.map((number) => {
         const own = pagesOf(number);
         return (
           <li>
@@ -50,21 +62,20 @@ const pagesOf = (number: number) => pages.filter((p) => p.data.module === number
         );
       })}
     </ul>
-    <p class="kicker">More</p>
+    <p class="kicker">Playing the Banjo</p>
     <ul>
       {GROUPS.map((group) => (
         <li>
           {group.name}
           <ul>
-            {Array.from({ length: group.to - group.from + 1 }, (_, i) => group.from + i)
+            {range(group.from, group.to)
               .filter((number) => pagesOf(number).length > 0)
               .map((number) => {
                 const own = pagesOf(number);
-                const name = `${number}. ${MODULES[number as ModuleNumber]}`;
                 return (
                   <li>
                     <a class:list={{ here: here === number }} href={withBase(`${own[0]!.id}/`)}>
-                      {name}
+                      {`${number}. ${MODULES[number]}`}
                     </a>
                     {here === number && (
                       <ul>

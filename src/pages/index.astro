@@ -1,33 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
-import { GROUPS, MODULES, THEORY, type ModuleNumber } from '../lib/modules';
+import { GROUPS, MODULES, THEORY_MODULES, type ModuleNumber } from '../lib/modules';
 import { allPages } from '../lib/pages';
 import { withBase } from '../lib/url';
 
 const pages = await allPages();
-const modules = (Object.keys(THEORY).map(Number) as ModuleNumber[]).map((number) => ({
-  number,
-  name: MODULES[number],
-  about: THEORY[number],
-  pages: pages.filter((p) => p.data.module === number),
-}));
-
-/** The modules in a group, each with its pages. Unbuilt modules have none. */
-const modulesIn = (group: (typeof GROUPS)[number]) =>
-  Array.from({ length: group.to - group.from + 1 }, (_, i) => (group.from + i) as ModuleNumber).map(
-    (number) => ({
-      number,
-      name: MODULES[number],
-      pages: pages.filter((p) => p.data.module === number),
-    }),
-  );
+const row = (number: ModuleNumber) => {
+  const own = pages.filter((p) => p.data.module === number);
+  return { number, name: MODULES[number], href: own[0] ? withBase(`${own[0].id}/`) : undefined };
+};
+const theory = THEORY_MODULES.map(row);
+const playing = Array.from(
+  { length: GROUPS.at(-1)!.to - GROUPS[0]!.from + 1 },
+  (_, i) => (GROUPS[0]!.from + i) as ModuleNumber,
+).map(row);
 ---
 
-<Base title="Banjo catalog" directory={false}>
-  <h1>Banjo catalog</h1>
-  <p>Banjo theory, built up one idea at a time, with tabs to play along the way.</p>
+<Base title="Theoretically Banjo" directory={false} roots>
+  <header class="hero">
+    <h1>
+      <span class="sr">Theoretically Banjo</span>
+      <img class="wide" src={withBase('img/title.png')} alt="" width="233" height="68" />
+      <span class="stacked">
+        <img src={withBase('img/title-top.png')} alt="" width="165" height="68" />
+        <img src={withBase('img/title-bottom.png')} alt="" width="78" height="68" />
+      </span>
+    </h1>
+    <p>A library of banjo music theory: topics, tabs, exercises, and drills.</p>
+  </header>
 
-  <h2 class="kicker">Tools</h2>
+  <h2>Tools</h2>
   <ul class="cards tools">
     <li>
       <h3>
@@ -63,56 +65,50 @@ const modulesIn = (group: (typeof GROUPS)[number]) =>
     </li>
   </ul>
 
-  <h2 class="kicker">Theory, in order</h2>
-  <ol class="cards modules">
-    {modules.map((m) => (
-      <li value={m.number}>
-        {m.pages.length === 0 && <span class="status">Coming</span>}
-        <h3>
-          {m.number}. {m.name}
-        </h3>
-        <p>{m.about}</p>
-        <ul>
-          {m.pages.map((p) => (
-            <li>
-              <a href={withBase(`${p.id}/`)}>{p.data.title}</a>
-            </li>
-          ))}
-        </ul>
-      </li>
-    ))}
-  </ol>
-
-  <h2 class="kicker">After the theory</h2>
-  <ul class="cards">
-    {GROUPS.map((group) => (
-      <li>
-        <h3>{group.name}</h3>
-        <p>{group.about}</p>
-        <ul class="module-list">
-          {modulesIn(group).map((m) => (
-            <li>
-              {m.pages.length ? (
-                <>
-                  <a href={withBase(`${m.pages[0]!.id}/`)}>{`${m.number}. ${m.name}`}</a>
-                  <span class="count">
-                    {m.pages.length} {m.pages.length === 1 ? 'page' : 'pages'}
-                  </span>
-                </>
-              ) : (
-                <span class="coming">{`${m.number}. ${m.name}`}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </li>
-    ))}
-    <li>
-      <span class="status">Coming</span>
-      <h3>Tune library</h3>
-      <p>Whole tunes, each with melody, backup, a solo, and links to the theory inside.</p>
-    </li>
-  </ul>
+  <div class="module-columns">
+    <section aria-labelledby="theory">
+      <h2 id="theory">Theory</h2>
+      <ol>
+        {theory.map((m) => (
+          <li value={m.number}>
+            {m.href ? (
+              <a href={m.href}>
+                <span class="num">{m.number}</span>
+                {m.name}
+              </a>
+            ) : (
+              <span class="coming">
+                <span class="num">{m.number}</span>
+                {m.name}
+                <small>soon</small>
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section aria-labelledby="playing">
+      <h2 id="playing">Playing the Banjo</h2>
+      <ol>
+        {playing.map((m) => (
+          <li value={m.number}>
+            {m.href ? (
+              <a href={m.href}>
+                <span class="num">{m.number}</span>
+                {m.name}
+              </a>
+            ) : (
+              <span class="coming">
+                <span class="num">{m.number}</span>
+                {m.name}
+                <small>soon</small>
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
   <p>
     <a href={withBase('sound-test/')}>Sound test</a>
   </p>
