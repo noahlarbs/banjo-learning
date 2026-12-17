@@ -10,6 +10,7 @@ import Part from '../../components/Part.astro';
 import Practice from '../../components/Practice.astro';
 import Read from '../../components/Read.astro';
 import FindNote from '../../components/FindNote';
+import NameNote from '../../components/NameNote';
 import NoteNeck from '../../components/NoteNeck';
 import TopicTab from '../../components/TopicTab.astro';
 
@@ -83,6 +84,10 @@ Every note on every string. The 5th string starts at fret 5. Its open G sits the
 Find each note anywhere on the neck. Many notes are in more than one place. Try the 5th string too.
 
 <FindNote client:load start="A" />
+
+Now the other way around. The neck shows a dot. Name its note.
+
+<NameNote client:load />
 
 </Part>
 
