@@ -12,7 +12,7 @@
 body {
   margin: 0;
   padding: var(--edge);
-  font-family: system-ui, sans-serif;
+  font-family: 'Bitter Variable', Georgia, serif;
   line-height: 1.5;
 }
 body::before {
@@ -27,6 +27,9 @@ a,
 button,
 select {
   color: inherit;
+}
+select {
+  font-family: inherit;
 }
 .shell {
   max-width: 76rem;
