@@ -1,5 +1,6 @@
 ---
 import Directory from '../components/Directory.astro';
+import '@fontsource-variable/bitter';
 import '../styles/site.css';
 
 interface Props {
@@ -30,6 +31,17 @@ import { withBase } from '../lib/url';
         aria-hidden="true"
         style={`--roots: url(${withBase('img/roots.png')}); --roots-top: url(${withBase('img/roots-top.png')})`}
       />
+    )}
+    {roots && (
+      <div
+        class="banjos"
+        aria-hidden="true"
+        style={`--banjo-a: url(${withBase('img/banjo-a.png')}); --banjo-b: url(${withBase('img/banjo-b.png')}); --banjo-c: url(${withBase('img/banjo-c.png')})`}
+      >
+        <span class="banjo-a" />
+        <span class="banjo-b" />
+        <span class="banjo-c" />
+      </div>
     )}
     <div class:list={['shell', { 'with-directory': directory }]}>
       {directory && <Directory current={current} />}

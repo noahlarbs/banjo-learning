@@ -12,7 +12,7 @@
 body {
   margin: 0;
   padding: var(--edge);
-  font-family: system-ui, sans-serif;
+  font-family: 'Bitter Variable', Georgia, serif;
   line-height: 1.5;
 }
 body::before {
@@ -27,6 +27,9 @@ a,
 button,
 select {
   color: inherit;
+}
+select {
+  font-family: inherit;
 }
 .shell {
   max-width: 76rem;
@@ -127,13 +130,13 @@ h3 {
   white-space: nowrap;
 }
 .home {
-  --px: 4;
+  --px: 2;
   --tp: 3;
+  --banjo-px: 3;
   position: relative;
 }
 @media (max-width: 1199px) {
   .home {
-    --px: 3;
     --tp: 2;
   }
 }
@@ -153,11 +156,50 @@ h3 {
 }
 .home main {
   box-sizing: border-box;
-  max-width: calc(var(--px) * 40px + 70rem);
-  padding: 1rem 1.5rem 2rem calc(var(--px) * 40px + 1.5rem);
+  max-width: 1108px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 5rem;
+}
+/* Three big pixel banjos, at different angles. They sit in the same centered column as the content. */
+.banjos {
+  position: absolute;
+  top: var(--edge);
+  bottom: var(--edge);
+  left: 50%;
+  width: min(1108px, calc(100% - 2 * var(--edge)));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.banjos span {
+  position: absolute;
+  width: calc(48px * var(--banjo-px));
+  height: calc(48px * var(--banjo-px));
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+.banjos .banjo-a {
+  top: 27px;
+  right: 0;
+  background-image: var(--banjo-a);
+}
+.banjos .banjo-b {
+  bottom: 24px;
+  right: 2px;
+  background-image: var(--banjo-b);
+}
+.banjos .banjo-c {
+  bottom: 150px;
+  left: 102px;
+  background-image: var(--banjo-c);
+}
+@media (max-width: 1259px) {
+  /* Narrower screens: keep the content clear of the roots on the left. */
+  .home main {
+    padding-left: calc(var(--px) * 42px + 1.5rem);
+  }
 }
 .hero {
-  padding-top: calc(var(--px) * 33px - 1.5rem);
+  padding-top: 4.5rem;
 }
 .hero h1 {
   margin: 0;
@@ -167,9 +209,10 @@ h3 {
   image-rendering: pixelated;
 }
 .hero h1 .wide {
+  display: block;
   width: calc(233px * var(--tp));
   height: auto;
-  margin-left: calc(var(--px) * 15px);
+  margin: 0 auto;
 }
 .hero h1 .stacked {
   display: none;
@@ -177,6 +220,7 @@ h3 {
 .hero p {
   margin: -1.5rem 0 2rem;
   font-size: 1.1rem;
+  text-align: center;
 }
 @media (max-width: 899px) {
   .home {
@@ -187,14 +231,18 @@ h3 {
     height: 92px;
     background: var(--roots-top) 0 0 / 490px 92px no-repeat;
   }
+  .banjos {
+    display: none;
+  }
   .home main {
-    padding-left: 1.25rem;
+    padding: 1rem 1.25rem 2rem;
   }
   .hero {
     padding-top: 84px;
   }
   .hero p {
     margin-top: 0.75rem;
+    text-align: left;
   }
   .hero h1 .wide {
     display: none;
