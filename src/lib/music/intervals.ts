@@ -1,3 +1,4 @@
+import { Note } from 'tonal';
 import { positions, type Position } from './neck';
 import { pitchAt } from './tuning';
 
@@ -28,6 +29,13 @@ export function intervalName(steps: number): string {
   return octaves === 0
     ? name
     : `${name}, plus ${octaves === 1 ? 'an octave' : `${octaves} octaves`}`;
+}
+
+/** Half steps up from a note name, such as G, to a pitch in any octave: 0 to 11. */
+export function stepsUpFrom(root: string, midi: number): number {
+  const chroma = Note.chroma(root);
+  if (chroma === undefined || Number.isNaN(chroma)) throw new RangeError(`Bad note: ${root}`);
+  return (((midi - chroma) % 12) + 12) % 12;
 }
 
 /** Half steps from one place on the neck to another. Below 0 means the second is lower. */
