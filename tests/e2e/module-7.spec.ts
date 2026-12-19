@@ -5,7 +5,7 @@ const PAGES = [
     path: 'keys-and-signatures',
     title: 'Keys and their sharps',
     tabs: 2,
-    drill: 'Find the degree',
+    drill: 'Name the sharps',
   },
   { path: 'chords-in-a-key', title: 'Chords in a key', tabs: 2, drill: 'Name the chord number' },
   {
@@ -57,6 +57,43 @@ test('name the chord number checks the answer', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(drill.getByTestId('answer')).toHaveText('Yes. In G, C is the 4 chord.');
   await expect(drill).toContainText('1 right in 2 tries');
+});
+
+test('name the sharps asks for the sharps, then for the key', async ({ page }) => {
+  await page.goto('./keys-and-signatures/');
+  await show(page, 'Drill');
+  const drill = page.getByRole('region', { name: 'Name the sharps' });
+  await expect(drill.getByTestId('ask')).toHaveText('D major');
+
+  const signs = drill.getByRole('group', { name: 'Sharps and flats' });
+  const check = drill.getByRole('button', { name: 'Check' });
+  await signs.getByText('F#', { exact: true }).click();
+  await signs.getByText('G#', { exact: true }).click();
+  await check.click();
+  await expect(drill.getByTestId('answer')).toHaveText(
+    'No. G# is not in it. 1 more is missing. Try again.',
+  );
+  await signs.getByText('G#', { exact: true }).click();
+  await signs.getByText('C#', { exact: true }).click();
+  await check.click();
+  await expect(drill.getByTestId('answer')).toHaveText('Yes. D major has F# and C#.');
+  await expect(drill).toContainText('1 right in 2 tries');
+
+  // The next question turns it around: name the key.
+  await drill.getByRole('button', { name: 'Next' }).click();
+  const keys = drill.getByRole('group', { name: 'Keys' });
+  await expect(keys).toBeVisible();
+  const ask = (await drill.getByTestId('ask').textContent())!;
+  const key = {
+    'no sharps or flats': 'C',
+    'F#': 'G',
+    'F#, C# and G#': 'A',
+    'F#, C#, G# and D#': 'E',
+    Bb: 'F',
+    'Bb and Eb': 'Bb',
+  }[ask]!;
+  await keys.getByRole('button', { name: key, exact: true }).click();
+  await expect(drill.getByTestId('answer')).toContainText(`Yes. ${key} major has`);
 });
 
 test('the neck shows minor chords in the key', async ({ page }) => {
