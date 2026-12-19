@@ -10,10 +10,13 @@ const row = (number: ModuleNumber) => {
   return { number, name: MODULES[number], href: own[0] ? withBase(`${own[0].id}/`) : undefined };
 };
 const theory = THEORY_MODULES.map(row);
-const playing = Array.from(
-  { length: GROUPS.at(-1)!.to - GROUPS[0]!.from + 1 },
-  (_, i) => (GROUPS[0]!.from + i) as ModuleNumber,
-).map(row);
+const groups = GROUPS.map((group) => ({
+  name: group.name,
+  modules: Array.from(
+    { length: group.to - group.from + 1 },
+    (_, i) => (group.from + i) as ModuleNumber,
+  ).map(row),
+}));
 ---
 
 <Base title="Theoretically Banjo" directory={false} roots>
@@ -89,24 +92,29 @@ const playing = Array.from(
     </section>
     <section aria-labelledby="playing">
       <h2 id="playing">Playing the Banjo</h2>
-      <ol>
-        {playing.map((m) => (
-          <li value={m.number}>
-            {m.href ? (
-              <a href={m.href}>
-                <span class="num">{m.number}</span>
-                {m.name}
-              </a>
-            ) : (
-              <span class="coming">
-                <span class="num">{m.number}</span>
-                {m.name}
-                <small>soon</small>
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
+      {groups.map((group) => (
+        <>
+          <h3 class="kicker">{group.name}</h3>
+          <ol>
+            {group.modules.map((m) => (
+              <li value={m.number}>
+                {m.href ? (
+                  <a href={m.href}>
+                    <span class="num">{m.number}</span>
+                    {m.name}
+                  </a>
+                ) : (
+                  <span class="coming">
+                    <span class="num">{m.number}</span>
+                    {m.name}
+                    <small>soon</small>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </>
+      ))}
     </section>
   </div>
   <p>

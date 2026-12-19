@@ -17,6 +17,11 @@ test('home page lists every module by name, in two columns', async ({ page }) =>
   });
   await expect(theory.getByRole('listitem')).toHaveCount(9);
   await expect(playing.getByRole('listitem')).toHaveCount(16);
+  await expect(playing.getByRole('heading', { level: 3 })).toHaveText([
+    'Technique and style',
+    'Playing with others',
+    'Making music',
+  ]);
   await expect(playing.getByRole('link', { name: '15 Vamping', exact: true })).toHaveAttribute(
     'href',
     /the-vamp\/$/,
