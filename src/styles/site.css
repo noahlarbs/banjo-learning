@@ -337,6 +337,48 @@ h3 {
   }
 }
 
+/* The drills page: a menu by topic, and one drill at a time */
+.drills {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.drill-menu summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.drill-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.drill-menu .topic {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.drill-menu a {
+  display: block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.25rem;
+  text-decoration: none;
+}
+.drill-menu a:hover {
+  background: var(--soft);
+}
+.drill-menu a[aria-current] {
+  background: var(--accent);
+  color: #fff;
+}
+@media (max-width: 699px) {
+  .drills {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
 /* A topic page */
 .need,
 .pager {

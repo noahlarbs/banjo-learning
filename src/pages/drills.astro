@@ -1,19 +1,224 @@
 ---
+import BuildChord from '../components/BuildChord';
+import EarDrill from '../components/EarDrill';
 import FindDegree from '../components/FindDegree';
+import FindInterval from '../components/FindInterval';
+import FindKey from '../components/FindKey';
+import FindMelody from '../components/FindMelody.astro';
 import FindNote from '../components/FindNote';
+import FindShape from '../components/FindShape';
+import FollowChanges from '../components/FollowChanges';
+import HarmonyMaker from '../components/HarmonyMaker';
+import HearChange from '../components/HearChange';
 import HearChord from '../components/HearChord';
+import HearMove from '../components/HearMove';
 import KeyPicker from '../components/KeyPicker';
+import KeySharps from '../components/KeySharps';
+import MelodicPath from '../components/MelodicPath';
+import MelodyHunter from '../components/MelodyHunter';
+import NameChord from '../components/NameChord';
+import NameNote from '../components/NameNote';
+import NameRoll from '../components/NameRoll';
+import PracticeRoom from '../components/PracticeRoom';
+import TapBeat from '../components/TapBeat';
 import Base from '../layouts/Base.astro';
+import { GROUPS, MODULES, THEORY_MODULES, type ModuleNumber } from '../lib/modules';
+
+/** Every drill on the site, once, under the module that teaches it. Ids match the slots below. */
+const DRILLS: { id: string; title: string; module: ModuleNumber }[] = [
+  { id: 'find-the-note', title: 'Find the note', module: 1 },
+  { id: 'name-the-note', title: 'Name the note', module: 1 },
+  { id: 'tap-the-beat', title: 'Tap the beat', module: 2 },
+  { id: 'find-the-interval', title: 'Find the interval', module: 3 },
+  { id: 'find-the-degree', title: 'Find the degree', module: 4 },
+  { id: 'build-a-triad', title: 'Build the chord: triads', module: 6 },
+  { id: 'name-the-sharps', title: 'Name the sharps', module: 7 },
+  { id: 'name-the-chord-number', title: 'Name the chord number', module: 7 },
+  { id: 'build-a-bigger-chord', title: 'Build the chord: bigger chords', module: 8 },
+  { id: 'find-the-degree-in-a-mode', title: 'Find the degree in a mode', module: 9 },
+  { id: 'name-the-roll', title: 'Name the roll', module: 10 },
+  { id: 'hear-the-move', title: 'Hear the move', module: 11 },
+  { id: 'find-the-melody-note', title: 'Find the melody note', module: 12 },
+  { id: 'melodic-fingering', title: 'Melodic fingering', module: 13 },
+  { id: 'chop-on-the-off-beat', title: 'Chop on the off-beat', module: 15 },
+  { id: 'follow-the-changes', title: 'Follow the changes', module: 16 },
+  { id: 'find-the-shape', title: 'Find the shape', module: 17 },
+  { id: 'hear-the-change', title: 'Hear the change', module: 18 },
+  { id: 'start-on-the-pickup', title: 'Start on the pickup', module: 19 },
+  { id: 'find-the-key', title: 'Find the key', module: 20 },
+  { id: 'melody-hunter', title: 'Melody hunter', module: 21 },
+  { id: 'practice-room', title: 'Practice room', module: 23 },
+  { id: 'harmony-maker', title: 'Harmony maker', module: 24 },
+  { id: 'hear-the-interval', title: 'Hear the interval', module: 25 },
+  { id: 'hear-the-chord-quality', title: 'Hear the chord quality', module: 25 },
+  { id: 'hear-the-chord', title: 'Hear the chord', module: 25 },
+  { id: 'hear-the-bass-note', title: 'Hear the bass note', module: 25 },
+];
+
+const range = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => (from + i) as ModuleNumber);
+const topics = (numbers: ModuleNumber[]) =>
+  numbers
+    .map((number) => ({
+      number,
+      name: MODULES[number],
+      drills: DRILLS.filter((d) => d.module === number),
+    }))
+    .filter((t) => t.drills.length > 0);
+const menu = [
+  { name: 'Theory', topics: topics(THEORY_MODULES) },
+  ...GROUPS.map((g) => ({ name: g.name, topics: topics(range(g.from, g.to)) })),
+];
 ---
 
 <Base title="Drills · Theoretically Banjo">
   <h1>Drills</h1>
-  <FindNote client:load />
-  <p>
-    A <strong>degree</strong> is a note's number in the key: the root note is 1. The drills below
-    follow the key.
-  </p>
-  <KeyPicker client:load />
-  <FindDegree client:load />
-  <HearChord client:load />
+  <div class="drills">
+    <details class="drill-menu" open>
+      <summary>All drills</summary>
+      <nav aria-label="Drills">
+        {menu.map((group) => (
+          <>
+            <p class="kicker">{group.name}</p>
+            <ul>
+              {group.topics.map((topic) => (
+                <li>
+                  <span class="topic">
+                    {topic.number}. {topic.name}
+                  </span>
+                  <ul>
+                    {topic.drills.map((d) => (
+                      <li>
+                        <a href={`#${d.id}`}>{d.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </nav>
+    </details>
+
+    <div class="drill-slots">
+      <div class="drill-slot" data-drill="find-the-note">
+        <FindNote client:load />
+      </div>
+      <div class="drill-slot" data-drill="name-the-note">
+        <NameNote client:load />
+      </div>
+      <div class="drill-slot" data-drill="tap-the-beat">
+        <TapBeat client:load />
+      </div>
+      <div class="drill-slot" data-drill="find-the-interval">
+        <FindInterval client:load />
+      </div>
+      <div class="drill-slot" data-drill="find-the-degree">
+        <p>
+          A <strong>degree</strong> is a note's number in the key: the root note is 1. This drill
+          follows the key.
+        </p>
+        <KeyPicker client:load />
+        <FindDegree client:load />
+      </div>
+      <div class="drill-slot" data-drill="build-a-triad">
+        <BuildChord client:load qualities={['major', 'minor', 'diminished', 'augmented']} />
+      </div>
+      <div class="drill-slot" data-drill="name-the-sharps">
+        <KeySharps client:load />
+      </div>
+      <div class="drill-slot" data-drill="name-the-chord-number">
+        <NameChord client:load />
+      </div>
+      <div class="drill-slot" data-drill="build-a-bigger-chord">
+        <BuildChord
+          client:load
+          qualities={['7', 'maj7', 'm7', '6', 'add9', '9', 'sus2', 'sus4']}
+          start={{ root: 'D', quality: '7' }}
+        />
+      </div>
+      <div class="drill-slot" data-drill="find-the-degree-in-a-mode">
+        <FindDegree client:load root="G" scale="mixolydian" />
+      </div>
+      <div class="drill-slot" data-drill="name-the-roll">
+        <NameRoll client:load />
+      </div>
+      <div class="drill-slot" data-drill="hear-the-move">
+        <HearMove client:load />
+      </div>
+      <div class="drill-slot" data-drill="find-the-melody-note">
+        <FindMelody
+          ids={['scruggs-g-1-slide', 'scruggs-g-2-hammer', 'scruggs-g-3-forward-reverse']}
+        />
+      </div>
+      <div class="drill-slot" data-drill="melodic-fingering">
+        <MelodicPath client:load />
+      </div>
+      <div class="drill-slot" data-drill="chop-on-the-off-beat">
+        <TapBeat client:load sound="chop" />
+      </div>
+      <div class="drill-slot" data-drill="follow-the-changes">
+        <FollowChanges client:load chords={['G', 'C', 'D']} />
+      </div>
+      <div class="drill-slot" data-drill="find-the-shape">
+        <FindShape client:load />
+      </div>
+      <div class="drill-slot" data-drill="hear-the-change">
+        <HearChange client:load />
+      </div>
+      <div class="drill-slot" data-drill="start-on-the-pickup">
+        <TapBeat client:load sound="pickup" />
+      </div>
+      <div class="drill-slot" data-drill="find-the-key">
+        <FindKey client:load />
+      </div>
+      <div class="drill-slot" data-drill="melody-hunter">
+        <MelodyHunter client:load phrase="twinkle" />
+      </div>
+      <div class="drill-slot" data-drill="practice-room">
+        <PracticeRoom client:load start="chord notes" />
+      </div>
+      <div class="drill-slot" data-drill="harmony-maker">
+        <HarmonyMaker client:load />
+      </div>
+      <div class="drill-slot" data-drill="hear-the-interval">
+        <EarDrill client:load kind="interval" />
+      </div>
+      <div class="drill-slot" data-drill="hear-the-chord-quality">
+        <EarDrill client:load kind="quality" />
+      </div>
+      <div class="drill-slot" data-drill="hear-the-chord">
+        <HearChord client:load />
+      </div>
+      <div class="drill-slot" data-drill="hear-the-bass-note">
+        <EarDrill client:load kind="bass" />
+      </div>
+    </div>
+  </div>
 </Base>
+
+<script>
+  // Show one drill at a time: the one named after # in the address, or else the first.
+  const slots = [...document.querySelectorAll<HTMLElement>('.drill-slot')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.drill-menu a')];
+  const menu = document.querySelector<HTMLDetailsElement>('.drill-menu')!;
+  const phone = matchMedia('(max-width: 699px)');
+
+  function show() {
+    const wanted = location.hash.slice(1);
+    const current = slots.find((s) => s.dataset.drill === wanted) ?? slots[0]!;
+    for (const slot of slots) slot.hidden = slot !== current;
+    for (const link of links) {
+      if (link.hash === `#${current.dataset.drill}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  // On a phone the menu folds away once you pick, so the drill is in view.
+  for (const link of links)
+    link.addEventListener('click', () => phone.matches && (menu.open = false));
+  if (phone.matches && location.hash) menu.open = false;
+  addEventListener('hashchange', show);
+  show();
+</script>
