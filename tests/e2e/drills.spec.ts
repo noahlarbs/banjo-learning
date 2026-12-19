@@ -3,8 +3,33 @@ import { expect, ready, show, test } from './test';
 
 const spot = (drill: Locator, name: string) => drill.getByRole('button', { name, exact: true });
 
+test('the drills menu shows one drill at a time, and every drill loads', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('./drills/');
+  await ready(page);
+  await expect(page.getByRole('navigation', { name: 'Drills' }).getByRole('link')).toHaveCount(27);
+  // On a phone the menu folds shut after each pick, so find the links even when hidden.
+  const links = page.locator('.drill-menu a');
+
+  // With no choice yet, the first drill shows.
+  await expect(page.locator('.drill-slot:not([hidden])')).toHaveCount(1);
+  await expect(page.getByRole('region', { name: 'Find the note' })).toBeVisible();
+
+  for (let i = 0; i < 27; i++) {
+    const link = links.nth(i);
+    if (!(await link.isVisible())) await page.locator('.drill-menu summary').click();
+    await link.click();
+    await expect(link).toHaveAttribute('aria-current', 'true');
+    const shown = page.locator('.drill-slot:not([hidden])');
+    await expect(shown).toHaveCount(1);
+    await expect(shown.locator('section.drill')).toBeVisible();
+  }
+  expect(errors).toEqual([]);
+});
+
 test('find the degree works by tap and by keyboard', async ({ page }) => {
-  await page.goto('./drills/?key=G');
+  await page.goto('./drills/?key=G#find-the-degree');
   await ready(page);
   const drill = page.getByRole('region', { name: 'Find the degree' });
   await expect(drill.getByTestId('ask')).toHaveText('1');
@@ -22,7 +47,7 @@ test('find the degree works by tap and by keyboard', async ({ page }) => {
 });
 
 test('find the degree on the drills page asks for 4 and 7', async ({ page }) => {
-  await page.goto('./drills/?key=G');
+  await page.goto('./drills/?key=G#find-the-degree');
   const drill = page.getByRole('region', { name: 'Find the degree' });
   const seen = new Set<string>();
   for (let i = 0; i < 100 && !(seen.has('4') && seen.has('7')); i++) {
@@ -33,7 +58,7 @@ test('find the degree on the drills page asks for 4 and 7', async ({ page }) => 
   expect(seen).toContain('7');
 
   // The 7 in G is F#: string 1, fret 4.
-  await page.goto('./drills/?key=G');
+  await page.goto('./drills/?key=G#find-the-degree');
   for (let i = 0; i < 100; i++) {
     if ((await drill.getByTestId('ask').textContent()) === '7') break;
     await drill.getByRole('button', { name: 'Skip' }).click();
@@ -55,7 +80,7 @@ test('find the degree on the major pentatonic page skips 4 and 7', async ({ page
 test('hear the chord accepts the right answer', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('./drills/?key=D');
+  await page.goto('./drills/?key=D#hear-the-chord');
   const drill = page.getByRole('region', { name: 'Hear the chord' });
   await drill.getByRole('button', { name: 'Start' }).click();
 
