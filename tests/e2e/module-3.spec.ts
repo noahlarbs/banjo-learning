@@ -40,32 +40,38 @@ test('find the interval works by tap and by keyboard', async ({ page }) => {
   await show(page, 'Drill');
   const drill = page.getByRole('region', { name: 'Find the interval' });
   await expect(drill.getByTestId('root')).toHaveText('G');
-  await expect(drill.getByTestId('ask')).toHaveText('a major 3rd (4 half steps)');
+  await expect(drill.getByTestId('ask')).toHaveText('major 3rd');
+  // No note is marked until you tap one.
+  await expect(drill.locator('.mark')).toHaveCount(0);
 
   await spot(drill, 'String 2, fret 1').click();
   await expect(drill.getByTestId('answer')).toHaveText(
-    'No. String 2, fret 1 is C, 5 half steps up: perfect 4th. Try again.',
+    'No. String 2, fret 1 is C, a perfect 4th above G. Try again.',
   );
   await spot(drill, 'String 3, fret 4').focus();
   await page.keyboard.press('Enter');
   await expect(drill.getByTestId('answer')).toHaveText(
-    'Yes. String 3, fret 4 is B, 4 half steps above G: a major 3rd.',
+    'Yes. String 3, fret 4 is B, a major 3rd above G.',
   );
   await expect(drill).toContainText('1 right in 2 tries');
 
   await drill.getByRole('button', { name: 'Next' }).click();
-  await expect(drill.getByTestId('ask')).toHaveText('a minor 3rd (3 half steps)');
+  await expect(drill.getByTestId('ask')).toHaveText('minor 3rd');
 });
 
-test('find the interval warns about the octave and notes below', async ({ page }) => {
+test('find the interval takes the note from any G, and hints in half steps', async ({ page }) => {
   await page.goto('./counting-frets/');
   await show(page, 'Drill');
   const drill = page.getByRole('region', { name: 'Find the interval' });
-  await expect(drill.getByTestId('ask')).toHaveText('4 half steps');
+  await expect(drill.getByTestId('ask')).toHaveText('major 3rd');
+  await expect(drill.getByTestId('hint')).toHaveText('');
+  await drill.getByRole('button', { name: 'Hint' }).click();
+  await expect(drill.getByTestId('hint')).toHaveText('A major 3rd is 4 half steps.');
+  // String 1, fret 9 is a high B: still a major 3rd above a G.
   await spot(drill, 'String 1, fret 9').click();
-  await expect(drill.getByTestId('answer')).toContainText('too high by an octave');
-  await spot(drill, 'String 4, open').click();
-  await expect(drill.getByTestId('answer')).toContainText('not above G');
+  await expect(drill.getByTestId('answer')).toHaveText(
+    'Yes. String 1, fret 9 is B, a major 3rd above G.',
+  );
 });
 
 test('the interval neck switches between half steps and names', async ({ page }) => {

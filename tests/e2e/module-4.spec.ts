@@ -53,9 +53,9 @@ test('the interval names page asks for a perfect 5th first', async ({ page }) =>
   await page.goto('./degrees-and-interval-names/');
   await show(page, 'Drill');
   const drill = page.getByRole('region', { name: 'Find the interval' });
-  await expect(drill.getByTestId('ask')).toHaveText('a perfect 5th (7 half steps)');
+  await expect(drill.getByTestId('ask')).toHaveText('perfect 5th');
   await spot(drill, 'String 1, open').click();
   await expect(drill.getByTestId('answer')).toHaveText(
-    'Yes. String 1, open is D, 7 half steps above G: a perfect 5th.',
+    'Yes. String 1, open is D, a perfect 5th above G.',
   );
 });

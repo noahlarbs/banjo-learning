@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { distance, intervalName, placesAbove, STEPS } from '../../src/lib/music/intervals';
+import {
+  distance,
+  intervalName,
+  placesAbove,
+  STEPS,
+  stepsUpFrom,
+} from '../../src/lib/music/intervals';
 
 describe('intervals', () => {
   it('names every size up to an octave', () => {
@@ -19,6 +25,15 @@ describe('intervals', () => {
     expect(distance(open(2), open(1))).toBe(3);
     expect(distance(open(3), open(5))).toBe(12);
     expect(distance(open(2), open(3))).toBe(-4);
+  });
+
+  it('counts up from a note name to a pitch in any octave', () => {
+    const b3 = 59;
+    expect(stepsUpFrom('G', b3)).toBe(4);
+    expect(stepsUpFrom('G', b3 + 24)).toBe(4);
+    expect(stepsUpFrom('Bb', 62)).toBe(4);
+    expect(stepsUpFrom('D', 55)).toBe(5);
+    expect(stepsUpFrom('G', 55)).toBe(0);
   });
 
   it('finds the places a major 3rd above open G', () => {
